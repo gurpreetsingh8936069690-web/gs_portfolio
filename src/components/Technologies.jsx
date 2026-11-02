@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import {
   SiJavascript,
   SiCplusplus,
@@ -17,10 +17,10 @@ import {
 } from 'react-icons/si';
 import { FaJava, FaGithub, FaDatabase, FaCss3Alt } from 'react-icons/fa';
 import { VscVscode } from 'react-icons/vsc';
-import { FiLayers } from 'react-icons/fi';
+import { FiSliders } from 'react-icons/fi';
 import { TECHNOLOGIES_WORKED_WITH } from '../config/portfolioData';
 
-// Map icon keys directly to official React Icons components
+// Map icon keys to official React Icons
 const TECH_ICON_MAP = {
   javascript: SiJavascript,
   cpp: SiCplusplus,
@@ -43,82 +43,155 @@ const TECH_ICON_MAP = {
   figma: SiFigma,
 };
 
+const FILTER_CATEGORIES = [
+  'All Technologies',
+  'Programming Languages',
+  'Frontend Development',
+  'Backend Development',
+  'Database',
+  'Development Tools',
+  'Design & Collaboration',
+];
+
 export default function Technologies() {
-  const [hoveredTech, setHoveredTech] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('All Technologies');
+
+  // Filter items based on active category
+  const filteredItems = useMemo(() => {
+    if (activeFilter === 'All Technologies') {
+      return TECHNOLOGIES_WORKED_WITH.flatMap((group) => group.items);
+    }
+    const matchingGroup = TECHNOLOGIES_WORKED_WITH.find(
+      (group) => group.category === activeFilter
+    );
+    return matchingGroup ? matchingGroup.items : [];
+  }, [activeFilter]);
+
+  // Ensure each row has enough duplicated items for a seamless 50% infinite loop
+  const ensureSeamlessTrack = (items) => {
+    if (!items || items.length === 0) return [];
+    let track = [...items];
+    while (track.length < 14) {
+      track = [...track, ...items];
+    }
+    // Duplicate the entire set to allow 0% -> -50% seamless repetition
+    return [...track, ...track];
+  };
+
+  // Split filtered items into Row 1 and Row 2 for bidirectional motion
+  const { row1Items, row2Items } = useMemo(() => {
+    if (filteredItems.length === 0) return { row1Items: [], row2Items: [] };
+
+    let r1 = [];
+    let r2 = [];
+
+    if (filteredItems.length <= 3) {
+      // Small set: both rows show all items staggered
+      r1 = ensureSeamlessTrack(filteredItems);
+      r2 = ensureSeamlessTrack([...filteredItems].reverse());
+    } else {
+      // Split evenly
+      const half = Math.ceil(filteredItems.length / 2);
+      r1 = ensureSeamlessTrack(filteredItems.slice(0, half));
+      r2 = ensureSeamlessTrack(filteredItems.slice(half));
+    }
+
+    return { row1Items: r1, row2Items: r2 };
+  }, [filteredItems]);
 
   return (
-    <section id="technologies" className="py-14 sm:py-20 lg:py-24 bg-canvas-pure border-b border-canvas-border">
+    <section id="technologies" className="pt-2 pb-8 sm:pt-4 sm:pb-10 lg:pt-4 lg:pb-12 bg-canvas border-b border-canvas-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-3">
-            <FiLayers className="w-3.5 h-3.5" />
-            <span>Practical Stack</span>
+        {/* Section Header & Subtitle */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-brand-700 block mb-1">
+              Stack Overview
+            </span>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
+              Technologies I Use & Have Worked With
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight">
-            Technologies I Use & Have Worked With
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
-            The programming languages, libraries, platforms, and developer utilities I have actively utilized
-            across projects, coursework, and internship tasks.
+          <p className="text-xs text-ink-muted sm:text-right max-w-sm">
+            Continuous bidirectional marquee of verified tools. Hover any row to pause.
           </p>
         </div>
 
-        {/* Grouped Technology Collections */}
-        <div className="space-y-10 sm:space-y-12">
-          {TECHNOLOGIES_WORKED_WITH.map((group) => (
-            <div key={group.category} className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle font-semibold">
-                  {group.category}
-                </span>
-                <div className="flex-1 h-px bg-canvas-border/70" />
-              </div>
-
-              {/* Responsive Technology Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
-                {group.items.map((tech) => {
-                  const Icon = TECH_ICON_MAP[tech.iconKey] || FiLayers;
-                  const isHovered = hoveredTech === tech.name;
-
-                  return (
-                    <div
-                      key={tech.name}
-                      onMouseEnter={() => setHoveredTech(tech.name)}
-                      onMouseLeave={() => setHoveredTech(null)}
-                      className="group flex items-center gap-3 p-3 sm:p-3.5 rounded-xl bg-canvas border border-canvas-border shadow-subtle hover:border-brand-300 hover:bg-canvas-pure hover:-translate-y-0.5 transition-all duration-200 cursor-default"
-                    >
-                      <div
-                        className="w-8 h-8 rounded-lg bg-canvas-subtle flex items-center justify-center shrink-0 transition-colors"
-                        style={{
-                          color: isHovered ? tech.brandColor : undefined,
-                        }}
-                      >
-                        <Icon
-                          className="w-4 h-4 transition-transform group-hover:scale-110"
-                          style={{
-                            color: isHovered ? tech.brandColor : '#52525B',
-                          }}
-                        />
-                      </div>
-                      <div className="overflow-hidden">
-                        <span className="text-xs sm:text-sm font-semibold text-ink group-hover:text-brand-700 transition-colors block truncate">
-                          {tech.name}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+        {/* Compact Text-Based Filter Tabs */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-4 scrollbar-none">
+          {FILTER_CATEGORIES.map((cat) => {
+            const isActive = activeFilter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveFilter(cat)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+                  isActive
+                    ? 'bg-ink text-white shadow-sm'
+                    : 'text-ink-muted hover:text-ink hover:bg-canvas-subtle border border-transparent'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Footnote reassurance */}
-        <div className="mt-12 pt-6 border-t border-canvas-border/60 flex items-center justify-between text-xs text-ink-subtle">
-          <span>* Only verified technologies with hands-on application are listed.</span>
-          <span className="font-mono text-[11px] text-ink-muted">Zero artificial percentage bars</span>
+        {/* Bidirectional Infinite Marquee Container */}
+        <div className="relative overflow-hidden py-2 marquee-pause">
+          
+          {/* Subtle edge fade overlays for visual smoothness */}
+          <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-canvas to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-canvas to-transparent z-10 pointer-events-none" />
+
+          {/* Row 1: Moves Left to Right */}
+          <div className="mb-2.5 overflow-hidden flex">
+            <div className="animate-marquee-ltr gap-2 sm:gap-2.5">
+              {row1Items.map((tech, idx) => {
+                const Icon = TECH_ICON_MAP[tech.iconKey] || FiSliders;
+                return (
+                  <div
+                    key={`r1-${tech.name}-${idx}`}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-canvas-pure border border-canvas-border shadow-subtle hover:border-brand-300 transition-colors shrink-0 cursor-default"
+                  >
+                    <Icon
+                      className="w-3.5 h-3.5 shrink-0"
+                      style={{ color: tech.brandColor || '#52525B' }}
+                    />
+                    <span className="text-xs font-semibold text-ink whitespace-nowrap">
+                      {tech.name}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Row 2: Moves Right to Left */}
+          <div className="overflow-hidden flex">
+            <div className="animate-marquee-rtl gap-2 sm:gap-2.5">
+              {row2Items.map((tech, idx) => {
+                const Icon = TECH_ICON_MAP[tech.iconKey] || FiSliders;
+                return (
+                  <div
+                    key={`r2-${tech.name}-${idx}`}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-canvas-pure border border-canvas-border shadow-subtle hover:border-brand-300 transition-colors shrink-0 cursor-default"
+                  >
+                    <Icon
+                      className="w-3.5 h-3.5 shrink-0"
+                      style={{ color: tech.brandColor || '#52525B' }}
+                    />
+                    <span className="text-xs font-semibold text-ink whitespace-nowrap">
+                      {tech.name}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
         </div>
 
       </div>

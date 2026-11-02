@@ -190,16 +190,21 @@ export const TECHNOLOGIES_WORKED_WITH = [
     ],
   },
   {
-    category: "Backend & Database Fundamentals",
+    category: "Backend Development",
     items: [
       { name: "Node.js", iconKey: "nodejs", brandColor: "#5FA04E" },
       { name: "Express.js", iconKey: "express", brandColor: "#000000" },
+    ],
+  },
+  {
+    category: "Database",
+    items: [
       { name: "MongoDB", iconKey: "mongodb", brandColor: "#47A248" },
       { name: "SQL / DBMS", iconKey: "database", brandColor: "#336791" },
     ],
   },
   {
-    category: "Development & Systems Tools",
+    category: "Development Tools",
     items: [
       { name: "Git", iconKey: "git", brandColor: "#F05032" },
       { name: "GitHub", iconKey: "github", brandColor: "#181717" },

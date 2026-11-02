@@ -10,7 +10,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-canvas-pure border-t border-canvas-border py-10 sm:py-12">
+    <footer className="bg-canvas-pure border-t border-canvas-border py-6 sm:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-canvas-border">
           

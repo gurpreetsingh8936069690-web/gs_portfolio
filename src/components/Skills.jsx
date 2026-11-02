@@ -1,110 +1,100 @@
 import React from 'react';
-import { FaTerminal, FaCode, FaWrench, FaDatabase } from 'react-icons/fa';
-import { FiCheckCircle, FiCpu } from 'react-icons/fi';
-import { SKILL_GROUPS } from '../config/portfolioData';
+import { FaCode, FaTerminal, FaWrench, FaDatabase, FaJava, FaGithub, FaCss3Alt } from 'react-icons/fa';
+import { SiJavascript, SiCplusplus, SiC, SiReact, SiTailwindcss, SiHtml5, SiVite, SiGit, SiPostman, SiFigma } from 'react-icons/si';
+import { VscVscode } from 'react-icons/vsc';
+import { FiLayers, FiCode } from 'react-icons/fi';
 
-const CATEGORY_ICONS = {
-  'Core Languages': FaTerminal,
-  'Web Technologies': FaCode,
-  'Developer Tools & Workflow': FaWrench,
-  'Computer Science Fundamentals': FaDatabase,
-};
+const SKILL_SECTIONS = [
+  {
+    category: "Core Languages",
+    items: [
+      { name: "JavaScript (ES6+)", icon: SiJavascript, note: "Modern web runtime, DOM & async" },
+      { name: "C++", icon: SiCplusplus, note: "OOP, pointers & algorithms" },
+      { name: "C", icon: SiC, note: "Procedural foundations & memory discipline" },
+      { name: "Java", icon: FaJava, note: "Core OOP fundamentals & JVM syntax" },
+    ],
+  },
+  {
+    category: "Web Technologies",
+    items: [
+      { name: "React.js", icon: SiReact, note: "Components, hooks & state architecture" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, note: "Utility-first responsive layouts" },
+      { name: "HTML5", icon: SiHtml5, note: "Semantic document structure" },
+      { name: "CSS3", icon: FaCss3Alt, note: "Flexbox, CSS Grid & transitions" },
+      { name: "Vite", icon: SiVite, note: "Next-gen frontend build tooling" },
+    ],
+  },
+  {
+    category: "Developer Tools & Workflow",
+    items: [
+      { name: "Git", icon: SiGit, note: "Branch management & version tracking" },
+      { name: "GitHub", icon: FaGithub, note: "Repository management & deployment" },
+      { name: "VS Code", icon: VscVscode, note: "Primary IDE & debugging" },
+      { name: "Postman", icon: SiPostman, note: "REST API testing & inspection" },
+      { name: "Figma", icon: SiFigma, note: "Design review & layout translation" },
+    ],
+  },
+  {
+    category: "Computer Science Fundamentals",
+    items: [
+      { name: "OOP", icon: FiLayers, note: "Inheritance, encapsulation & modularity" },
+      { name: "Data Structures", icon: FiCode, note: "Arrays, lists, stacks & queues" },
+      { name: "DBMS Fundamentals", icon: FaDatabase, note: "Relational database concepts & SQL" },
+      { name: "REST API Integration", icon: FaTerminal, note: "Asynchronous fetch & JSON data handling" },
+    ],
+  },
+];
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-14 sm:py-20 lg:py-24 bg-canvas border-b border-canvas-border">
+    <section id="skills" className="pt-8 pb-4 sm:pt-10 sm:pb-6 bg-canvas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="max-w-3xl mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-2">
             <FaCode className="w-3.5 h-3.5" />
             <span>Technical Capabilities</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight">
-            Pragmatic tools, honest proficiencies.
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
+            Technical Capabilities
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
-            Organized strictly around actual project implementations, coursework, and internship tasks.
-            Presented without inflated claims or arbitrary percentages.
+          <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
+            Core programming languages, frontend tools, and computer science foundations verified through coursework and projects.
           </p>
         </div>
 
-        {/* Structured Editorial Skill Map (2x2 Balanced Layout with Distinctive Hierarchy) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {SKILL_GROUPS.map((group) => {
-            const Icon = CATEGORY_ICONS[group.title] || FaCode;
-            return (
-              <div
-                key={group.title}
-                className="bg-canvas-pure rounded-2xl border border-canvas-border p-5 sm:p-7 shadow-subtle hover:border-brand-300 transition-all duration-200 flex flex-col justify-between"
-              >
-                <div>
-                  {/* Category Header */}
-                  <div className="flex items-center gap-3 pb-4 border-b border-canvas-border">
-                    <div className="w-8 h-8 rounded-lg bg-canvas-subtle text-brand-700 flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-bold text-ink tracking-tight">
-                        {group.title}
-                      </h3>
-                      <p className="text-[11px] text-ink-muted">
-                        {group.subtitle}
-                      </p>
-                    </div>
-                  </div>
+        {/* Compact, Clean Multi-Column Layout (No oversized repetitive cards, no gradients, no heavy borders) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          {SKILL_SECTIONS.map((sec) => (
+            <div key={sec.category} className="space-y-3">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-ink border-b border-canvas-border pb-2">
+                {sec.category}
+              </h3>
 
-                  {/* Skills List with Practical Context */}
-                  <div className="pt-4 space-y-2.5">
-                    {group.skills.map((skill) => (
-                      <div
-                        key={skill.name}
-                        className="flex items-start justify-between gap-3 p-2.5 rounded-lg bg-canvas-subtle/60 hover:bg-canvas-subtle border border-canvas-border/60 transition-colors"
-                      >
-                        <div className="flex items-center gap-2">
-                          <FiCheckCircle className="w-3.5 h-3.5 text-brand-600 shrink-0" />
-                          <span className="text-xs font-semibold text-ink">
-                            {skill.name}
-                          </span>
-                        </div>
-                        {skill.note && (
-                          <span className="text-[11px] text-ink-muted text-right max-w-[190px]">
-                            {skill.note}
-                          </span>
-                        )}
+              <div className="space-y-2">
+                {sec.items.map((skill) => {
+                  const Icon = skill.icon;
+                  return (
+                    <div
+                      key={skill.name}
+                      className="group flex items-start gap-2.5 py-1 px-1.5 rounded-md hover:bg-canvas-subtle/80 transition-colors cursor-default"
+                    >
+                      <Icon className="w-3.5 h-3.5 text-brand-700 mt-0.5 shrink-0 transition-transform group-hover:scale-110" />
+                      <div className="leading-tight">
+                        <span className="text-xs font-semibold text-ink group-hover:text-brand-700 transition-colors block">
+                          {skill.name}
+                        </span>
+                        <span className="text-[11px] text-ink-muted leading-tight block">
+                          {skill.note}
+                        </span>
                       </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-canvas-border/50 flex items-center justify-between text-[11px] text-ink-subtle">
-                  <span>Verified in codebase & coursework</span>
-                  <span className="font-mono text-[10px] text-brand-700 font-semibold">Active</span>
-                </div>
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
-        </div>
-
-        {/* Embedded Systems Callout Strip */}
-        <div className="mt-8 p-5 rounded-xl bg-canvas-pure border border-canvas-border shadow-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-              <FiCpu className="w-4 h-4" />
             </div>
-            <div>
-              <h4 className="text-xs sm:text-sm font-bold text-ink">
-                Hardware & Microcontroller Exposure
-              </h4>
-              <p className="text-[11px] sm:text-xs text-ink-muted">
-                ESP8266, ESP-12E, Arduino IDE, GPIO routing, PWM motor control, and sensor telemetry.
-              </p>
-            </div>
-          </div>
-          <span className="text-[10px] font-mono font-medium px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-            Hardware Systems
-          </span>
+          ))}
         </div>
 
       </div>

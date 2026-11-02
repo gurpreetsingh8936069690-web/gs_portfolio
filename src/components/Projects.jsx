@@ -18,19 +18,19 @@ export default function Projects() {
   const embeddedProject = PROJECTS.find((p) => p.id === 'embedded-systems-iot');
 
   return (
-    <section id="projects" className="py-14 sm:py-20 lg:py-24 bg-canvas border-b border-canvas-border">
+    <section id="projects" className="py-8 sm:py-10 lg:py-12 bg-canvas border-b border-canvas-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="max-w-3xl mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-2">
             <FiLayers className="w-3.5 h-3.5" />
             <span>Selected Projects</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
             Real implementations, genuine codebases.
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
             Every project presented here is an actual verified implementation with a functional live deployment
             and open-source GitHub repository.
           </p>
@@ -40,7 +40,7 @@ export default function Projects() {
             PROJECT 1: APEXGROWTH DIGITAL (Refined specifications & contribution)
            ========================================================================= */}
         {apexProject && (
-          <div className="mb-14 sm:mb-20 bg-canvas-pure rounded-2xl border border-canvas-border shadow-card overflow-hidden">
+          <div className="mb-8 sm:mb-12 bg-canvas-pure rounded-2xl border border-canvas-border shadow-card overflow-hidden">
             {/* Top Bar with Breakpoint Preview Tabs */}
             <div className="px-5 py-3 border-b border-canvas-border bg-canvas-subtle/50 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -216,7 +216,7 @@ export default function Projects() {
             (Actual homepage screenshot as primary visual focus; no unrelated images)
            ========================================================================= */}
         {academyProject && (
-          <div className="mb-14 sm:mb-20 bg-canvas-pure rounded-2xl border border-canvas-border shadow-card overflow-hidden">
+          <div className="mb-8 sm:mb-10 bg-canvas-pure rounded-2xl border border-canvas-border shadow-card overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
               
               {/* Primary Visual Focus: Actual Homepage Screenshot */}
@@ -315,7 +315,7 @@ export default function Projects() {
             PROJECT 3: EMBEDDED SYSTEMS & HARDWARE COMPUTING (Preserved & refined)
            ========================================================================= */}
         {embeddedProject && (
-          <div className="mb-14 sm:mb-16 bg-canvas-pure rounded-2xl border border-canvas-border shadow-card p-5 sm:p-8">
+          <div className="mb-8 sm:mb-10 bg-canvas-pure rounded-2xl border border-canvas-border shadow-card p-5 sm:p-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               
               <div className="lg:col-span-7 space-y-3.5">

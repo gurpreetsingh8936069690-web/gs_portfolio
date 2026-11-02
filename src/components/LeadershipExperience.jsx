@@ -1,6 +1,6 @@
 import React from 'react';
 import { FaUsers, FaAward } from 'react-icons/fa';
-import { FiCalendar, FiMapPin, FiCheckCircle } from 'react-icons/fi';
+import { FiCheck } from 'react-icons/fi';
 import { LEADERSHIP_AND_HACKATHONS } from '../config/portfolioData';
 
 export default function LeadershipExperience() {
@@ -8,130 +8,88 @@ export default function LeadershipExperience() {
   const hackathonItems = LEADERSHIP_AND_HACKATHONS.filter((item) => item.type.includes('Hackathon'));
 
   return (
-    <section id="leadership" className="py-14 sm:py-20 lg:py-24 bg-canvas-pure border-b border-canvas-border">
+    <section id="leadership" className="py-8 sm:py-10 lg:py-12 bg-canvas border-b border-canvas-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="max-w-3xl mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-2">
             <FaUsers className="w-3.5 h-3.5" />
             <span>Campus & Competitive Work</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
             Leadership & Hackathon Experience
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
-            Organizing major university initiatives, anchoring state-level job fairs, and participating
-            in collaborative technical hackathons.
+          <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
+            University event management, state job fair anchoring, and technical hackathon participations.
           </p>
         </div>
 
-        {/* Part 1: Campus Leadership & Event Coordination */}
-        <div className="space-y-6">
-          <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle font-semibold block">
-            Event Management & Campus Leadership
-          </span>
+        {/* 2-Column Split: Campus Leadership on Left, Hackathons on Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          
+          {/* Column 1: Campus Leadership & Event Organization (Clean Event List, No Boxes) */}
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle font-semibold block border-b border-canvas-border pb-2">
+              Campus Leadership & Event Coordination
+            </span>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            {leadershipItems.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-canvas border border-canvas-border shadow-subtle hover:border-brand-300 transition-all duration-200 flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-ink-muted">
-                      {item.period}
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-canvas-subtle text-ink-muted text-[11px] font-semibold border border-canvas-border">
-                      {item.role}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-base font-bold text-ink tracking-tight">
+            <div className="divide-y divide-canvas-border/80">
+              {leadershipItems.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="py-3 sm:py-3.5 group hover:translate-x-1 transition-transform duration-150"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+                    <h3 className="text-sm sm:text-base font-bold text-ink group-hover:text-brand-700 transition-colors">
                       {item.organization}
                     </h3>
-                    <p className="text-xs text-brand-700 font-semibold mt-0.5">
-                      {item.type}
-                    </p>
+                    <div className="flex items-center gap-2 text-[11px] font-mono text-ink-muted shrink-0">
+                      <span className="text-brand-700 font-semibold">{item.role}</span>
+                      <span>•</span>
+                      <span>{item.period}</span>
+                    </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     {item.description}
                   </p>
-
-                  {item.highlights && item.highlights.length > 0 && (
-                    <div className="pt-2 space-y-1.5 border-t border-canvas-border/60">
-                      {item.highlights.map((h, hIdx) => (
-                        <div key={hIdx} className="flex items-start gap-2 text-xs text-ink-soft">
-                          <FiCheckCircle className="w-3.5 h-3.5 text-brand-600 mt-0.5 shrink-0" />
-                          <span>{h}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
                 </div>
-
-                <div className="pt-4 mt-4 border-t border-canvas-border/50 flex items-center justify-between text-[11px] text-ink-subtle">
-                  <span>{item.location}</span>
-                  <span className="font-semibold text-ink-muted">{item.status}</span>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Part 2: Hackathon Participations */}
-        <div className="mt-14 sm:mt-16 pt-10 border-t border-canvas-border">
-          <div className="max-w-2xl mb-6">
-            <span className="text-xs font-mono uppercase tracking-widest text-indigo-700 font-semibold block mb-1">
+          {/* Column 2: Hackathon Participations (Clean Event List, No Boxes) */}
+          <div className="lg:col-span-5 space-y-4">
+            <span className="text-xs font-mono uppercase tracking-widest text-indigo-700 font-semibold block border-b border-canvas-border pb-2">
               Hackathon Participations
             </span>
-            <h3 className="text-xl sm:text-2xl font-bold text-ink">
-              Collaborative Problem Solving & Prototyping
-            </h3>
-            <p className="text-xs sm:text-sm text-ink-muted mt-1">
-              Intensive technical hackathons focused on rapid software prototyping and team collaboration.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            {hackathonItems.map((h, idx) => (
-              <div
-                key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-canvas border border-canvas-border shadow-subtle hover:border-indigo-300 transition-all duration-200 space-y-3"
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-ink-muted">
-                    {h.period}
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-semibold border border-indigo-200">
-                    {h.role}
-                  </span>
-                </div>
-
-                <h4 className="text-base font-bold text-ink">
-                  {h.organization}
-                </h4>
-
-                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
-                  {h.description}
-                </p>
-
-                {h.highlights && h.highlights.length > 0 && (
-                  <div className="pt-2 border-t border-canvas-border/60">
-                    {h.highlights.map((hl, hlIdx) => (
-                      <div key={hlIdx} className="flex items-center gap-2 text-xs text-ink-soft">
-                        <FaAward className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                        <span>{hl}</span>
-                      </div>
-                    ))}
+            <div className="divide-y divide-canvas-border/80">
+              {hackathonItems.map((h, idx) => (
+                <div
+                  key={idx}
+                  className="py-3 sm:py-3.5 group hover:translate-x-1 transition-transform duration-150"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+                    <h4 className="text-sm sm:text-base font-bold text-ink group-hover:text-indigo-700 transition-colors">
+                      {h.organization}
+                    </h4>
+                    <div className="flex items-center gap-2 text-[11px] font-mono text-ink-muted shrink-0">
+                      <span className="text-indigo-700 font-semibold">{h.role}</span>
+                      <span>•</span>
+                      <span>{h.period}</span>
+                    </div>
                   </div>
-                )}
-              </div>
-            ))}
+
+                  <p className="text-xs text-ink-muted leading-relaxed">
+                    {h.description}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
+
         </div>
 
       </div>

@@ -67,19 +67,19 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-20 lg:py-24 bg-canvas">
+    <section id="contact" className="py-8 sm:py-10 lg:py-12 bg-canvas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="max-w-3xl mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-2">
             <HiOutlineMail className="w-3.5 h-3.5" />
             <span>Get in Touch</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
             Let's discuss development or collaboration.
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
             Whether you have a web project inquiry, an internship opportunity, or want to talk engineering,
             I am always open to conversation.
           </p>

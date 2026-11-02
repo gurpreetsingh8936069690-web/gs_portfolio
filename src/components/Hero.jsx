@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiArrowDown, FiCheck } from 'react-icons/fi';
+import { FiArrowDown } from 'react-icons/fi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { HiOutlineMail } from 'react-icons/hi';
 import { PERSONAL_INFO } from '../config/portfolioData';
@@ -8,7 +8,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative pt-20 pb-8 sm:pt-24 sm:pb-12 lg:pt-24 lg:pb-14 min-h-[calc(100vh-4rem)] flex items-center border-b border-canvas-border overflow-hidden"
+      className="relative pt-16 pb-6 sm:pt-20 sm:pb-8 lg:pt-20 lg:pb-8 border-b border-canvas-border overflow-hidden"
     >
       {/* Subtle architectural background grid */}
       <div className="absolute inset-0 editorial-grid pointer-events-none opacity-40" />
@@ -20,7 +20,7 @@ export default function Hero() {
           <div className="lg:col-span-7 flex flex-col items-start justify-center">
             
             {/* Status & Academic Micro-badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas-pure border border-canvas-border shadow-subtle mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas-pure border border-canvas-border shadow-subtle mb-3 sm:mb-4">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-xs font-semibold text-ink-soft tracking-wide">
                 Web Developer Intern at ThinkBuild
@@ -32,7 +32,7 @@ export default function Hero() {
             </div>
 
             {/* Name & Primary Headline */}
-            <div className="space-y-1.5 sm:space-y-2">
+            <div className="space-y-1 sm:space-y-1.5">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink tracking-tight leading-[1.08]">
                 Gurpreet Singh
               </h1>
@@ -41,25 +41,13 @@ export default function Hero() {
               </p>
             </div>
 
-            {/* Concise narrative description (fits comfortably above the fold) */}
-            <p className="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl">
+            {/* Concise narrative description */}
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl">
               {PERSONAL_INFO.heroBio}
             </p>
 
-            {/* Engineering Highlights (Compact inline badge grid) */}
-            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-lg">
-              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-canvas-pure border border-canvas-border/80">
-                <FiCheck className="w-4 h-4 text-brand-600 shrink-0" />
-                <span className="text-xs font-semibold text-ink">Responsive UI Engineering (320px–1440px+)</span>
-              </div>
-              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-canvas-pure border border-canvas-border/80">
-                <FiCheck className="w-4 h-4 text-brand-600 shrink-0" />
-                <span className="text-xs font-semibold text-ink">Clean Component Modularity in React</span>
-              </div>
-            </div>
-
             {/* CTAs and Verified Social Links */}
-            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-ink text-white font-semibold text-xs sm:text-sm hover:bg-brand-600 transition-all duration-200 shadow-card hover:shadow-lifted group"
