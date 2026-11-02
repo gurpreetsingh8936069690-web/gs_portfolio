@@ -1,24 +1,26 @@
 import React from 'react';
-import { ArrowDown, ArrowUpRight, Github, Mail, MapPin, Briefcase, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { FiArrowDown, FiCheck } from 'react-icons/fi';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { HiOutlineMail } from 'react-icons/hi';
 import { PERSONAL_INFO } from '../config/portfolioData';
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-32 overflow-hidden border-b border-canvas-border"
+      className="relative pt-20 pb-8 sm:pt-24 sm:pb-12 lg:pt-24 lg:pb-14 min-h-[calc(100vh-4rem)] flex items-center border-b border-canvas-border overflow-hidden"
     >
       {/* Subtle architectural background grid */}
       <div className="absolute inset-0 editorial-grid pointer-events-none opacity-40" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Main Editorial Content Column */}
-          <div className="lg:col-span-7 flex flex-col items-start">
+          <div className="lg:col-span-7 flex flex-col items-start justify-center">
             
             {/* Status & Academic Micro-badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-canvas-pure border border-canvas-border shadow-subtle mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas-pure border border-canvas-border shadow-subtle mb-4">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="text-xs font-semibold text-ink-soft tracking-wide">
                 Web Developer Intern at ThinkBuild
@@ -30,186 +32,120 @@ export default function Hero() {
             </div>
 
             {/* Name & Primary Headline */}
-            <div className="space-y-4">
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-ink tracking-tighter leading-[1.08]">
+            <div className="space-y-1.5 sm:space-y-2">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink tracking-tight leading-[1.08]">
                 Gurpreet Singh
               </h1>
-              
-              <p className="text-xl sm:text-2xl lg:text-3xl font-medium text-brand-700 tracking-tight">
+              <p className="text-lg sm:text-xl lg:text-2xl font-semibold text-brand-700 tracking-tight">
                 {PERSONAL_INFO.subRole}
               </p>
             </div>
 
-            {/* Narrative Description */}
-            <p className="mt-6 text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl text-balance">
-              {PERSONAL_INFO.bioParagraph1}
+            {/* Concise narrative description (fits comfortably above the fold) */}
+            <p className="mt-4 text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl">
+              {PERSONAL_INFO.heroBio}
             </p>
 
-            {/* Core Values / Engineering Highlights */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl">
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-canvas-pure border border-canvas-border/80">
-                <CheckCircle2 className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
-                <div className="text-xs">
-                  <span className="font-semibold text-ink block">Responsive UI Engineering</span>
-                  <span className="text-ink-muted">Fluid layouts from 320px to 1440px+ without breaking</span>
-                </div>
+            {/* Engineering Highlights (Compact inline badge grid) */}
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-lg">
+              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-canvas-pure border border-canvas-border/80">
+                <FiCheck className="w-4 h-4 text-brand-600 shrink-0" />
+                <span className="text-xs font-semibold text-ink">Responsive UI Engineering (320px–1440px+)</span>
               </div>
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-canvas-pure border border-canvas-border/80">
-                <CheckCircle2 className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
-                <div className="text-xs">
-                  <span className="font-semibold text-ink block">Component Architecture</span>
-                  <span className="text-ink-muted">Modular React, clean props, and reusable styling</span>
-                </div>
+              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-canvas-pure border border-canvas-border/80">
+                <FiCheck className="w-4 h-4 text-brand-600 shrink-0" />
+                <span className="text-xs font-semibold text-ink">Clean Component Modularity in React</span>
               </div>
             </div>
 
-            {/* CTAs and Social Links */}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            {/* CTAs and Verified Social Links */}
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-ink text-white font-semibold text-sm hover:bg-brand-600 transition-all duration-200 shadow-card hover:shadow-lifted group"
+                className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-ink text-white font-semibold text-xs sm:text-sm hover:bg-brand-600 transition-all duration-200 shadow-card hover:shadow-lifted group"
               >
                 <span>View My Work</span>
-                <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
+                <FiArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
               </a>
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-canvas-pure text-ink font-semibold text-sm border border-canvas-border hover:border-brand-300 hover:text-brand-600 transition-colors shadow-subtle"
+                className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-canvas-pure text-ink font-semibold text-xs sm:text-sm border border-canvas-border hover:border-brand-300 hover:text-brand-600 transition-colors shadow-subtle"
               >
                 <span>Contact Me</span>
               </a>
 
-              {/* Verified External Links */}
-              <div className="flex items-center gap-2 ml-2">
+              {/* Verified External Social Icons */}
+              <div className="flex items-center gap-2 ml-1 sm:ml-2">
                 <a
                   href={PERSONAL_INFO.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-xl bg-canvas-pure border border-canvas-border text-ink-muted hover:text-ink hover:border-ink/30 transition-colors"
+                  className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-ink-muted hover:text-ink hover:border-ink/40 transition-colors shadow-subtle"
                   aria-label="GitHub Profile"
-                  title="View GitHub Profile"
+                  title="GitHub Profile"
                 >
-                  <Github className="w-5 h-5" />
+                  <FaGithub className="w-4 h-4" />
                 </a>
+
+                {PERSONAL_INFO.social.linkedin && (
+                  <a
+                    href={PERSONAL_INFO.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-brand-700 hover:text-brand-800 hover:border-brand-300 transition-colors shadow-subtle"
+                    aria-label="LinkedIn Profile"
+                    title="LinkedIn Profile"
+                  >
+                    <FaLinkedin className="w-4 h-4" />
+                  </a>
+                )}
+
                 <a
                   href={`mailto:${PERSONAL_INFO.social.email}`}
-                  className="p-3 rounded-xl bg-canvas-pure border border-canvas-border text-ink-muted hover:text-ink hover:border-ink/30 transition-colors"
+                  className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-ink-muted hover:text-ink hover:border-ink/40 transition-colors shadow-subtle"
                   aria-label="Direct Email"
-                  title="Send Direct Email"
+                  title="Direct Email"
                 >
-                  <Mail className="w-5 h-5" />
+                  <HiOutlineMail className="w-4 h-4" />
                 </a>
               </div>
             </div>
 
           </div>
 
-          {/* Right Side: Editorial Profile & Engineering Card */}
-          <div className="lg:col-span-5 w-full">
-            <div className="bg-canvas-pure rounded-2xl border border-canvas-border shadow-card p-6 sm:p-8 space-y-6">
-              
-              {/* Card Header: Typographic Identification */}
-              <div className="flex items-center justify-between pb-6 border-b border-canvas-border">
-                <div>
-                  <span className="text-xs font-mono uppercase tracking-widest text-brand-600 font-semibold block">
-                    Developer Profile
+          {/* Right Column: Actual Photograph (Natural, Professional, No Artificial Decorations) */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center">
+            <div className="w-full max-w-sm">
+              <div className="relative rounded-2xl overflow-hidden bg-canvas-pure border border-canvas-border shadow-card">
+                <img
+                  src={PERSONAL_INFO.photo}
+                  alt="Gurpreet Singh — Web Developer"
+                  className="w-full h-[320px] sm:h-[360px] object-cover object-top filter contrast-[1.02]"
+                  onError={(e) => {
+                    // Fallback to placeholder notice if image cannot load
+                    e.target.onerror = null;
+                    e.target.parentElement.innerHTML = `
+                      <div class="h-[320px] sm:h-[360px] flex flex-col items-center justify-center p-6 text-center bg-canvas-subtle">
+                        <span class="text-xs font-mono font-semibold uppercase text-brand-600 mb-2">Photograph Location</span>
+                        <p class="text-sm font-semibold text-ink">Gurpreet Singh</p>
+                        <p class="text-xs text-ink-muted mt-1">Place photo at public/assets/gurpreet.jpg</p>
+                      </div>
+                    `;
+                  }}
+                />
+                
+                {/* Natural Editorial Caption */}
+                <div className="p-3 sm:p-3.5 bg-canvas-pure/95 backdrop-blur-sm border-t border-canvas-border flex items-center justify-between text-xs">
+                  <div>
+                    <span className="font-bold text-ink block leading-tight">Gurpreet Singh</span>
+                    <span className="text-[11px] text-ink-muted">Web Developer • Sandip University</span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-semibold border border-brand-200">
+                    B.Tech CSE '28
                   </span>
-                  <h2 className="text-xl font-bold text-ink tracking-tight mt-0.5">
-                    Gurpreet Singh
-                  </h2>
-                </div>
-                <div className="w-12 h-12 rounded-xl bg-brand-50 border border-brand-100 text-brand-700 font-mono font-bold text-base flex items-center justify-center">
-                  GS
                 </div>
               </div>
-
-              {/* Academic & Professional Facts (100% verified, zero fabrication) */}
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-canvas-subtle flex items-center justify-center text-ink-muted mt-0.5 shrink-0">
-                    <GraduationCap className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs text-ink-subtle uppercase font-semibold tracking-wider block">
-                      Education
-                    </span>
-                    <p className="text-sm font-semibold text-ink">
-                      {PERSONAL_INFO.degree}
-                    </p>
-                    <p className="text-xs text-ink-muted">
-                      {PERSONAL_INFO.university} ({PERSONAL_INFO.graduationPeriod})
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-canvas-subtle flex items-center justify-center text-ink-muted mt-0.5 shrink-0">
-                    <Briefcase className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs text-ink-subtle uppercase font-semibold tracking-wider block">
-                      Current Internship
-                    </span>
-                    <p className="text-sm font-semibold text-ink">
-                      {PERSONAL_INFO.currentRole.title}
-                    </p>
-                    <p className="text-xs text-ink-muted">
-                      {PERSONAL_INFO.currentRole.company} — {PERSONAL_INFO.currentRole.status}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-canvas-subtle flex items-center justify-center text-ink-muted mt-0.5 shrink-0">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs text-ink-subtle uppercase font-semibold tracking-wider block">
-                      Location
-                    </span>
-                    <p className="text-sm font-semibold text-ink">
-                      {PERSONAL_INFO.location}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Technologies in Active Use */}
-              <div className="pt-4 border-t border-canvas-border">
-                <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle font-semibold block mb-3">
-                  Primary Tech Focus
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {['React.js', 'Tailwind CSS', 'Vite', 'JavaScript (ES6+)', 'C++', 'C', 'Git/GitHub'].map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 text-xs font-medium rounded-md bg-canvas-subtle text-ink-soft border border-canvas-border"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Verified Work Anchor */}
-              <div className="pt-2">
-                <a
-                  href="https://github.com/gurpreetsingh8936069690-web"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-canvas-subtle hover:bg-brand-50 border border-canvas-border hover:border-brand-200 transition-colors group"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Github className="w-4 h-4 text-ink group-hover:text-brand-600 transition-colors" />
-                    <span className="text-xs font-semibold text-ink group-hover:text-brand-600 transition-colors">
-                      github.com/gurpreetsingh8936069690-web
-                    </span>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-brand-600 transition-colors" />
-                </a>
-              </div>
-
             </div>
           </div>
 

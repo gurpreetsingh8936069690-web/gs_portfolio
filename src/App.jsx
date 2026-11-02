@@ -4,28 +4,49 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
-import Experience from './components/Experience';
+import Technologies from './components/Technologies';
+import InternshipExperience from './components/InternshipExperience';
+import LeadershipExperience from './components/LeadershipExperience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { useActiveSection } from './hooks/useActiveSection';
 
-const SECTION_IDS = ['home', 'about', 'projects', 'skills', 'experience', 'contact'];
+const SECTION_IDS = [
+  'home',
+  'about',
+  'projects',
+  'skills',
+  'technologies',
+  'internship',
+  'leadership',
+  'contact',
+];
 
 export default function App() {
-  const activeSection = useActiveSection(SECTION_IDS);
+  const rawActive = useActiveSection(SECTION_IDS);
+
+  // Normalize active section for the 6 primary navbar links
+  const activeSection =
+    rawActive === 'internship' || rawActive === 'leadership'
+      ? 'experience'
+      : rawActive === 'technologies'
+      ? 'skills'
+      : rawActive;
 
   return (
     <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans selection:bg-brand-100 selection:text-brand-900">
-      {/* Navigation */}
+      {/* Refined Navigation */}
       <Navbar activeSection={activeSection} />
 
-      {/* Main Content Sections */}
+      {/* Main Sections */}
       <main className="flex-1">
         <Hero />
         <About />
         <Projects />
         <Skills />
-        <Experience />
+        <Technologies />
+        <InternshipExperience />
+        <LeadershipExperience />
         <Contact />
       </main>
 
