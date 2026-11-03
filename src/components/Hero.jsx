@@ -90,26 +90,24 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Actual Photograph with subtle hover zoom interaction */}
+          {/* Right Column: Actual Photograph with circular presentation and subtle hover zoom */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            <div className="w-full max-w-sm">
-              <div className="group relative rounded-2xl overflow-hidden bg-white dark:bg-[#1C2C46] border border-[#D8E4F8] dark:border-[#263F65] shadow-sm hover:border-brand-300 dark:hover:border-brand-700 hover:shadow-md transition-all duration-500 ease-out touch-manipulation">
-                {photoError ? (
-                  <div className="h-[320px] sm:h-[360px] flex flex-col items-center justify-center p-6 text-center bg-canvas-subtle">
-                    <p className="text-sm font-semibold text-ink">Gurpreet Singh</p>
-                    <p className="text-xs text-ink-muted mt-1">Gurpreet Singh</p>
-                  </div>
-                ) : (
-                  <img
-                    src={PERSONAL_INFO.photo}
-                    alt="Gurpreet Singh — Web Developer"
-                    width={384}
-                    height={360}
-                    className="w-full h-[320px] sm:h-[360px] object-cover object-top transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:-translate-y-0.5"
-                    onError={() => setPhotoError(true)}
-                  />
-                )}
-              </div>
+            <div className="group relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden bg-white dark:bg-[#1C2C46] border-2 border-[#D8E4F8] dark:border-[#263F65] shadow-sm hover:border-brand-400 dark:hover:border-brand-400 hover:shadow-md transition-all duration-500 ease-out touch-manipulation">
+              {photoError ? (
+                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-canvas-subtle">
+                  <p className="text-base font-bold text-ink">Gurpreet Singh</p>
+                  <p className="text-xs text-ink-muted mt-1">{PERSONAL_INFO.role}</p>
+                </div>
+              ) : (
+                <img
+                  src={PERSONAL_INFO.photo}
+                  alt="Gurpreet Singh — Web Developer"
+                  width={320}
+                  height={320}
+                  className="w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-[1.04]"
+                  onError={() => setPhotoError(true)}
+                />
+              )}
             </div>
           </div>
 
