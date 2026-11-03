@@ -53,72 +53,93 @@ export const PERSONAL_INFO = {
 
 export const PROJECTS = [
   {
-    id: "apexgrowth-digital",
-    title: "ApexGrowth Digital — Agency Homepage",
-    badge: "Verified Client Prototype",
-    category: "Modern Web Application",
-    shortDescription:
-      "A high-performance single-page agency homepage featuring modular component hierarchy, sticky scroll-spy navigation, and complete responsive fidelity.",
-    image: "/projects/apexgrowth-desktop.png",
-    imageTablet: "/projects/apexgrowth-tablet.png",
-    imageMobile: "/projects/apexgrowth-mobile.png",
-    overview:
-      "Engineered with React and modern CSS, this project provides a fluid single-page experience with active scroll navigation, structured service showcases, and a slide-out mobile drawer.",
-    myContribution:
-      "Engineered the component architecture, built the sticky scroll-spy navigation, and verified responsive layouts across 320px to 1440px+ without horizontal overflow.",
-    technologies: ["React 19", "Vite", "Modern CSS", "Responsive Engineering"],
-    liveUrl: "https://home-page-new-two.vercel.app",
-    githubUrl: "https://github.com/gurpreetsingh8936069690-web/home-page-new",
-    specifications: [
-      { label: "Target Breakpoints", value: "320px — 1440px+" },
-      { label: "Architecture", value: "Component-Based SPA" },
-      { label: "Deployment", value: "Vercel Production" },
-    ],
-  },
-  {
     id: "the-consistent-academy",
     title: "The Consistent Academy — Platform Redesign",
     badge: "ThinkBuild Internship Assignment",
     category: "Educational Web Platform",
     shortDescription:
-      "A production-ready website prototype for an English language and IELTS preparation academy, built with clean academic typography and structured course offerings.",
+      "A complete website prototype for an English language and IELTS preparation academy, built with clean academic typography, course overviews, and responsive layouts.",
     image: "/projects/consistent-academy-homepage.png",
     overview:
-      "Rebuilt during the ThinkBuild internship for The Consistent Academy (an IELTS & language learning institute), focusing on academic credibility, clear curriculum structures, and mobile accessibility.",
+      "Built during the ThinkBuild internship for The Consistent Academy (an IELTS & language learning institute), focusing on academic credibility, clear curriculum structures, student inquiries, and mobile responsiveness.",
+    myContribution:
+      "Developed modular page sections with React and Tailwind CSS, structured the curriculum highlights, integrated student inquiry touchpoints, and verified responsive behavior.",
     technologies: ["React.js", "Tailwind CSS", "Vite", "React Router"],
     liveUrl: "https://thinkbuild-ass1.vercel.app",
     githubUrl: "https://github.com/gurpreetsingh8936069690-web/thinkbuild-ass1",
     specifications: [
-      { label: "Project Scope", value: "Complete Academic Redesign" },
-      { label: "Stack", value: "React + Tailwind CSS" },
-      { label: "Hosting", value: "Vercel Live" },
+      { label: "Client Context", value: "IELTS & Language Academy" },
+      { label: "Stack", value: "React.js + Tailwind CSS" },
+      { label: "Deployment", value: "Vercel Live" },
+    ],
+  },
+  {
+    id: "home-page-project",
+    title: "RV Canvas — Digital Agency Homepage",
+    badge: "Agency Web Platform",
+    category: "Modern Web Application",
+    shortDescription:
+      "A modern single-page website for RV Canvas featuring structured service showcases (SEO, PPC, Web Dev), an interactive marketing intelligence platform preview, and responsive design.",
+    image: "/projects/home-page-desktop.png",
+    overview:
+      "A high-converting digital agency landing page built with React and Tailwind CSS. Showcases agency core services, an interactive SaaS platform preview with light/dark theme switching, and responsive layouts.",
+    myContribution:
+      "Engineered the component architecture, designed service feature cards, implemented interactive UI toggles, and ensured responsive fidelity across screen sizes.",
+    technologies: ["React", "Vite", "Tailwind CSS", "Interactive UI"],
+    liveUrl: "https://home-page-new-two.vercel.app/",
+    githubUrl: "https://github.com/gurpreetsingh8936069690-web/home-page-new",
+    specifications: [
+      { label: "Type", value: "Agency Landing Page" },
+      { label: "Key Feature", value: "Interactive SaaS & Theme Toggles" },
+      { label: "Deployment", value: "Vercel Live" },
+    ],
+  },
+  {
+    id: "contact-manager",
+    title: "Contact Manager",
+    badge: "Productivity Web App",
+    category: "Next.js Web Application",
+    shortDescription:
+      "A fast, responsive contact organizer built with Next.js and Tailwind CSS featuring dynamic contact creation, instant client-side search, and category-based filtering.",
+    image: "/projects/contact-manager-desktop.png",
+    overview:
+      "A clean contact management tool designed for quick organization. Users can add new contacts, perform instant search filtering across names, phones, and emails, and organize entries by categories (Favorites, Work, Personal, Family).",
+    myContribution:
+      "Built with Next.js App Router and Tailwind CSS, implementing real-time client-side search, category filter pills, modal form interactions, and responsive card layouts.",
+    technologies: ["Next.js", "React", "Tailwind CSS", "App Router"],
+    liveUrl: "https://contact-manager-seven-blue.vercel.app/",
+    githubUrl: null, // No public code repo published
+    specifications: [
+      { label: "Framework", value: "Next.js App Router" },
+      { label: "Filtering", value: "Instant Multi-Category Search" },
+      { label: "Deployment", value: "Vercel Live" },
     ],
   },
   {
     id: "embedded-systems-iot",
-    title: "Embedded Systems & Hardware Computing",
-    badge: "Hardware & IoT Engineering",
+    title: "Embedded Systems & Microcontroller Computing",
+    badge: "Hardware & Firmware Engineering",
     category: "Microcontroller Systems",
     shortDescription:
-      "Firmware development and circuit interfacing using ESP8266 / ESP-12E microcontrollers and Arduino IDE for sensor acquisition and device control.",
+      "Firmware development and circuit interfacing using ESP8266 microcontrollers and Arduino IDE for analog sensor acquisition, PWM actuator control, and serial telemetry.",
     overview:
-      "Bridging low-level hardware control with algorithmic logic. Built firmware for GPIO signal routing, PWM motor and servo actuation, analog sensor acquisition, and serial telemetry.",
+      "Bridging low-level hardware control with algorithmic logic. Built firmware for GPIO signal routing, PWM motor and servo actuation, analog sensor acquisition via ADC, and serial telemetry monitoring.",
     myContribution:
-      "Authored embedded C/C++ control sketches in Arduino IDE, calibrated analog sensors, wired breadboard circuit prototypes, and configured serial baud monitoring.",
+      "Authored embedded C/C++ control sketches in Arduino IDE, calibrated analog sensors, wired breadboard circuit prototypes, and monitored serial baud communication.",
     technologies: [
       "C / C++",
       "Arduino IDE",
       "ESP8266 / ESP-12E",
       "GPIO & PWM",
-      "Sensors & Actuators",
-      "Serial Telemetry",
+      "Analog ADC Sensors",
+      "UART Telemetry",
     ],
-    liveUrl: null, // Hardware engineering — no live web endpoint
+    liveUrl: null, // Hardware engineering — physical hardware project
     githubUrl: "https://github.com/gurpreetsingh8936069690-web",
     specifications: [
-      { label: "Platform", value: "ESP8266 & Arduino" },
-      { label: "Languages", value: "C / Embedded C++" },
-      { label: "Domain", value: "IoT & Microcontrollers" },
+      { label: "Microcontroller", value: "ESP8266 / ESP-12E" },
+      { label: "Firmware Tool", value: "Arduino IDE (C++)" },
+      { label: "Telemetry", value: "UART Serial @ 115200" },
     ],
   },
 ];

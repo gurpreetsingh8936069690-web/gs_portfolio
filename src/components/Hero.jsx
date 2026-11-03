@@ -8,7 +8,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative pt-14 pb-6 sm:pt-16 sm:pb-8 lg:pt-16 lg:pb-8 border-b border-canvas-border overflow-hidden"
+      className="relative min-h-screen min-h-[100dvh] flex items-center pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 border-b border-canvas-border overflow-hidden"
     >
       {/* Subtle architectural background grid */}
       <div className="absolute inset-0 editorial-grid pointer-events-none opacity-40" />

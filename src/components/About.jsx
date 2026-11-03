@@ -13,7 +13,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-16 sm:scroll-mt-20 py-6 sm:py-8 lg:py-10 bg-canvas border-b border-canvas-border"
+      className="scroll-mt-20 py-8 sm:py-10 lg:py-12 bg-canvas border-b border-canvas-border"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
