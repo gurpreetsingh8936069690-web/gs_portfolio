@@ -17,16 +17,10 @@ export default function Footer() {
           {/* Logo & Identity */}
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-brand-600 text-white font-mono font-bold text-xs flex items-center justify-center">
-                {PERSONAL_INFO.initials}
-              </div>
               <span className="font-bold text-white text-base tracking-tight">
                 {PERSONAL_INFO.name}
               </span>
             </div>
-            <p className="text-xs text-slate-400">
-              {PERSONAL_INFO.degree} • {PERSONAL_INFO.university}
-            </p>
           </div>
 
           {/* Quick Nav Links */}

@@ -87,7 +87,7 @@ export default function About() {
 
                   {/* Stream */}
                   <div>
-                    <span className="text-[11px] sm:text-xs  uppercase tracking-wider text-gray-400 dark:text-gray-500 block mb-1">
+                    <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 block mb-1">
                       STREAM
                     </span>
                     <p className="text-sm sm:text-base font-bold text-gray-900 dark:text-white">

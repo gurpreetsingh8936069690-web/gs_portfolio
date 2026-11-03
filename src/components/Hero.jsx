@@ -20,7 +20,7 @@ export default function Hero() {
             
             {/* Name & Primary Headline */}
             <div className="space-y-1 sm:space-y-1.5">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink tracking-tight leading-[1.08]">
+              <h1 className="text-4xl sm:text-5xl lg:text-5xl font-extrabold text-ink tracking-tight leading-[1.1]">
                 Hi, I'm Gurpreet Singh
               </h1>
               <p className="text-lg sm:text-xl lg:text-2xl font-semibold text-brand-600 dark:text-brand-400 tracking-tight">
@@ -29,12 +29,12 @@ export default function Hero() {
             </div>
 
             {/* Concise narrative description */}
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl">
+            <p className="mt-3.5 sm:mt-4 text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl">
               {PERSONAL_INFO.heroBio}
             </p>
 
             {/* Primary Action Buttons */}
-            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-brand-600 text-white font-semibold text-xs sm:text-sm hover:bg-brand-700 transition-all duration-200 shadow-sm hover:shadow-md group"
@@ -52,7 +52,7 @@ export default function Hero() {
             </div>
 
             {/* Separate Verified Social Profiles Row */}
-            <div className="mt-4 flex items-center gap-2.5">
+            <div className="mt-5 flex items-center gap-2.5">
               <span className="text-xs font-medium text-ink-muted mr-1">Connect:</span>
               <a
                 href={PERSONAL_INFO.social.github}
@@ -90,9 +90,9 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Actual Photograph with circular presentation and subtle hover zoom */}
+          {/* Right Column: Actual Photograph with circular presentation, perfectly calibrated dimensions */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            <div className="group relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden bg-white dark:bg-[#1C2C46] border-2 border-[#D8E4F8] dark:border-[#263F65] shadow-sm hover:border-brand-400 dark:hover:border-brand-400 hover:shadow-md transition-all duration-500 ease-out touch-manipulation">
+            <div className="group relative w-60 h-60 sm:w-68 sm:h-68 lg:w-[272px] lg:h-[272px] rounded-full overflow-hidden bg-white dark:bg-[#1C2C46] border-2 border-[#D8E4F8] dark:border-[#263F65] shadow-sm hover:border-brand-400 dark:hover:border-brand-400 hover:shadow-md transition-all duration-500 ease-out touch-manipulation">
               {photoError ? (
                 <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-canvas-subtle">
                   <p className="text-base font-bold text-ink">Gurpreet Singh</p>
@@ -101,9 +101,9 @@ export default function Hero() {
               ) : (
                 <img
                   src={PERSONAL_INFO.photo}
-                  alt="Gurpreet Singh — Web Developer"
-                  width={320}
-                  height={320}
+                  alt="Gurpreet Singh — Full Stack Developer"
+                  width={272}
+                  height={272}
                   className="w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-[1.04]"
                   onError={() => setPhotoError(true)}
                 />

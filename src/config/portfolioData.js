@@ -27,7 +27,7 @@ export const PERSONAL_INFO = {
   // Natural, honest introductory statement (no AI marketing clichés)
   headline: "Building clean, responsive web applications with deliberate engineering.",
   heroBio:
-    "Full Stack Developer specialising in building responsive, user-focused web applications using React, Tailwind CSS, and modern JavaScript.",
+    "Specialising in building responsive, user-focused web applications using React, Tailwind CSS, and modern JavaScript.",
   bioParagraph1:
     "I’m a third-year Computer Science and Engineering student at Sandip University (2024–2028), currently working as a Web Developer Intern at ThinkBuild. I focus on building responsive, user-friendly web experiences with an emphasis on clean code, reusable components, performance, and practical usability.",
   bioParagraph2:
