@@ -96,9 +96,8 @@ export default function Hero() {
               <div className="group relative rounded-2xl overflow-hidden bg-white dark:bg-[#1C2C46] border border-[#D8E4F8] dark:border-[#263F65] shadow-sm hover:border-brand-300 dark:hover:border-brand-700 hover:shadow-md transition-all duration-500 ease-out touch-manipulation">
                 {photoError ? (
                   <div className="h-[320px] sm:h-[360px] flex flex-col items-center justify-center p-6 text-center bg-canvas-subtle">
-                    <span className="text-xs font-mono font-semibold uppercase text-brand-600 mb-2">Photograph Location</span>
                     <p className="text-sm font-semibold text-ink">Gurpreet Singh</p>
-                    <p className="text-xs text-ink-muted mt-1">Place photo at public/assets/gurpreet.jpg</p>
+                    <p className="text-xs text-ink-muted mt-1">Gurpreet Singh</p>
                   </div>
                 ) : (
                   <img
