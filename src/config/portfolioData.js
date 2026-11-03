@@ -243,7 +243,7 @@ export const TECHNOLOGIES_WORKED_WITH = [
 
 export const INTERNSHIP_EXPERIENCE = [
   {
-    period: "2024 — Present",
+    period: "2026 — Present",
     role: "Web Developer Intern",
     organization: "ThinkBuild",
     type: "Professional Internship",
@@ -263,7 +263,7 @@ export const INTERNSHIP_EXPERIENCE = [
 
 export const LEADERSHIP_AND_HACKATHONS = [
   {
-    period: "2024",
+    period: "2026",
     role: "Organizer & Anchor",
     organization: "Maharashtra Mega Rojgar Mahakumbh (Job Fair)",
     type: "Leadership & Event Management",
@@ -290,7 +290,7 @@ export const LEADERSHIP_AND_HACKATHONS = [
     ],
   },
   {
-    period: "2024",
+    period: "2026",
     role: "Event Organizer",
     organization: "TCS Expert Talk Session",
     type: "Industry-Academic Interface",
@@ -303,7 +303,7 @@ export const LEADERSHIP_AND_HACKATHONS = [
     ],
   },
   {
-    period: "2024",
+    period: "2026",
     role: "Event Lead — Tech Charades",
     organization: "Engineers' Day Celebrations",
     type: "Technical Student Leadership",
