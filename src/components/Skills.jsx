@@ -60,7 +60,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="scroll-mt-20 pt-8 pb-5 sm:pt-10 sm:pb-7 lg:pt-12 lg:pb-8 bg-canvas border-b border-canvas-border"
+      className="scroll-mt-20 pt-8 pb-6 sm:pt-10 sm:pb-8 lg:pt-12 lg:pb-10 bg-[#EAF1FF] dark:bg-[#101827] border-b border-[#D4E3FA] dark:border-[#202F48]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -78,7 +78,7 @@ export default function Skills() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {SKILL_SECTIONS.map((sec) => (
             <div key={sec.category} className="space-y-3">
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-ink border-b border-canvas-border pb-2">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-ink border-b border-[#D4E3FA] dark:border-[#263F65] pb-2">
                 {sec.category}
               </h3>
 
@@ -88,7 +88,7 @@ export default function Skills() {
                   return (
                     <div
                       key={skill.name}
-                      className="group flex items-start gap-2.5 py-1 px-1.5 rounded-md hover:bg-canvas-subtle/80 transition-colors cursor-default"
+                      className="group flex items-start gap-2.5 py-1.5 px-2.5 rounded-lg bg-white/80 dark:bg-[#17253D] hover:bg-white dark:hover:bg-[#1F314E] border border-[#D8E4F8] dark:border-[#263F65] hover:border-brand-400 dark:hover:border-brand-400 transition-all cursor-default shadow-xs"
                     >
                       <Icon
                         className={`w-4 h-4 shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 ${

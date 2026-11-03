@@ -14,7 +14,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 py-8 sm:py-10 lg:py-12 bg-canvas border-b border-canvas-border"
+      className="scroll-mt-20 py-8 sm:py-10 lg:py-12 bg-white dark:bg-[#17243A] border-b border-[#D8E4F8] dark:border-[#202F48]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -41,7 +41,7 @@ export default function About() {
             </p>
 
             {/* Currently Learning with React Icons Compass */}
-            <div className="pt-3 border-t border-canvas-border/80">
+            <div className="pt-3 border-t border-[#D8E4F8] dark:border-[#263F65]">
               <div className="flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">
                 <FiCompass className="w-3.5 h-3.5" />
                 <span>Currently Learning</span>
@@ -55,9 +55,9 @@ export default function About() {
 
           {/* Right Column: Developer Profile (No labels, no GitHub link) */}
           <div className="lg:col-span-5 w-full">
-            <div className="p-4 sm:p-5 rounded-xl bg-canvas-pure border border-canvas-border shadow-subtle space-y-3">
+            <div className="p-4 sm:p-5 rounded-xl bg-[#F5F8FF] dark:bg-[#202F48] border border-[#DCE6F5] dark:border-[#2E4366] shadow-sm space-y-3">
               
-              <div className="pb-2.5 border-b border-canvas-border">
+              <div className="pb-2.5 border-b border-[#DCE6F5] dark:border-[#2E4366]">
                 <h3 className="text-base font-bold text-ink tracking-tight">
                   Gurpreet Singh
                 </h3>
@@ -109,7 +109,7 @@ export default function About() {
               </div>
 
               {/* Humanized Technology Summary */}
-              <div className="pt-2.5 border-t border-canvas-border text-xs text-ink-muted">
+              <div className="pt-2.5 border-t border-[#DCE6F5] dark:border-[#2E4366] text-xs text-ink-muted">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-ink-subtle font-semibold block mb-1">
                   Technologies I Work With
                 </span>
@@ -124,12 +124,12 @@ export default function About() {
         </div>
 
         {/* Core Development Principles: Exclusively using React Icons */}
-        <div className="mt-6 pt-5 sm:mt-7 sm:pt-6 border-t border-canvas-border">
+        <div className="mt-6 pt-5 sm:mt-7 sm:pt-6 border-t border-[#D8E4F8] dark:border-[#263F65]">
           <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle font-semibold block mb-3">
             Core Development Principles
           </span>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-canvas-border">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#D8E4F8] dark:divide-[#263F65]">
             {DEVELOPMENT_VALUES.map((val, idx) => {
               const Icon = VALUE_ICONS[val.iconKey] || FiCheckCircle;
               return (

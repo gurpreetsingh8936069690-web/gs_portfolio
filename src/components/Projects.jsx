@@ -16,7 +16,7 @@ export default function Projects() {
   const embeddedProject = PROJECTS.find((p) => p.id === 'embedded-systems-iot');
 
   return (
-    <section id="projects" className="scroll-mt-20 py-8 sm:py-10 lg:py-14 bg-canvas border-b border-canvas-border">
+    <section id="projects" className="scroll-mt-20 py-8 sm:py-10 lg:py-14 bg-[#F5F8FF] dark:bg-[#101827] border-b border-[#D8E4F8] dark:border-[#202F48]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header: Clean & Simple (No Selected Project badge) */}
@@ -35,7 +35,7 @@ export default function Projects() {
               PROJECT 1: THE CONSISTENT ACADEMY PLATFORM REDESIGN
              ========================================================================= */}
           {academyProject && (
-            <article className="group bg-canvas-pure rounded-2xl border border-canvas-border shadow-card hover:border-brand-200 transition-all duration-300 overflow-hidden">
+            <article className="group bg-white dark:bg-[#17243A] rounded-2xl border border-[#D8E4F8] dark:border-[#263C5F] shadow-card hover:border-brand-400 dark:hover:border-brand-400 hover:shadow-lifted transition-all duration-300 overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 
                 {/* Visual Preview Column (Actual Homepage Screenshot) */}
@@ -87,13 +87,13 @@ export default function Projects() {
                     </p>
 
                     {/* Genuine Contribution */}
-                    <div className="p-3 rounded-xl bg-canvas-subtle border border-canvas-border text-xs text-ink-soft leading-relaxed">
+                    <div className="p-3 rounded-xl bg-[#F5F8FF] dark:bg-[#202F48] border border-[#DCE6F5] dark:border-[#2C4164] text-xs text-ink-soft leading-relaxed">
                       <strong className="text-ink font-semibold">Contribution: </strong>
                       {academyProject.myContribution}
                     </div>
 
                     {/* Compact Specifications */}
-                    <div className="space-y-1.5 py-2 border-y border-canvas-border text-xs">
+                    <div className="space-y-1.5 py-2 border-y border-[#D8E4F8] dark:border-[#263C5F] text-xs">
                       {academyProject.specifications.map((spec) => (
                         <div key={spec.label} className="flex justify-between">
                           <span className="text-ink-muted">{spec.label}:</span>
@@ -107,7 +107,7 @@ export default function Projects() {
                       {academyProject.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-canvas-subtle text-ink border border-canvas-border"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#EAF1FF] dark:bg-[#202F48] text-brand-700 dark:text-brand-300 border border-[#D0E2FD] dark:border-[#2C4164]"
                         >
                           {tech}
                         </span>
@@ -150,7 +150,7 @@ export default function Projects() {
               PROJECT 2: HOME PAGE PROJECT (RV CANVAS)
              ========================================================================= */}
           {homePageProject && (
-            <article className="group bg-canvas-pure rounded-2xl border border-canvas-border shadow-card hover:border-brand-200 transition-all duration-300 overflow-hidden">
+            <article className="group bg-white dark:bg-[#17243A] rounded-2xl border border-[#D8E4F8] dark:border-[#263C5F] shadow-card hover:border-brand-400 dark:hover:border-brand-400 hover:shadow-lifted transition-all duration-300 overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 
                 {/* Project Information Column */}
@@ -165,13 +165,13 @@ export default function Projects() {
                     </p>
 
                     {/* Genuine Contribution */}
-                    <div className="p-3 rounded-xl bg-canvas-subtle border border-canvas-border text-xs text-ink-soft leading-relaxed">
+                    <div className="p-3 rounded-xl bg-[#F5F8FF] dark:bg-[#202F48] border border-[#DCE6F5] dark:border-[#2C4164] text-xs text-ink-soft leading-relaxed">
                       <strong className="text-ink font-semibold">Contribution: </strong>
                       {homePageProject.myContribution}
                     </div>
 
                     {/* Compact Specifications */}
-                    <div className="space-y-1.5 py-2 border-y border-canvas-border text-xs">
+                    <div className="space-y-1.5 py-2 border-y border-[#D8E4F8] dark:border-[#263C5F] text-xs">
                       {homePageProject.specifications.map((spec) => (
                         <div key={spec.label} className="flex justify-between">
                           <span className="text-ink-muted">{spec.label}:</span>
@@ -185,7 +185,7 @@ export default function Projects() {
                       {homePageProject.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-canvas-subtle text-ink border border-canvas-border"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#EAF1FF] dark:bg-[#202F48] text-brand-700 dark:text-brand-300 border border-[#D0E2FD] dark:border-[#2C4164]"
                         >
                           {tech}
                         </span>
@@ -265,7 +265,7 @@ export default function Projects() {
               PROJECT 3: CONTACT MANAGER
              ========================================================================= */}
           {contactManagerProject && (
-            <article className="group bg-canvas-pure rounded-2xl border border-canvas-border shadow-card hover:border-brand-200 transition-all duration-300 overflow-hidden">
+            <article className="group bg-white dark:bg-[#17243A] rounded-2xl border border-[#D8E4F8] dark:border-[#263C5F] shadow-card hover:border-brand-400 dark:hover:border-brand-400 hover:shadow-lifted transition-all duration-300 overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 
                 {/* Visual Preview Column (Actual Contact Manager Screenshot) */}
@@ -317,13 +317,13 @@ export default function Projects() {
                     </p>
 
                     {/* Genuine Contribution */}
-                    <div className="p-3 rounded-xl bg-canvas-subtle border border-canvas-border text-xs text-ink-soft leading-relaxed">
+                    <div className="p-3 rounded-xl bg-[#F5F8FF] dark:bg-[#202F48] border border-[#DCE6F5] dark:border-[#2C4164] text-xs text-ink-soft leading-relaxed">
                       <strong className="text-ink font-semibold">Contribution: </strong>
                       {contactManagerProject.myContribution}
                     </div>
 
                     {/* Compact Specifications */}
-                    <div className="space-y-1.5 py-2 border-y border-canvas-border text-xs">
+                    <div className="space-y-1.5 py-2 border-y border-[#D8E4F8] dark:border-[#263C5F] text-xs">
                       {contactManagerProject.specifications.map((spec) => (
                         <div key={spec.label} className="flex justify-between">
                           <span className="text-ink-muted">{spec.label}:</span>
@@ -337,7 +337,7 @@ export default function Projects() {
                       {contactManagerProject.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-canvas-subtle text-ink border border-canvas-border"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#EAF1FF] dark:bg-[#202F48] text-brand-700 dark:text-brand-300 border border-[#D0E2FD] dark:border-[#2C4164]"
                         >
                           {tech}
                         </span>
@@ -368,7 +368,7 @@ export default function Projects() {
               PROJECT 4: EMBEDDED SYSTEMS / ARDUINO PROJECT (Subtle Hardware-Inspired)
              ========================================================================= */}
           {embeddedProject && (
-            <article className="group bg-canvas-pure rounded-2xl border border-canvas-border shadow-card hover:border-emerald-300 transition-all duration-300 overflow-hidden">
+            <article className="group bg-white dark:bg-[#17243A] rounded-2xl border border-[#D8E4F8] dark:border-[#263C5F] shadow-card hover:border-brand-400 dark:hover:border-brand-400 hover:shadow-lifted transition-all duration-300 overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 
                 {/* Project Information Column */}
@@ -383,13 +383,13 @@ export default function Projects() {
                     </p>
 
                     {/* Hardware Scope */}
-                    <div className="p-3 rounded-xl bg-canvas-subtle border border-canvas-border text-xs text-ink-soft leading-relaxed">
+                    <div className="p-3 rounded-xl bg-[#F5F8FF] dark:bg-[#202F48] border border-[#DCE6F5] dark:border-[#2C4164] text-xs text-ink-soft leading-relaxed">
                       <strong className="text-ink font-semibold">Hardware Scope: </strong>
                       {embeddedProject.myContribution}
                     </div>
 
                     {/* Hardware Specifications */}
-                    <div className="space-y-1.5 py-2 border-y border-canvas-border text-xs">
+                    <div className="space-y-1.5 py-2 border-y border-[#D8E4F8] dark:border-[#263C5F] text-xs">
                       {embeddedProject.specifications.map((spec) => (
                         <div key={spec.label} className="flex justify-between">
                           <span className="text-ink-muted">{spec.label}:</span>
@@ -403,7 +403,7 @@ export default function Projects() {
                       {embeddedProject.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 text-xs font-medium rounded-md bg-canvas-subtle text-ink border border-canvas-border"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-md bg-[#EAF1FF] dark:bg-[#202F48] text-brand-700 dark:text-brand-300 border border-[#D0E2FD] dark:border-[#2C4164]"
                         >
                           {tech}
                         </span>
@@ -573,7 +573,7 @@ export default function Projects() {
         {/* =========================================================================
             SECTION 4: REDESIGNED GITHUB CTA (Clean, authentic, no bulky marketing box)
            ========================================================================= */}
-        <div className="mt-10 sm:mt-12 pt-8 sm:pt-10 border-t border-canvas-border flex flex-col sm:flex-row items-center justify-between gap-5">
+        <div className="mt-10 sm:mt-12 pt-8 sm:pt-10 border-t border-[#D8E4F8] dark:border-[#202F48] flex flex-col sm:flex-row items-center justify-between gap-5">
           <div className="space-y-1 text-center sm:text-left">
             <h3 className="text-base sm:text-lg font-bold text-ink tracking-tight">
               Looking for more repositories and source code?
@@ -587,7 +587,7 @@ export default function Projects() {
             href={PERSONAL_INFO.social.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-ink text-canvas-pure font-medium text-xs sm:text-sm hover:bg-brand-600 hover:text-white hover:-translate-y-0.5 transition-all duration-200 shrink-0 shadow-sm"
+            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-brand-600 text-white font-medium text-xs sm:text-sm hover:bg-brand-700 hover:-translate-y-0.5 transition-all duration-200 shrink-0 shadow-sm hover:shadow"
           >
             <FaGithub className="w-4 h-4" />
             <span>Visit GitHub Profile</span>

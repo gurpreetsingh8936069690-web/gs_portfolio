@@ -6,7 +6,7 @@ export default function LeadershipExperience() {
   const hackathonItems = LEADERSHIP_AND_HACKATHONS.filter((item) => item.type === 'Hackathon');
 
   return (
-    <section id="leadership" className="py-8 sm:py-10 lg:py-12 bg-canvas border-b border-canvas-border">
+    <section id="leadership" className="py-8 sm:py-10 lg:py-12 bg-[#EAF1FF] dark:bg-[#131E31] border-b border-[#D4E3FA] dark:border-[#1E2E48]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header: Clean title without top badges */}
@@ -20,15 +20,15 @@ export default function LeadershipExperience() {
         </div>
 
         {/* 2-Column Split: Campus Leadership on Left, Hackathons on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           
           {/* Column 1: Campus Leadership & Event Coordination */}
-          <div className="lg:col-span-7 space-y-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle font-semibold block border-b border-canvas-border pb-2">
+          <div className="lg:col-span-7 space-y-4 p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1A2840] border border-[#D4E3FA] dark:border-[#263C5F] shadow-sm">
+            <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle font-semibold block border-b border-[#D4E3FA] dark:border-[#263C5F] pb-2">
               Campus Leadership & Event Coordination
             </span>
 
-            <div className="divide-y divide-canvas-border/80">
+            <div className="divide-y divide-[#E2ECF9] dark:divide-[#263C5F]">
               {leadershipItems.map((item, idx) => (
                 <div
                   key={idx}
@@ -41,7 +41,7 @@ export default function LeadershipExperience() {
                     <div className="flex items-center gap-2 text-[11px] font-mono text-ink-muted shrink-0">
                       <span className="text-brand-600 dark:text-brand-400 font-semibold">{item.role}</span>
                       <span>•</span>
-                      <span>{item.period}</span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#EAF1FF] dark:bg-[#203454] text-brand-700 dark:text-brand-300 font-semibold">{item.period}</span>
                     </div>
                   </div>
 
@@ -54,12 +54,12 @@ export default function LeadershipExperience() {
           </div>
 
           {/* Column 2: Hackathons (Confirmed Entries Only) */}
-          <div className="lg:col-span-5 space-y-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold block border-b border-canvas-border pb-2">
+          <div className="lg:col-span-5 space-y-4 p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1A2840] border border-[#D4E3FA] dark:border-[#263C5F] shadow-sm">
+            <span className="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold block border-b border-[#D4E3FA] dark:border-[#263C5F] pb-2">
               Hackathons
             </span>
 
-            <div className="divide-y divide-canvas-border/80">
+            <div className="divide-y divide-[#E2ECF9] dark:divide-[#263C5F]">
               {hackathonItems.map((h, idx) => (
                 <div
                   key={idx}
@@ -70,7 +70,7 @@ export default function LeadershipExperience() {
                       {h.title || h.organization}
                     </h3>
                     <div className="flex items-center gap-2 text-[11px] font-mono text-ink-muted shrink-0">
-                      <span className="text-brand-600 dark:text-brand-400 font-semibold">{h.period}</span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#EAF1FF] dark:bg-[#203454] text-brand-700 dark:text-brand-300 font-semibold">{h.period}</span>
                     </div>
                   </div>
 

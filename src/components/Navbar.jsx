@@ -45,8 +45,8 @@ export default function Navbar({ activeSection }) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled
-          ? 'bg-canvas-pure/95 backdrop-blur-md border-b border-canvas-border shadow-subtle'
-          : 'bg-canvas-pure/85 backdrop-blur-sm border-b border-canvas-border/60'
+          ? 'bg-[#F5F8FF]/95 dark:bg-[#101827]/95 backdrop-blur-md border-b border-[#D8E4F8] dark:border-[#202F48] shadow-sm'
+          : 'bg-[#F5F8FF]/85 dark:bg-[#101827]/85 backdrop-blur-sm border-b border-[#D8E4F8]/70 dark:border-[#202F48]/70'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -59,11 +59,11 @@ export default function Navbar({ activeSection }) {
               className="flex items-center gap-3 group focus:outline-none"
               aria-label="Gurpreet Singh Home"
             >
-              <div className="w-9 h-9 rounded-lg bg-ink text-canvas-pure font-mono font-bold text-xs flex items-center justify-center tracking-tight border border-ink/10 transition-opacity group-hover:opacity-90">
+              <div className="w-9 h-9 rounded-lg bg-[#17233B] dark:bg-[#202F48] text-white font-mono font-bold text-xs flex items-center justify-center tracking-tight border border-brand-500/20 transition-opacity group-hover:opacity-90">
                 {PERSONAL_INFO.initials}
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-ink tracking-tight text-sm sm:text-base leading-tight">
+                <span className="font-bold text-ink tracking-tight text-sm sm:text-base leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                   {PERSONAL_INFO.name}
                 </span>
                 <span className="text-[11px] text-ink-muted font-medium">
@@ -87,7 +87,7 @@ export default function Navbar({ activeSection }) {
                   className={`relative px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
                     isActive
                       ? 'bg-brand-600 text-white shadow-sm'
-                      : 'text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:bg-canvas-subtle'
+                      : 'text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:bg-[#EAF1FF] dark:hover:bg-[#1A2840]'
                   }`}
                 >
                   {item.label}
@@ -102,7 +102,7 @@ export default function Navbar({ activeSection }) {
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-full text-ink-muted hover:text-ink bg-canvas-subtle hover:bg-canvas-border/40 border border-canvas-border transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="p-2 rounded-full text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 bg-[#EAF1FF] dark:bg-[#1A2840] hover:bg-[#DCE8FF] dark:hover:bg-[#263F65] border border-[#D8E4F8] dark:border-[#263F65] transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
               title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             >
@@ -131,7 +131,7 @@ export default function Navbar({ activeSection }) {
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-ink-muted hover:text-ink bg-canvas-subtle border border-canvas-border transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="p-2 rounded-lg text-ink-muted hover:text-ink bg-[#EAF1FF] dark:bg-[#1A2840] border border-[#D8E4F8] dark:border-[#263F65] transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             >
               {isDark ? (
@@ -144,7 +144,7 @@ export default function Navbar({ activeSection }) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-ink-muted hover:text-ink bg-canvas-subtle border border-canvas-border transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="p-2 rounded-lg text-ink-muted hover:text-ink bg-[#EAF1FF] dark:bg-[#1A2840] border border-[#D8E4F8] dark:border-[#263F65] transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -157,7 +157,7 @@ export default function Navbar({ activeSection }) {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-16 bg-canvas-pure z-40 flex flex-col justify-between p-6 overflow-y-auto animate-fade-in border-t border-canvas-border">
+        <div className="md:hidden fixed inset-0 top-16 bg-[#F5F8FF] dark:bg-[#101827] z-40 flex flex-col justify-between p-6 overflow-y-auto animate-fade-in border-t border-[#D8E4F8] dark:border-[#202F48]">
           <div className="flex flex-col space-y-1.5">
             <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle px-3 pt-2 pb-1 font-semibold">
               Menu Navigation
@@ -171,13 +171,13 @@ export default function Navbar({ activeSection }) {
                   onClick={closeMenu}
                   className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-brand-500/10 text-brand-600 font-semibold border border-brand-500/20'
-                      : 'text-ink-soft hover:bg-canvas-subtle'
+                      ? 'bg-brand-500/10 text-brand-600 dark:text-brand-400 font-semibold border border-brand-500/20'
+                      : 'text-ink-soft hover:bg-[#EAF1FF] dark:hover:bg-[#1A2840]'
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="w-2 h-2 rounded-full bg-brand-600"></span>
+                    <span className="w-2 h-2 rounded-full bg-brand-600 dark:bg-brand-400"></span>
                   )}
                 </a>
               );
@@ -199,13 +199,13 @@ export default function Navbar({ activeSection }) {
           </div>
 
           {/* Mobile Footer Meta & Quick Links */}
-          <div className="pt-6 mt-6 border-t border-canvas-border space-y-4">
+          <div className="pt-6 mt-6 border-t border-[#D8E4F8] dark:border-[#202F48] space-y-4">
             <div className="flex items-center gap-4 text-ink-muted">
               <a
                 href={PERSONAL_INFO.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs font-medium hover:text-ink transition-colors"
+                className="flex items-center gap-2 text-xs font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
               >
                 <FaGithub className="w-4 h-4" />
                 <span>GitHub</span>
@@ -215,15 +215,15 @@ export default function Navbar({ activeSection }) {
                   href={PERSONAL_INFO.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs font-medium hover:text-ink transition-colors"
+                  className="flex items-center gap-2 text-xs font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                 >
-                  <FaLinkedin className="w-4 h-4 text-brand-600" />
+                  <FaLinkedin className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                   <span>LinkedIn</span>
                 </a>
               )}
               <a
                 href={`mailto:${PERSONAL_INFO.social.email}`}
-                className="flex items-center gap-2 text-xs font-medium hover:text-ink transition-colors"
+                className="flex items-center gap-2 text-xs font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
               >
                 <HiOutlineMail className="w-4 h-4" />
                 <span>Email</span>

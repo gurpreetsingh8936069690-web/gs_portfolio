@@ -10,6 +10,8 @@ export default {
       colors: {
         canvas: {
           DEFAULT: 'rgb(var(--color-canvas) / <alpha-value>)',
+          alt: 'rgb(var(--color-canvas-alt) / <alpha-value>)',
+          highlight: 'rgb(var(--color-canvas-highlight) / <alpha-value>)',
           pure: 'rgb(var(--color-canvas-pure) / <alpha-value>)',
           subtle: 'rgb(var(--color-canvas-subtle) / <alpha-value>)',
           border: 'rgb(var(--color-canvas-border) / <alpha-value>)',

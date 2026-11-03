@@ -8,10 +8,10 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen min-h-[100dvh] flex items-center pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 border-b border-canvas-border overflow-hidden"
+      className="relative min-h-screen min-h-[100dvh] flex items-center pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 bg-[#F5F8FF] dark:bg-[#101827] border-b border-[#D8E4F8] dark:border-[#202F48] overflow-hidden"
     >
       {/* Subtle architectural background grid */}
-      <div className="absolute inset-0 editorial-grid pointer-events-none opacity-40" />
+      <div className="absolute inset-0 editorial-grid pointer-events-none opacity-60" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -38,7 +38,7 @@ export default function Hero() {
             <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-ink text-canvas-pure font-semibold text-xs sm:text-sm hover:bg-brand-600 hover:text-white transition-all duration-200 shadow-card hover:shadow-lifted group"
+                className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-brand-600 text-white font-semibold text-xs sm:text-sm hover:bg-brand-700 transition-all duration-200 shadow-sm hover:shadow-md group"
               >
                 <span>View My Work</span>
                 <FiArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
@@ -46,7 +46,7 @@ export default function Hero() {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-canvas-pure text-ink font-semibold text-xs sm:text-sm border border-canvas-border hover:border-brand-300 hover:text-brand-600 transition-colors shadow-subtle"
+                className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-white dark:bg-[#1C2C46] text-ink font-semibold text-xs sm:text-sm border border-[#D8E4F8] dark:border-[#263F65] hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors shadow-subtle"
               >
                 <span>Contact Me</span>
               </a>
@@ -57,7 +57,7 @@ export default function Hero() {
                   href={PERSONAL_INFO.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:border-brand-400 transition-colors shadow-subtle"
+                  className="p-2.5 rounded-xl bg-white dark:bg-[#1C2C46] border border-[#D8E4F8] dark:border-[#263F65] text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:border-brand-400 transition-colors shadow-subtle"
                   aria-label="GitHub Profile"
                   title="GitHub Profile"
                 >
@@ -69,7 +69,7 @@ export default function Hero() {
                     href={PERSONAL_INFO.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-brand-600 dark:text-brand-400 hover:text-brand-700 hover:border-brand-400 transition-colors shadow-subtle"
+                    className="p-2.5 rounded-xl bg-white dark:bg-[#1C2C46] border border-[#D8E4F8] dark:border-[#263F65] text-brand-600 dark:text-brand-400 hover:text-brand-700 hover:border-brand-400 transition-colors shadow-subtle"
                     aria-label="LinkedIn Profile"
                     title="LinkedIn Profile"
                   >
@@ -79,7 +79,7 @@ export default function Hero() {
 
                 <a
                   href={`mailto:${PERSONAL_INFO.social.email}`}
-                  className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:border-brand-400 transition-colors shadow-subtle"
+                  className="p-2.5 rounded-xl bg-white dark:bg-[#1C2C46] border border-[#D8E4F8] dark:border-[#263F65] text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:border-brand-400 transition-colors shadow-subtle"
                   aria-label="Direct Email"
                   title="Direct Email"
                 >
@@ -93,7 +93,7 @@ export default function Hero() {
           {/* Right Column: Actual Photograph with subtle hover zoom interaction */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
             <div className="w-full max-w-sm">
-              <div className="group relative rounded-2xl overflow-hidden bg-canvas-pure border border-canvas-border shadow-sm hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-all duration-500 ease-out touch-manipulation">
+              <div className="group relative rounded-2xl overflow-hidden bg-white dark:bg-[#1C2C46] border border-[#D8E4F8] dark:border-[#263F65] shadow-sm hover:border-brand-300 dark:hover:border-brand-700 hover:shadow-md transition-all duration-500 ease-out touch-manipulation">
                 <img
                   src={PERSONAL_INFO.photo}
                   alt="Gurpreet Singh — Web Developer"

@@ -70,7 +70,7 @@ export default function Technologies() {
   return (
     <section
       id="technologies"
-      className="py-6 sm:py-8 lg:py-10 bg-canvas border-b border-canvas-border"
+      className="py-6 sm:py-8 lg:py-10 bg-white dark:bg-[#17243A] border-b border-[#D8E4F8] dark:border-[#202F48]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -93,7 +93,7 @@ export default function Technologies() {
                 className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 ${
                   isActive
                     ? 'bg-brand-600 text-white shadow-sm'
-                    : 'text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:bg-canvas-subtle border border-transparent'
+                    : 'text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 bg-[#F5F8FF] dark:bg-[#202F48] border border-[#DCE6F5] dark:border-[#2C4164]'
                 }`}
               >
                 {cat}
@@ -110,7 +110,7 @@ export default function Technologies() {
             return (
               <div
                 key={tech.name}
-                className="group flex items-center gap-2.5 px-3 py-2 rounded-xl bg-canvas-pure border border-canvas-border shadow-subtle hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm transition-all duration-150 cursor-default"
+                className="group flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#F5F8FF] dark:bg-[#202F48] border border-[#DCE6F5] dark:border-[#2C4164] shadow-xs hover:border-brand-400 dark:hover:border-brand-400 hover:shadow-sm transition-all duration-150 cursor-default"
               >
                 <Icon
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110 ${

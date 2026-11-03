@@ -65,7 +65,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 py-8 sm:py-10 lg:py-14 bg-canvas"
+      className="scroll-mt-20 py-8 sm:py-10 lg:py-14 bg-[#DCE8FF] dark:bg-[#1A2B46] border-b border-[#BFD5F8] dark:border-[#253D63]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -87,7 +87,7 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-4">
             
             {/* Direct Email Card with 1-Click Copy */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-canvas-pure border border-canvas-border shadow-subtle hover:border-brand-400/50 transition-all duration-200 space-y-3">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#202F48] border border-[#BFD5F8] dark:border-[#2B436D] shadow-sm hover:border-brand-400/50 transition-all duration-200 space-y-3">
               <span className="text-[10px] font-mono uppercase tracking-widest text-ink-subtle font-semibold block">
                 Direct Email
               </span>
@@ -108,7 +108,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-canvas-subtle hover:bg-brand-500/10 text-ink hover:text-brand-600 dark:hover:text-brand-400 border border-canvas-border hover:border-brand-500/30 transition-all duration-150 active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F5F8FF] dark:bg-[#17243A] hover:bg-brand-500/10 text-ink hover:text-brand-600 dark:hover:text-brand-400 border border-[#BFD5F8] dark:border-[#2B436D] hover:border-brand-500/30 transition-all duration-150 active:scale-95"
                   aria-label="Copy email address"
                 >
                   {copied ? (
@@ -135,7 +135,7 @@ export default function Contact() {
             </div>
 
             {/* Verified Profiles (GitHub & LinkedIn) */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-canvas-pure border border-canvas-border shadow-subtle hover:border-brand-400/50 transition-all duration-200 space-y-3">
+            <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#202F48] border border-[#BFD5F8] dark:border-[#2B436D] shadow-sm hover:border-brand-400/50 transition-all duration-200 space-y-3">
               <span className="text-[10px] font-mono uppercase tracking-widest text-ink-subtle font-semibold block">
                 Verified Profiles
               </span>
@@ -145,7 +145,7 @@ export default function Contact() {
                   href={PERSONAL_INFO.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xl bg-canvas-subtle hover:bg-brand-500/10 border border-canvas-border hover:border-brand-500/30 transition-all duration-150 group"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[#F5F8FF] dark:bg-[#17243A] hover:bg-brand-500/10 border border-[#BFD5F8] dark:border-[#2B436D] hover:border-brand-500/30 transition-all duration-150 group"
                 >
                   <div className="flex items-center gap-3">
                     <FaGithub className="w-4 h-4 text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors" />
@@ -166,7 +166,7 @@ export default function Contact() {
                     href={PERSONAL_INFO.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3 rounded-xl bg-canvas-subtle hover:bg-brand-500/10 border border-canvas-border hover:border-brand-500/30 transition-all duration-150 group"
+                    className="flex items-center justify-between p-3 rounded-xl bg-[#F5F8FF] dark:bg-[#17243A] hover:bg-brand-500/10 border border-[#BFD5F8] dark:border-[#2B436D] hover:border-brand-500/30 transition-all duration-150 group"
                   >
                     <div className="flex items-center gap-3">
                       <FaLinkedin className="w-4 h-4 text-brand-600 dark:text-brand-400" />
@@ -184,7 +184,7 @@ export default function Contact() {
                 )}
               </div>
 
-              <div className="pt-2 border-t border-canvas-border text-xs text-ink-muted flex items-center gap-2">
+              <div className="pt-2 border-t border-[#BFD5F8] dark:border-[#2B436D] text-xs text-ink-muted flex items-center gap-2">
                 <FiMapPin className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
                 <span>Sandip University, Nashik, Maharashtra, India</span>
               </div>
@@ -194,7 +194,7 @@ export default function Contact() {
 
           {/* Right Column: Working Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-5 sm:p-7 rounded-2xl bg-canvas-pure border border-canvas-border shadow-card">
+            <div className="p-5 sm:p-7 rounded-2xl bg-white dark:bg-[#202F48] border border-[#BFD5F8] dark:border-[#2B436D] shadow-sm">
               <div className="mb-5">
                 <h3 className="text-lg sm:text-xl font-bold text-ink tracking-tight">
                   Send a Direct Message
@@ -237,7 +237,7 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Alex Smith"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-canvas-subtle border border-canvas-border text-ink text-xs sm:text-sm placeholder:text-ink-subtle focus:bg-canvas-pure focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F8FF] dark:bg-[#17243A] border border-[#BFD5F8] dark:border-[#2B436D] text-ink text-xs sm:text-sm placeholder:text-ink-subtle focus:bg-white dark:focus:bg-[#17243A] focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
                     />
                   </div>
 
@@ -253,7 +253,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="alex@example.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-canvas-subtle border border-canvas-border text-ink text-xs sm:text-sm placeholder:text-ink-subtle focus:bg-canvas-pure focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F8FF] dark:bg-[#17243A] border border-[#BFD5F8] dark:border-[#2B436D] text-ink text-xs sm:text-sm placeholder:text-ink-subtle focus:bg-white dark:focus:bg-[#17243A] focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
                     />
                   </div>
                 </div>
@@ -269,7 +269,7 @@ export default function Contact() {
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="Project Inquiry / Internship / Discussion"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-canvas-subtle border border-canvas-border text-ink text-xs sm:text-sm placeholder:text-ink-subtle focus:bg-canvas-pure focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F8FF] dark:bg-[#17243A] border border-[#BFD5F8] dark:border-[#2B436D] text-ink text-xs sm:text-sm placeholder:text-ink-subtle focus:bg-white dark:focus:bg-[#17243A] focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
                   />
                 </div>
 
@@ -285,7 +285,7 @@ export default function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Share project details, requirements, or inquiry..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-canvas-subtle border border-canvas-border text-ink text-xs sm:text-sm placeholder:text-ink-subtle focus:bg-canvas-pure focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all resize-y"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F8FF] dark:bg-[#17243A] border border-[#BFD5F8] dark:border-[#2B436D] text-ink text-xs sm:text-sm placeholder:text-ink-subtle focus:bg-white dark:focus:bg-[#17243A] focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all resize-y"
                   />
                 </div>
 
