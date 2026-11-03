@@ -79,9 +79,9 @@ export default function Skills() {
                       key={skill.name}
                       className="group flex items-start gap-2.5 py-1 px-1.5 rounded-md hover:bg-canvas-subtle/80 transition-colors cursor-default"
                     >
-                      <Icon className="w-3.5 h-3.5 text-brand-600 mt-0.5 shrink-0 transition-transform group-hover:scale-110" />
+                      <Icon className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0 transition-transform group-hover:scale-110" />
                       <div className="leading-tight">
-                        <span className="text-xs font-semibold text-ink group-hover:text-brand-600 transition-colors block">
+                        <span className="text-xs font-semibold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors block">
                           {skill.name}
                         </span>
                         <span className="text-[11px] text-ink-muted leading-tight block">

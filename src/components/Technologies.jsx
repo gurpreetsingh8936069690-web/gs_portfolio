@@ -111,8 +111,8 @@ export default function Technologies() {
                 key={tech.name}
                 className="group flex items-center gap-2.5 px-3 py-2 rounded-xl bg-canvas-pure border border-canvas-border shadow-subtle hover:border-brand-400/60 hover:shadow-sm transition-all duration-150 cursor-default"
               >
-                <Icon className="w-4 h-4 text-brand-600 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                <span className="text-xs font-medium text-ink group-hover:text-brand-600 transition-colors truncate">
+                <Icon className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                <span className="text-xs font-medium text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
                   {tech.name}
                 </span>
               </div>

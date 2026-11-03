@@ -24,7 +24,7 @@ export default function Hero() {
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink tracking-tight leading-[1.08]">
                 Gurpreet Singh
               </h1>
-              <p className="text-lg sm:text-xl lg:text-2xl font-semibold text-brand-700 tracking-tight">
+              <p className="text-lg sm:text-xl lg:text-2xl font-semibold text-brand-600 dark:text-brand-400 tracking-tight">
                 {PERSONAL_INFO.subRole}
               </p>
             </div>
@@ -69,7 +69,7 @@ export default function Hero() {
                     href={PERSONAL_INFO.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-brand-700 hover:text-brand-800 hover:border-brand-300 transition-colors shadow-subtle"
+                    className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-brand-600 dark:text-brand-400 hover:text-brand-700 hover:border-brand-300 transition-colors shadow-subtle"
                     aria-label="LinkedIn Profile"
                     title="LinkedIn Profile"
                   >

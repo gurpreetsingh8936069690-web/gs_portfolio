@@ -31,14 +31,14 @@ export default function InternshipExperience() {
               {/* Header: Company & Role */}
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
                 <div>
-                  <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-brand-600 transition-colors">
+                  <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                     {exp.organization} <span className="text-ink-muted font-normal">—</span> {exp.role}
                   </h3>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs font-mono text-ink-muted">
                   <span className="flex items-center gap-1">
-                    <FiCalendar className="w-3 h-3 text-brand-600" />
+                    <FiCalendar className="w-3 h-3 text-brand-600 dark:text-brand-400" />
                     <span>{exp.period}</span>
                   </span>
                   <span>•</span>

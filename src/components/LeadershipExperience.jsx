@@ -2,8 +2,8 @@ import React from 'react';
 import { LEADERSHIP_AND_HACKATHONS } from '../config/portfolioData';
 
 export default function LeadershipExperience() {
-  const leadershipItems = LEADERSHIP_AND_HACKATHONS.filter((item) => !item.type.includes('Hackathon'));
-  const hackathonItems = LEADERSHIP_AND_HACKATHONS.filter((item) => item.type.includes('Hackathon'));
+  const leadershipItems = LEADERSHIP_AND_HACKATHONS.filter((item) => item.type !== 'Hackathon');
+  const hackathonItems = LEADERSHIP_AND_HACKATHONS.filter((item) => item.type === 'Hackathon');
 
   return (
     <section id="leadership" className="py-8 sm:py-10 lg:py-12 bg-canvas border-b border-canvas-border">
@@ -35,11 +35,11 @@ export default function LeadershipExperience() {
                   className="py-3 sm:py-3.5 group hover:translate-x-1 transition-transform duration-150"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
-                    <h3 className="text-sm sm:text-base font-bold text-ink group-hover:text-brand-600 transition-colors">
+                    <h3 className="text-sm sm:text-base font-bold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                       {item.organization}
                     </h3>
                     <div className="flex items-center gap-2 text-[11px] font-mono text-ink-muted shrink-0">
-                      <span className="text-brand-600 font-semibold">{item.role}</span>
+                      <span className="text-brand-600 dark:text-brand-400 font-semibold">{item.role}</span>
                       <span>•</span>
                       <span>{item.period}</span>
                     </div>
@@ -53,10 +53,10 @@ export default function LeadershipExperience() {
             </div>
           </div>
 
-          {/* Column 2: Hackathon Participations */}
+          {/* Column 2: Hackathons (Confirmed Entries Only) */}
           <div className="lg:col-span-5 space-y-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-brand-600 font-semibold block border-b border-canvas-border pb-2">
-              Hackathon Participations
+            <span className="text-xs font-mono uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold block border-b border-canvas-border pb-2">
+              Hackathons
             </span>
 
             <div className="divide-y divide-canvas-border/80">
@@ -66,11 +66,11 @@ export default function LeadershipExperience() {
                   className="py-3 sm:py-3.5 group hover:translate-x-1 transition-transform duration-150"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
-                    <h3 className="text-sm sm:text-base font-bold text-ink group-hover:text-brand-600 transition-colors">
-                      {h.title}
+                    <h3 className="text-sm sm:text-base font-bold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                      {h.title || h.organization}
                     </h3>
                     <div className="flex items-center gap-2 text-[11px] font-mono text-ink-muted shrink-0">
-                      <span className="text-brand-600 font-semibold">{h.period}</span>
+                      <span className="text-brand-600 dark:text-brand-400 font-semibold">{h.period}</span>
                     </div>
                   </div>
 

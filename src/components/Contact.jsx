@@ -95,7 +95,7 @@ export default function Contact() {
               <div className="space-y-1">
                 <a
                   href={`mailto:${PERSONAL_INFO.social.email}`}
-                  className="text-base sm:text-lg font-bold text-ink hover:text-brand-600 transition-colors break-all block"
+                  className="text-base sm:text-lg font-bold text-ink hover:text-brand-600 dark:hover:text-brand-400 transition-colors break-all block"
                 >
                   {PERSONAL_INFO.social.email}
                 </a>
@@ -108,7 +108,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-canvas-subtle hover:bg-brand-500/10 text-ink hover:text-brand-600 border border-canvas-border hover:border-brand-500/30 transition-all duration-150 active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-canvas-subtle hover:bg-brand-500/10 text-ink hover:text-brand-600 dark:hover:text-brand-400 border border-canvas-border hover:border-brand-500/30 transition-all duration-150 active:scale-95"
                   aria-label="Copy email address"
                 >
                   {copied ? (
@@ -148,9 +148,9 @@ export default function Contact() {
                   className="flex items-center justify-between p-3 rounded-xl bg-canvas-subtle hover:bg-brand-500/10 border border-canvas-border hover:border-brand-500/30 transition-all duration-150 group"
                 >
                   <div className="flex items-center gap-3">
-                    <FaGithub className="w-4 h-4 text-ink group-hover:text-brand-600 transition-colors" />
+                    <FaGithub className="w-4 h-4 text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors" />
                     <div>
-                      <span className="text-xs font-semibold text-ink group-hover:text-brand-600 transition-colors block">
+                      <span className="text-xs font-semibold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors block">
                         GitHub Profile
                       </span>
                       <span className="text-[11px] text-ink-muted">
@@ -158,7 +158,7 @@ export default function Contact() {
                       </span>
                     </div>
                   </div>
-                  <FiExternalLink className="w-3.5 h-3.5 text-ink-subtle group-hover:text-brand-600 transition-colors" />
+                  <FiExternalLink className="w-3.5 h-3.5 text-ink-subtle group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors" />
                 </a>
 
                 {PERSONAL_INFO.social.linkedin && (
@@ -169,9 +169,9 @@ export default function Contact() {
                     className="flex items-center justify-between p-3 rounded-xl bg-canvas-subtle hover:bg-brand-500/10 border border-canvas-border hover:border-brand-500/30 transition-all duration-150 group"
                   >
                     <div className="flex items-center gap-3">
-                      <FaLinkedin className="w-4 h-4 text-brand-600" />
+                      <FaLinkedin className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                       <div>
-                        <span className="text-xs font-semibold text-ink group-hover:text-brand-600 transition-colors block">
+                        <span className="text-xs font-semibold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors block">
                           LinkedIn Profile
                         </span>
                         <span className="text-[11px] text-ink-muted">
@@ -179,7 +179,7 @@ export default function Contact() {
                         </span>
                       </div>
                     </div>
-                    <FiExternalLink className="w-3.5 h-3.5 text-ink-subtle group-hover:text-brand-600 transition-colors" />
+                    <FiExternalLink className="w-3.5 h-3.5 text-ink-subtle group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors" />
                   </a>
                 )}
               </div>

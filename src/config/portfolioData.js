@@ -7,8 +7,8 @@
  * ============================================================================
  */
 
-// Place your resume PDF in public/assets/resume.pdf or paste your hosted URL here.
-export const RESUME_URL = "/assets/resume.pdf";
+// Verified Google Drive link for resume
+export const RESUME_URL = "https://drive.google.com/file/d/1eWxG-ztdEE_Zf5kwVgB_R6NSCYNgVM1A/view?usp=sharing";
 
 export const PERSONAL_INFO = {
   name: "Gurpreet Singh",
@@ -277,19 +277,6 @@ export const LEADERSHIP_AND_HACKATHONS = [
     ],
   },
   {
-    period: "2026 (Upcoming)",
-    role: "Discipline Coordinator",
-    organization: "SunHacks 2K26",
-    type: "Hackathon Coordination",
-    location: "Sandip University",
-    status: "Appointed",
-    description:
-      "Selected as Discipline Coordinator for SunHacks 2K26, overseeing participant safety, event decorum, and venue logistics across a multi-day hackathon.",
-    highlights: [
-      "Managing venue protocol, participant entry, and hackathon operational flow.",
-    ],
-  },
-  {
     period: "2024 — 2025",
     role: "Discipline Coordinator",
     organization: "Sandip Utsav",
@@ -331,8 +318,9 @@ export const LEADERSHIP_AND_HACKATHONS = [
   {
     period: "2024",
     role: "Participant",
-    organization: "NASA Space Apps Challenge",
-    type: "Global Hackathon",
+    organization: "NASA Space Apps Challenge — 2024",
+    title: "NASA Space Apps Challenge — 2024",
+    type: "Hackathon",
     location: "Online / Global",
     status: "Participant",
     description:
@@ -344,12 +332,13 @@ export const LEADERSHIP_AND_HACKATHONS = [
   {
     period: "2025",
     role: "Participant",
-    organization: "SunHacks 2K25",
-    type: "National Hackathon",
+    organization: "Sun Hacks — 2025",
+    title: "Sun Hacks — 2025",
+    type: "Hackathon",
     location: "Sandip University",
     status: "Participant",
     description:
-      "Participated in SunHacks 2K25, building and prototyping technical software solutions under fast-paced hackathon time constraints.",
+      "Participated in Sun Hacks, building and prototyping technical software solutions under fast-paced hackathon time constraints.",
     highlights: [
       "Collaborative 24-hour sprint prototyping a functional technical solution.",
     ],
