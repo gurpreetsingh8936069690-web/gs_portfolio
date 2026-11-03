@@ -8,7 +8,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative pt-16 pb-6 sm:pt-20 sm:pb-8 lg:pt-20 lg:pb-8 border-b border-canvas-border overflow-hidden"
+      className="relative pt-14 pb-6 sm:pt-16 sm:pb-8 lg:pt-16 lg:pb-8 border-b border-canvas-border overflow-hidden"
     >
       {/* Subtle architectural background grid */}
       <div className="absolute inset-0 editorial-grid pointer-events-none opacity-40" />
@@ -19,18 +19,6 @@ export default function Hero() {
           {/* Main Editorial Content Column */}
           <div className="lg:col-span-7 flex flex-col items-start justify-center">
             
-            {/* Status & Academic Micro-badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-canvas-pure border border-canvas-border shadow-subtle mb-3 sm:mb-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-semibold text-ink-soft tracking-wide">
-                Web Developer Intern at ThinkBuild
-              </span>
-              <span className="text-ink-subtle">•</span>
-              <span className="text-xs text-ink-muted">
-                B.Tech CSE, Sandip University
-              </span>
-            </div>
-
             {/* Name & Primary Headline */}
             <div className="space-y-1 sm:space-y-1.5">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink tracking-tight leading-[1.08]">
@@ -102,16 +90,15 @@ export default function Hero() {
 
           </div>
 
-          {/* Right Column: Actual Photograph (Natural, Professional, No Artificial Decorations) */}
+          {/* Right Column: Actual Photograph with subtle hover zoom interaction */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
             <div className="w-full max-w-sm">
-              <div className="relative rounded-2xl overflow-hidden bg-canvas-pure border border-canvas-border shadow-card">
+              <div className="group relative rounded-2xl overflow-hidden bg-canvas-pure border border-canvas-border shadow-card hover:border-brand-300 hover:shadow-lifted transition-all duration-300">
                 <img
                   src={PERSONAL_INFO.photo}
                   alt="Gurpreet Singh — Web Developer"
-                  className="w-full h-[320px] sm:h-[360px] object-cover object-top filter contrast-[1.02]"
+                  className="w-full h-[320px] sm:h-[360px] object-cover object-top filter contrast-[1.02] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   onError={(e) => {
-                    // Fallback to placeholder notice if image cannot load
                     e.target.onerror = null;
                     e.target.parentElement.innerHTML = `
                       <div class="h-[320px] sm:h-[360px] flex flex-col items-center justify-center p-6 text-center bg-canvas-subtle">
@@ -122,17 +109,6 @@ export default function Hero() {
                     `;
                   }}
                 />
-                
-                {/* Natural Editorial Caption */}
-                <div className="p-3 sm:p-3.5 bg-canvas-pure/95 backdrop-blur-sm border-t border-canvas-border flex items-center justify-between text-xs">
-                  <div>
-                    <span className="font-bold text-ink block leading-tight">Gurpreet Singh</span>
-                    <span className="text-[11px] text-ink-muted">Web Developer • Sandip University</span>
-                  </div>
-                  <span className="px-2 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px] font-semibold border border-brand-200">
-                    B.Tech CSE '28
-                  </span>
-                </div>
               </div>
             </div>
           </div>

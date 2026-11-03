@@ -338,21 +338,21 @@ export const LEADERSHIP_AND_HACKATHONS = [
 
 export const DEVELOPMENT_VALUES = [
   {
-    title: "Responsive Layout Fidelity",
+    title: "Clean, Responsive Layouts",
     description:
-      "Every interface must adapt naturally to 320px, 768px, 1024px, and 1440px+ displays without layout shifts, clipped text, or broken touch targets.",
+      "Making sure interfaces adapt properly to any screen size without broken layouts or horizontal overflow.",
     iconKey: "responsive",
   },
   {
-    title: "Clean Component Modularity",
+    title: "Reusable Components",
     description:
-      "Structuring readable, reusable React components with clear prop interfaces, sensible state boundaries, and maintainable folder hierarchies.",
+      "Writing modular React components that are straightforward to read, test, and update over time.",
     iconKey: "component",
   },
   {
-    title: "Engineering Honesty",
+    title: "Practical Code",
     description:
-      "Representing technical depth truthfully, backing every claim with authentic codebases, working deployments, and continuous hands-on learning.",
+      "Focusing on real implementations and verified code rather than exaggerated claims or buzzwords.",
     iconKey: "integrity",
   },
 ];
