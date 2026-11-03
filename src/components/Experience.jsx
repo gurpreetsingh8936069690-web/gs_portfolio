@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import {
-  Briefcase,
-  Award,
-  Calendar,
-  MapPin,
-  CheckCircle2,
-  Users,
-  Compass,
-  Mic,
-  Shield,
-  Lightbulb,
-} from 'lucide-react';
+  FiBriefcase as Briefcase,
+  FiAward as Award,
+  FiCalendar as Calendar,
+  FiMapPin as MapPin,
+  FiCheckCircle as CheckCircle2,
+  FiUsers as Users,
+  FiCompass as Compass,
+  FiMic as Mic,
+  FiShield as Shield,
+  FiZap as Lightbulb,
+} from 'react-icons/fi';
 import { EXPERIENCES, HACKATHONS } from '../config/portfolioData';
 
 export default function Experience() {

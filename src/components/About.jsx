@@ -1,13 +1,13 @@
 import React from 'react';
-import { Layout, Component, ShieldCheck, Compass } from 'lucide-react';
+import { FiLayout, FiLayers, FiCheckCircle, FiCompass } from 'react-icons/fi';
 import { FaGraduationCap, FaBriefcase, FaMapMarkerAlt } from 'react-icons/fa';
 import { PERSONAL_INFO, DEVELOPMENT_VALUES } from '../config/portfolioData';
 
-// Core Development Principles: Exclusively using Lucide React icons
+// Core Development Principles: Using React Icons
 const VALUE_ICONS = {
-  responsive: Layout,
-  component: Component,
-  integrity: ShieldCheck,
+  responsive: FiLayout,
+  component: FiLayers,
+  integrity: FiCheckCircle,
 };
 
 export default function About() {
@@ -18,10 +18,10 @@ export default function About() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header: Clean title without top badges */}
+        {/* Section Header: Clean title without decorative tags or badges */}
         <div className="max-w-3xl mb-5 sm:mb-6">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
-            Engineering with focus, curiosity, and practical thinking.
+            Engineering with focus, curiosity, and practical discipline.
           </h2>
         </div>
 
@@ -40,10 +40,10 @@ export default function About() {
               {PERSONAL_INFO.bioParagraph3}
             </p>
 
-            {/* Currently Learning with Lucide Compass Icon */}
+            {/* Currently Learning with React Icons Compass */}
             <div className="pt-3 border-t border-canvas-border/80">
               <div className="flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">
-                <Compass className="w-3.5 h-3.5 stroke-[1.75]" />
+                <FiCompass className="w-3.5 h-3.5" />
                 <span>Currently Learning</span>
               </div>
               <p className="text-xs text-ink leading-relaxed">
@@ -53,22 +53,14 @@ export default function About() {
             </div>
           </div>
 
-          {/* Right Column: Developer Profile (No GitHub link, humanized stack summary) */}
+          {/* Right Column: Developer Profile (No labels, no GitHub link) */}
           <div className="lg:col-span-5 w-full">
             <div className="p-4 sm:p-5 rounded-xl bg-canvas-pure border border-canvas-border shadow-subtle space-y-3">
               
-              <div className="flex items-center justify-between pb-2.5 border-b border-canvas-border">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold block">
-                    Developer Profile
-                  </span>
-                  <h3 className="text-base font-bold text-ink tracking-tight">
-                    Gurpreet Singh
-                  </h3>
-                </div>
-                <div className="w-7 h-7 rounded-lg bg-ink text-canvas-pure font-mono font-bold text-xs flex items-center justify-center">
-                  GS
-                </div>
+              <div className="pb-2.5 border-b border-canvas-border">
+                <h3 className="text-base font-bold text-ink tracking-tight">
+                  Gurpreet Singh
+                </h3>
               </div>
 
               {/* Verified Facts */}
@@ -131,7 +123,7 @@ export default function About() {
 
         </div>
 
-        {/* Core Development Principles: Strictly Using Lucide React Icons */}
+        {/* Core Development Principles: Exclusively using React Icons */}
         <div className="mt-6 pt-5 sm:mt-7 sm:pt-6 border-t border-canvas-border">
           <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle font-semibold block mb-3">
             Core Development Principles
@@ -139,14 +131,14 @@ export default function About() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-canvas-border">
             {DEVELOPMENT_VALUES.map((val, idx) => {
-              const Icon = VALUE_ICONS[val.iconKey] || ShieldCheck;
+              const Icon = VALUE_ICONS[val.iconKey] || FiCheckCircle;
               return (
                 <div
                   key={val.title}
                   className={`py-2 md:py-0 ${idx === 0 ? 'md:pr-5' : idx === 1 ? 'md:px-5' : 'md:pl-5'} group transition-colors`}
                 >
                   <div className="flex items-center gap-2 mb-1">
-                    <Icon className="w-4 h-4 stroke-[1.75] text-brand-600 dark:text-brand-400 shrink-0" />
+                    <Icon className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" />
                     <h4 className="text-xs sm:text-sm font-bold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                       {val.title}
                     </h4>

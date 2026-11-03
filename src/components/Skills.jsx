@@ -1,6 +1,17 @@
 import React from 'react';
 import { FaTerminal, FaDatabase, FaJava, FaGithub, FaCss3Alt } from 'react-icons/fa';
-import { SiJavascript, SiCplusplus, SiC, SiReact, SiTailwindcss, SiHtml5, SiVite, SiGit, SiPostman, SiFigma } from 'react-icons/si';
+import {
+  SiJavascript,
+  SiCplusplus,
+  SiC,
+  SiReact,
+  SiTailwindcss,
+  SiHtml5,
+  SiVite,
+  SiGit,
+  SiPostman,
+  SiFigma,
+} from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 import { FiLayers, FiCode } from 'react-icons/fi';
 
@@ -8,39 +19,39 @@ const SKILL_SECTIONS = [
   {
     category: "Core Languages",
     items: [
-      { name: "JavaScript (ES6+)", icon: SiJavascript, note: "Modern web runtime, DOM & async" },
-      { name: "C++", icon: SiCplusplus, note: "OOP, pointers & algorithms" },
-      { name: "C", icon: SiC, note: "Procedural foundations & memory discipline" },
-      { name: "Java", icon: FaJava, note: "Core OOP fundamentals & JVM syntax" },
+      { name: "JavaScript (ES6+)", icon: SiJavascript, color: "#F7DF1E", note: "Modern web runtime, DOM & async" },
+      { name: "C++", icon: SiCplusplus, color: "#00599C", note: "OOP, pointers & algorithms" },
+      { name: "C", icon: SiC, color: "#659AD2", note: "Procedural foundations & memory discipline" },
+      { name: "Java", icon: FaJava, color: "#ED8B00", note: "Core OOP fundamentals & JVM syntax" },
     ],
   },
   {
     category: "Web Technologies",
     items: [
-      { name: "React.js", icon: SiReact, note: "Components, hooks & state architecture" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, note: "Utility-first responsive layouts" },
-      { name: "HTML5", icon: SiHtml5, note: "Semantic document structure" },
-      { name: "CSS3", icon: FaCss3Alt, note: "Flexbox, CSS Grid & transitions" },
-      { name: "Vite", icon: SiVite, note: "Next-gen frontend build tooling" },
+      { name: "React.js", icon: SiReact, color: "#61DAFB", note: "Components, hooks & state architecture" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", note: "Utility-first responsive layouts" },
+      { name: "HTML5", icon: SiHtml5, color: "#E34F26", note: "Semantic document structure" },
+      { name: "CSS3", icon: FaCss3Alt, color: "#1572B6", note: "Flexbox, CSS Grid & transitions" },
+      { name: "Vite", icon: SiVite, color: "#646CFF", note: "Next-gen frontend build tooling" },
     ],
   },
   {
     category: "Developer Tools & Workflow",
     items: [
-      { name: "Git", icon: SiGit, note: "Branch management & version tracking" },
-      { name: "GitHub", icon: FaGithub, note: "Repository management & deployment" },
-      { name: "VS Code", icon: VscVscode, note: "Primary IDE & debugging" },
-      { name: "Postman", icon: SiPostman, note: "REST API testing & inspection" },
-      { name: "Figma", icon: SiFigma, note: "Design review & layout translation" },
+      { name: "Git", icon: SiGit, color: "#F05032", note: "Branch management & version tracking" },
+      { name: "GitHub", icon: FaGithub, color: "currentColor", isAdaptive: true, note: "Repository management & deployment" },
+      { name: "VS Code", icon: VscVscode, color: "#007ACC", note: "Primary IDE & debugging" },
+      { name: "Postman", icon: SiPostman, color: "#FF6C37", note: "REST API testing & inspection" },
+      { name: "Figma", icon: SiFigma, color: "#F24E1E", note: "Design review & layout translation" },
     ],
   },
   {
     category: "Computer Science Fundamentals",
     items: [
-      { name: "OOP", icon: FiLayers, note: "Inheritance, encapsulation & modularity" },
-      { name: "Data Structures", icon: FiCode, note: "Arrays, lists, stacks & queues" },
-      { name: "DBMS Fundamentals", icon: FaDatabase, note: "Relational database concepts & SQL" },
-      { name: "REST API Integration", icon: FaTerminal, note: "Asynchronous fetch & JSON data handling" },
+      { name: "OOP", icon: FiLayers, color: "#6366F1", note: "Inheritance, encapsulation & modularity" },
+      { name: "Data Structures", icon: FiCode, color: "#10B981", note: "Arrays, lists, stacks & queues" },
+      { name: "DBMS Fundamentals", icon: FaDatabase, color: "#336791", note: "Relational database concepts & SQL" },
+      { name: "REST API Integration", icon: FaTerminal, color: "#EC4899", note: "Asynchronous fetch & JSON data handling" },
     ],
   },
 ];
@@ -56,7 +67,7 @@ export default function Skills() {
         {/* Section Header: Clean title without top badges */}
         <div className="max-w-3xl mb-6 sm:mb-8">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
-            Technical Capabilities
+            Primary Stack Focus
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
             Core programming languages, frontend tools, and computer science foundations verified through coursework and projects.
@@ -79,7 +90,12 @@ export default function Skills() {
                       key={skill.name}
                       className="group flex items-start gap-2.5 py-1 px-1.5 rounded-md hover:bg-canvas-subtle/80 transition-colors cursor-default"
                     >
-                      <Icon className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 mt-0.5 shrink-0 transition-transform group-hover:scale-110" />
+                      <Icon
+                        className={`w-4 h-4 shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 ${
+                          skill.isAdaptive ? 'text-ink' : ''
+                        }`}
+                        style={!skill.isAdaptive ? { color: skill.color } : undefined}
+                      />
                       <div className="leading-tight">
                         <span className="text-xs font-semibold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors block">
                           {skill.name}

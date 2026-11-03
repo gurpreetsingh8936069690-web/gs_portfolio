@@ -78,16 +78,6 @@ export default function Projects() {
                 {/* Project Information Column */}
                 <div className="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 text-xs font-semibold">
-                        {academyProject.badge}
-                      </span>
-                      <span className="text-xs text-ink-subtle">•</span>
-                      <span className="text-xs text-ink-muted font-medium">
-                        {academyProject.category}
-                      </span>
-                    </div>
-
                     <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
                       {academyProject.title}
                     </h3>
@@ -166,16 +156,6 @@ export default function Projects() {
                 {/* Project Information Column */}
                 <div className="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between space-y-4 order-2 lg:order-1">
                   <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800/60 text-xs font-semibold">
-                        {homePageProject.badge}
-                      </span>
-                      <span className="text-xs text-ink-subtle">•</span>
-                      <span className="text-xs text-ink-muted font-medium">
-                        {homePageProject.category}
-                      </span>
-                    </div>
-
                     <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
                       {homePageProject.title}
                     </h3>
@@ -328,16 +308,6 @@ export default function Projects() {
                 {/* Project Information Column */}
                 <div className="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold">
-                        {contactManagerProject.badge}
-                      </span>
-                      <span className="text-xs text-ink-subtle">•</span>
-                      <span className="text-xs text-ink-muted font-medium">
-                        {contactManagerProject.category}
-                      </span>
-                    </div>
-
                     <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
                       {contactManagerProject.title}
                     </h3>
@@ -404,17 +374,6 @@ export default function Projects() {
                 {/* Project Information Column */}
                 <div className="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between space-y-4 order-2 lg:order-1">
                   <div className="space-y-3">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold flex items-center gap-1">
-                        <FiCpu className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                        <span>{embeddedProject.badge}</span>
-                      </span>
-                      <span className="text-xs text-ink-subtle">•</span>
-                      <span className="text-xs text-ink-muted font-medium">
-                        {embeddedProject.category}
-                      </span>
-                    </div>
-
                     <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
                       {embeddedProject.title}
                     </h3>

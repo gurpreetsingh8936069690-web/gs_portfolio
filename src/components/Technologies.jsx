@@ -106,12 +106,18 @@ export default function Technologies() {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
           {filteredItems.map((tech) => {
             const Icon = TECH_ICON_MAP[tech.iconKey] || FiSliders;
+            const isAdaptive = tech.name === 'GitHub' || tech.name === 'Express.js';
             return (
               <div
                 key={tech.name}
-                className="group flex items-center gap-2.5 px-3 py-2 rounded-xl bg-canvas-pure border border-canvas-border shadow-subtle hover:border-brand-400/60 hover:shadow-sm transition-all duration-150 cursor-default"
+                className="group flex items-center gap-2.5 px-3 py-2 rounded-xl bg-canvas-pure border border-canvas-border shadow-subtle hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm transition-all duration-150 cursor-default"
               >
-                <Icon className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                <Icon
+                  className={`w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110 ${
+                    isAdaptive ? 'text-ink' : ''
+                  }`}
+                  style={!isAdaptive && tech.brandColor ? { color: tech.brandColor } : undefined}
+                />
                 <span className="text-xs font-medium text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
                   {tech.name}
                 </span>

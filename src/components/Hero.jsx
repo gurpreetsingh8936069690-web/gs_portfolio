@@ -93,11 +93,11 @@ export default function Hero() {
           {/* Right Column: Actual Photograph with subtle hover zoom interaction */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
             <div className="w-full max-w-sm">
-              <div className="group relative rounded-2xl overflow-hidden bg-canvas-pure border border-canvas-border shadow-card hover:border-brand-300 hover:shadow-lifted transition-all duration-300">
+              <div className="group relative rounded-2xl overflow-hidden bg-canvas-pure border border-canvas-border shadow-sm hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md transition-all duration-500 ease-out touch-manipulation">
                 <img
                   src={PERSONAL_INFO.photo}
                   alt="Gurpreet Singh — Web Developer"
-                  className="w-full h-[320px] sm:h-[360px] object-cover object-top filter contrast-[1.02] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  className="w-full h-[320px] sm:h-[360px] object-cover object-top filter contrast-[1.02] transition-all duration-700 ease-out group-hover:scale-[1.03] group-hover:-translate-y-0.5"
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.parentElement.innerHTML = `
