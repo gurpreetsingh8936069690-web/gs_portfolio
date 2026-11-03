@@ -293,7 +293,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ink text-canvas-pure font-semibold text-xs sm:text-sm hover:bg-brand-600 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 shadow-card hover:shadow-lifted active:scale-[0.99]"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 shadow-sm hover:shadow active:scale-[0.99]"
                   >
                     {isSubmitting ? (
                       <>

@@ -5,24 +5,24 @@
 :root {
   --color-canvas: 250 250 250;
   --color-canvas-pure: 255 255 255;
-  --color-canvas-subtle: 244 244 245;
-  --color-canvas-border: 228 228 231;
-  --color-canvas-border-subtle: 240 240 242;
-  --color-ink: 9 9 11;
-  --color-ink-soft: 39 39 42;
+  --color-canvas-subtle: 244 245 247;
+  --color-canvas-border: 228 231 236;
+  --color-canvas-border-subtle: 241 243 246;
+  --color-ink: 15 23 42;
+  --color-ink-soft: 51 65 85;
   --color-ink-muted: 100 116 139;
   --color-ink-faint: 148 163 184;
-  --color-ink-subtle: 161 161 170;
+  --color-ink-subtle: 156 163 175;
   color-scheme: light;
 }
 
 html.dark,
 .dark {
-  --color-canvas: 11 15 25;
-  --color-canvas-pure: 18 24 38;
-  --color-canvas-subtle: 28 37 56;
-  --color-canvas-border: 41 53 78;
-  --color-canvas-border-subtle: 28 37 56;
+  --color-canvas: 15 23 42;
+  --color-canvas-pure: 24 34 53;
+  --color-canvas-subtle: 30 41 59;
+  --color-canvas-border: 51 65 85;
+  --color-canvas-border-subtle: 39 52 75;
   --color-ink: 248 250 252;
   --color-ink-soft: 226 232 240;
   --color-ink-muted: 156 163 175;
@@ -43,13 +43,13 @@ body {
   color: rgb(var(--color-ink));
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -57,25 +57,25 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D4D4D8;
+  background: #D1D5DB;
   border-radius: 4px;
 }
 
 html.dark ::-webkit-scrollbar-thumb,
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #475569;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A1A1AA;
+  background: #9CA3AF;
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover,
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #64748B;
 }
 
-/* Focus ring accessibility */
+/* Focus ring accessibility with brand blue */
 :focus-visible {
   outline: 2px solid #2563EB;
   outline-offset: 2px;
@@ -97,15 +97,15 @@ html.dark ::-webkit-scrollbar-thumb:hover,
 .editorial-grid {
   background-size: 32px 32px;
   background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
 }
 
 html.dark .editorial-grid,
 .dark .editorial-grid {
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(248, 250, 252, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 250, 252, 0.035) 1px, transparent 1px);
 }
 
 /* Text balance utility */

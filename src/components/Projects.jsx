@@ -78,7 +78,7 @@ export default function Projects() {
                 {/* Project Information Column */}
                 <div className="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
-                    <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
                       {academyProject.title}
                     </h3>
 
@@ -121,7 +121,7 @@ export default function Projects() {
                       href={academyProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink text-canvas-pure font-semibold text-xs hover:bg-brand-600 hover:text-white transition-colors shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white font-semibold text-xs hover:bg-brand-700 transition-colors shadow-sm"
                     >
                       <span>Live Demo</span>
                       <FiExternalLink className="w-3.5 h-3.5" />
@@ -132,7 +132,7 @@ export default function Projects() {
                         href={academyProject.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-canvas-pure text-ink font-semibold text-xs border border-canvas-border hover:border-ink/40 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-canvas-pure text-ink font-semibold text-xs border border-canvas-border hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                       >
                         <FaGithub className="w-3.5 h-3.5" />
                         <span>Source Code</span>
@@ -156,7 +156,7 @@ export default function Projects() {
                 {/* Project Information Column */}
                 <div className="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between space-y-4 order-2 lg:order-1">
                   <div className="space-y-3">
-                    <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
                       {homePageProject.title}
                     </h3>
 
@@ -210,7 +210,7 @@ export default function Projects() {
                         href={homePageProject.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-canvas-pure text-ink font-semibold text-xs border border-canvas-border hover:border-ink/40 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-canvas-pure text-ink font-semibold text-xs border border-canvas-border hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                       >
                         <FaGithub className="w-3.5 h-3.5" />
                         <span>Source Code</span>
@@ -308,7 +308,7 @@ export default function Projects() {
                 {/* Project Information Column */}
                 <div className="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
-                    <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
                       {contactManagerProject.title}
                     </h3>
 
@@ -351,7 +351,7 @@ export default function Projects() {
                       href={contactManagerProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink text-canvas-pure font-semibold text-xs hover:bg-brand-600 hover:text-white transition-colors shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white font-semibold text-xs hover:bg-brand-700 transition-colors shadow-sm"
                     >
                       <span>Live Demo</span>
                       <FiExternalLink className="w-3.5 h-3.5" />
@@ -374,7 +374,7 @@ export default function Projects() {
                 {/* Project Information Column */}
                 <div className="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between space-y-4 order-2 lg:order-1">
                   <div className="space-y-3">
-                    <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-ink tracking-tight hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
                       {embeddedProject.title}
                     </h3>
 
@@ -417,7 +417,7 @@ export default function Projects() {
                       href={embeddedProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 text-white font-semibold text-xs hover:bg-emerald-700 transition-colors shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white font-semibold text-xs hover:bg-brand-700 transition-colors shadow-sm"
                     >
                       <FaGithub className="w-3.5 h-3.5" />
                       <span>Explore GitHub Code</span>

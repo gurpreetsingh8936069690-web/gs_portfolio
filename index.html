@@ -19,12 +19,13 @@
       rel="stylesheet"
     />
 
-    <!-- Theme Initialization: Bright professional light theme by default -->
+    <!-- Theme Initialization: Respect system preference on first visit, persist user selection -->
     <script>
       (function() {
         try {
           var saved = localStorage.getItem('theme');
-          if (saved === 'dark') {
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');

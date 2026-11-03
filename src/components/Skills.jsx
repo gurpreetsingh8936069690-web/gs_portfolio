@@ -67,7 +67,7 @@ export default function Skills() {
         {/* Section Header: Clean title without top badges */}
         <div className="max-w-3xl mb-6 sm:mb-8">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
-            Primary Stack Focus
+            Primary Stack Focus & Technical Capabilities
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
             Core programming languages, frontend tools, and computer science foundations verified through coursework and projects.

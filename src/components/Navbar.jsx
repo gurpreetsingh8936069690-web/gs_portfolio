@@ -84,10 +84,10 @@ export default function Navbar({ activeSection }) {
                 <a
                   key={item.id}
                   href={item.href}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
                     isActive
-                      ? 'bg-ink text-canvas-pure shadow-sm'
-                      : 'text-ink-muted hover:text-ink hover:bg-canvas-subtle'
+                      ? 'bg-brand-600 text-white shadow-sm'
+                      : 'text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:bg-canvas-subtle'
                   }`}
                 >
                   {item.label}

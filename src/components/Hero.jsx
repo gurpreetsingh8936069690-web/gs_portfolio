@@ -57,7 +57,7 @@ export default function Hero() {
                   href={PERSONAL_INFO.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-ink-muted hover:text-ink hover:border-ink/40 transition-colors shadow-subtle"
+                  className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:border-brand-400 transition-colors shadow-subtle"
                   aria-label="GitHub Profile"
                   title="GitHub Profile"
                 >
@@ -69,7 +69,7 @@ export default function Hero() {
                     href={PERSONAL_INFO.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-brand-600 dark:text-brand-400 hover:text-brand-700 hover:border-brand-300 transition-colors shadow-subtle"
+                    className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-brand-600 dark:text-brand-400 hover:text-brand-700 hover:border-brand-400 transition-colors shadow-subtle"
                     aria-label="LinkedIn Profile"
                     title="LinkedIn Profile"
                   >
@@ -79,7 +79,7 @@ export default function Hero() {
 
                 <a
                   href={`mailto:${PERSONAL_INFO.social.email}`}
-                  className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-ink-muted hover:text-ink hover:border-ink/40 transition-colors shadow-subtle"
+                  className="p-2.5 rounded-xl bg-canvas-pure border border-canvas-border text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:border-brand-400 transition-colors shadow-subtle"
                   aria-label="Direct Email"
                   title="Direct Email"
                 >

@@ -92,8 +92,8 @@ export default function Technologies() {
                 onClick={() => setActiveFilter(cat)}
                 className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-150 ${
                   isActive
-                    ? 'bg-ink text-canvas-pure shadow-sm'
-                    : 'text-ink-muted hover:text-ink hover:bg-canvas-subtle border border-transparent'
+                    ? 'bg-brand-600 text-white shadow-sm'
+                    : 'text-ink-muted hover:text-brand-600 dark:hover:text-brand-400 hover:bg-canvas-subtle border border-transparent'
                 }`}
               >
                 {cat}
