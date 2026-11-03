@@ -90,9 +90,7 @@ export default function Footer() {
         {/* Bottom Bar: Attributions & Rights */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} Gurpreet Singh. All rights reserved.</p>
-          <p className="font-mono text-[11px] text-slate-500">
-            React + Tailwind CSS + Vite
-          </p>
+          <p className="text-slate-500">Nashik, Maharashtra, India</p>
         </div>
       </div>
     </footer>

@@ -1,14 +1,7 @@
 import React from 'react';
-import { FiLayout, FiLayers, FiCheckCircle, FiCompass } from 'react-icons/fi';
+import { FiCompass } from 'react-icons/fi';
 import { FaGraduationCap, FaBriefcase, FaMapMarkerAlt } from 'react-icons/fa';
-import { PERSONAL_INFO, DEVELOPMENT_VALUES } from '../config/portfolioData';
-
-// Core Development Principles: Using React Icons
-const VALUE_ICONS = {
-  responsive: FiLayout,
-  component: FiLayers,
-  integrity: FiCheckCircle,
-};
+import { PERSONAL_INFO } from '../config/portfolioData';
 
 export default function About() {
   return (
@@ -121,35 +114,6 @@ export default function About() {
             </div>
           </div>
 
-        </div>
-
-        {/* Core Development Principles: Exclusively using React Icons */}
-        <div className="mt-6 pt-5 sm:mt-7 sm:pt-6 border-t border-[#D8E4F8] dark:border-[#263F65]">
-          <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle font-semibold block mb-3">
-            Core Development Principles
-          </span>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#D8E4F8] dark:divide-[#263F65]">
-            {DEVELOPMENT_VALUES.map((val, idx) => {
-              const Icon = VALUE_ICONS[val.iconKey] || FiCheckCircle;
-              return (
-                <div
-                  key={val.title}
-                  className={`py-2 md:py-0 ${idx === 0 ? 'md:pr-5' : idx === 1 ? 'md:px-5' : 'md:pl-5'} group transition-colors`}
-                >
-                  <div className="flex items-center gap-2 mb-1">
-                    <Icon className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" />
-                    <h4 className="text-xs sm:text-sm font-bold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                      {val.title}
-                    </h4>
-                  </div>
-                  <p className="text-xs text-ink-muted leading-relaxed">
-                    {val.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
         </div>
 
       </div>

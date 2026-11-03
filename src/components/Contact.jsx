@@ -199,9 +199,6 @@ export default function Contact() {
                 <h3 className="text-lg sm:text-xl font-bold text-ink tracking-tight">
                   Send a Direct Message
                 </h3>
-                <p className="text-xs text-ink-muted mt-0.5">
-                  Delivered directly to Gurpreet's inbox.
-                </p>
               </div>
 
               {/* Status Alert Banner */}
@@ -234,6 +231,7 @@ export default function Contact() {
                       id="name"
                       name="name"
                       required
+                      autoComplete="name"
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Alex Smith"
@@ -250,6 +248,7 @@ export default function Contact() {
                       id="email"
                       name="email"
                       required
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="alex@example.com"

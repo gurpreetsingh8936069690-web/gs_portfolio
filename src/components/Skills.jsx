@@ -10,6 +10,7 @@ import {
   SiVite,
   SiGit,
   SiPostman,
+  SiArduino,
   SiFigma,
 } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
@@ -17,7 +18,7 @@ import { FiLayers, FiCode } from 'react-icons/fi';
 
 const SKILL_SECTIONS = [
   {
-    category: "Core Languages",
+    category: "Programming Languages",
     items: [
       { name: "JavaScript (ES6+)", icon: SiJavascript, color: "#F7DF1E", note: "Modern web runtime, DOM & async" },
       { name: "C++", icon: SiCplusplus, color: "#00599C", note: "OOP, pointers & algorithms" },
@@ -26,7 +27,7 @@ const SKILL_SECTIONS = [
     ],
   },
   {
-    category: "Web Technologies",
+    category: "Frontend Development",
     items: [
       { name: "React.js", icon: SiReact, color: "#61DAFB", note: "Components, hooks & state architecture" },
       { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", note: "Utility-first responsive layouts" },
@@ -36,12 +37,13 @@ const SKILL_SECTIONS = [
     ],
   },
   {
-    category: "Developer Tools & Workflow",
+    category: "Developer Tools & Hardware",
     items: [
       { name: "Git", icon: SiGit, color: "#F05032", note: "Branch management & version tracking" },
       { name: "GitHub", icon: FaGithub, color: "currentColor", isAdaptive: true, note: "Repository management & deployment" },
       { name: "VS Code", icon: VscVscode, color: "#007ACC", note: "Primary IDE & debugging" },
       { name: "Postman", icon: SiPostman, color: "#FF6C37", note: "REST API testing & inspection" },
+      { name: "Arduino IDE", icon: SiArduino, color: "#00979D", note: "ESP8266 firmware & serial telemetry" },
       { name: "Figma", icon: SiFigma, color: "#F24E1E", note: "Design review & layout translation" },
     ],
   },
@@ -50,8 +52,8 @@ const SKILL_SECTIONS = [
     items: [
       { name: "OOP", icon: FiLayers, color: "#6366F1", note: "Inheritance, encapsulation & modularity" },
       { name: "Data Structures", icon: FiCode, color: "#10B981", note: "Arrays, lists, stacks & queues" },
-      { name: "DBMS Fundamentals", icon: FaDatabase, color: "#336791", note: "Relational database concepts & SQL" },
-      { name: "REST API Integration", icon: FaTerminal, color: "#EC4899", note: "Asynchronous fetch & JSON data handling" },
+      { name: "DBMS & SQL", icon: FaDatabase, color: "#336791", note: "Relational database concepts & queries" },
+      { name: "REST APIs", icon: FaTerminal, color: "#EC4899", note: "HTTP endpoints & JSON data handling" },
     ],
   },
 ];
@@ -60,25 +62,25 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="scroll-mt-20 pt-8 pb-6 sm:pt-10 sm:pb-8 lg:pt-12 lg:pb-10 bg-[#EAF1FF] dark:bg-[#101827] border-b border-[#D4E3FA] dark:border-[#202F48]"
+      className="scroll-mt-20 pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12 bg-white dark:bg-[#17243A] border-b border-[#D8E4F8] dark:border-[#202F48]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header: Clean title without top badges */}
         <div className="max-w-3xl mb-6 sm:mb-8">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
-            Primary Stack Focus & Technical Capabilities
+            Technical Skills & Capabilities
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
-            Core programming languages, frontend tools, and computer science foundations verified through coursework and projects.
+            Core programming languages, frontend stack, development tools, and computer science foundations verified through coursework and projects.
           </p>
         </div>
 
         {/* Compact, Clean Multi-Column Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-start">
           {SKILL_SECTIONS.map((sec) => (
             <div key={sec.category} className="space-y-3">
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-ink border-b border-[#D4E3FA] dark:border-[#263F65] pb-2">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-ink border-b border-[#D8E4F8] dark:border-[#263F65] pb-2">
                 {sec.category}
               </h3>
 
@@ -88,7 +90,7 @@ export default function Skills() {
                   return (
                     <div
                       key={skill.name}
-                      className="group flex items-start gap-2.5 py-1.5 px-2.5 rounded-lg bg-white/80 dark:bg-[#17253D] hover:bg-white dark:hover:bg-[#1F314E] border border-[#D8E4F8] dark:border-[#263F65] hover:border-brand-400 dark:hover:border-brand-400 transition-all cursor-default shadow-xs"
+                      className="group flex items-start gap-2.5 py-1.5 px-2.5 rounded-lg bg-[#F5F8FF] dark:bg-[#202F48] hover:bg-white dark:hover:bg-[#263959] border border-[#DCE6F5] dark:border-[#2C4164] hover:border-brand-400 dark:hover:border-brand-400 transition-all cursor-default shadow-sm"
                     >
                       <Icon
                         className={`w-4 h-4 shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 ${

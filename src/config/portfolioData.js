@@ -24,7 +24,7 @@ export const PERSONAL_INFO = {
   // Natural, honest introductory statement (no AI marketing clichés)
   headline: "Building clean, responsive web applications with deliberate engineering.",
   heroBio:
-    "Third-year Computer Science student at Sandip University and Web Developer Intern at ThinkBuild. Focused on modern frontend architecture, responsive web standards, and full-stack software development.",
+    "Third-year Computer Science student at Sandip University and Web Developer Intern at ThinkBuild, building responsive web interfaces with React, Tailwind CSS, and modern JavaScript.",
   
   bioParagraph1:
     "I am a third-year Computer Science and Engineering student at Sandip University (2024–2028), currently working as a Web Developer Intern at ThinkBuild. My development approach centers on clarity, performance, and real-world usability: writing maintainable code, structuring scalable component architectures, and ensuring every interface feels seamless across devices.",
@@ -188,59 +188,6 @@ export const SKILL_GROUPS = [
   },
 ];
 
-// Dedicated list of verified technologies Gurpreet has actually used
-export const TECHNOLOGIES_WORKED_WITH = [
-  {
-    category: "Programming Languages",
-    items: [
-      { name: "JavaScript", iconKey: "javascript", brandColor: "#F7DF1E" },
-      { name: "C++", iconKey: "cpp", brandColor: "#00599C" },
-      { name: "C", iconKey: "c", brandColor: "#A8B9CC" },
-      { name: "Java", iconKey: "java", brandColor: "#ED8B00" },
-    ],
-  },
-  {
-    category: "Frontend Development",
-    items: [
-      { name: "React", iconKey: "react", brandColor: "#61DAFB" },
-      { name: "Tailwind CSS", iconKey: "tailwind", brandColor: "#06B6D4" },
-      { name: "HTML5", iconKey: "html5", brandColor: "#E34F26" },
-      { name: "CSS3", iconKey: "css3", brandColor: "#1572B6" },
-      { name: "Vite", iconKey: "vite", brandColor: "#646CFF" },
-    ],
-  },
-  {
-    category: "Backend Development",
-    items: [
-      { name: "Node.js", iconKey: "nodejs", brandColor: "#5FA04E" },
-      { name: "Express.js", iconKey: "express", brandColor: "#000000" },
-    ],
-  },
-  {
-    category: "Database",
-    items: [
-      { name: "MongoDB", iconKey: "mongodb", brandColor: "#47A248" },
-      { name: "SQL / DBMS", iconKey: "database", brandColor: "#336791" },
-    ],
-  },
-  {
-    category: "Development Tools",
-    items: [
-      { name: "Git", iconKey: "git", brandColor: "#F05032" },
-      { name: "GitHub", iconKey: "github", brandColor: "#181717" },
-      { name: "VS Code", iconKey: "vscode", brandColor: "#007ACC" },
-      { name: "Postman", iconKey: "postman", brandColor: "#FF6C37" },
-      { name: "Arduino IDE", iconKey: "arduino", brandColor: "#00979D" },
-    ],
-  },
-  {
-    category: "Design & Collaboration",
-    items: [
-      { name: "Figma", iconKey: "figma", brandColor: "#F24E1E" },
-    ],
-  },
-];
-
 export const INTERNSHIP_EXPERIENCE = [
   {
     period: "2026 — Present",
@@ -342,27 +289,6 @@ export const LEADERSHIP_AND_HACKATHONS = [
     highlights: [
       "Collaborative 24-hour sprint prototyping a functional technical solution.",
     ],
-  },
-];
-
-export const DEVELOPMENT_VALUES = [
-  {
-    title: "Clean, Responsive Layouts",
-    description:
-      "Making sure interfaces adapt properly to any screen size without broken layouts or horizontal overflow.",
-    iconKey: "responsive",
-  },
-  {
-    title: "Reusable Components",
-    description:
-      "Writing modular React components that are straightforward to read, test, and update over time.",
-    iconKey: "component",
-  },
-  {
-    title: "Practical Code",
-    description:
-      "Focusing on real implementations and verified code rather than exaggerated claims or buzzwords.",
-    iconKey: "integrity",
   },
 ];
 

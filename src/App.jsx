@@ -4,7 +4,6 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
-import Technologies from './components/Technologies';
 import InternshipExperience from './components/InternshipExperience';
 import LeadershipExperience from './components/LeadershipExperience';
 import Contact from './components/Contact';
@@ -16,7 +15,6 @@ const SECTION_IDS = [
   'about',
   'projects',
   'skills',
-  'technologies',
   'experience',
   'internship',
   'leadership',
@@ -30,8 +28,6 @@ export default function App() {
   const activeSection =
     rawActive === 'internship' || rawActive === 'leadership' || rawActive === 'experience'
       ? 'experience'
-      : rawActive === 'technologies'
-      ? 'skills'
       : rawActive;
 
   return (
@@ -45,7 +41,6 @@ export default function App() {
         <About />
         <Projects />
         <Skills />
-        <Technologies />
         <InternshipExperience />
         <LeadershipExperience />
         <Contact />

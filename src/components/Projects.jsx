@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  FiExternalLink,
-  FiCpu,
-  FiActivity,
-  FiTerminal,
-  FiSliders,
-} from 'react-icons/fi';
+import { FiExternalLink } from 'react-icons/fi';
 import { FaGithub } from 'react-icons/fa';
 import { PROJECTS, PERSONAL_INFO } from '../config/portfolioData';
 
@@ -41,18 +35,10 @@ export default function Projects() {
                 {/* Visual Preview Column (Actual Homepage Screenshot) */}
                 <div className="lg:col-span-7 bg-slate-900 p-4 sm:p-6 lg:p-7 flex flex-col justify-between">
                   <div className="rounded-xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-950">
-                    {/* Browser Chrome Header */}
-                    <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                      </div>
-                      <span className="text-[11px] text-slate-400 truncate max-w-[200px] sm:max-w-none">
+                    {/* Browser URL Bar */}
+                    <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-center text-xs font-mono">
+                      <span className="text-[11px] text-slate-400 truncate max-w-[240px] sm:max-w-none">
                         thinkbuild-ass1.vercel.app
-                      </span>
-                      <span className="text-[10px] text-slate-500 hidden sm:inline">
-                        Verified Live
                       </span>
                     </div>
 
@@ -60,7 +46,9 @@ export default function Projects() {
                       <img
                         src={academyProject.image}
                         alt="The Consistent Academy Homepage Preview"
-                        className="w-full h-auto object-cover max-h-[380px] transition-transform duration-500 group-hover:scale-[1.01]"
+                        width={1280}
+                         height={800}
+                         className="w-full h-auto object-cover max-h-[380px] transition-transform duration-500 group-hover:scale-[1.01]"
                         loading="lazy"
                       />
                     </div>
@@ -68,10 +56,7 @@ export default function Projects() {
 
                   <div className="pt-3 flex items-center justify-between text-[11px] text-slate-400 font-mono">
                     <span>Target: English & IELTS Academy</span>
-                    <span className="text-emerald-400 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      Live Deployment
-                    </span>
+                    <span className="text-emerald-400">Live</span>
                   </div>
                 </div>
 
@@ -223,18 +208,10 @@ export default function Projects() {
                 {/* Visual Preview Column (Actual RV Canvas Homepage Screenshot) */}
                 <div className="lg:col-span-7 bg-slate-900 p-4 sm:p-6 lg:p-7 flex flex-col justify-between order-1 lg:order-2">
                   <div className="rounded-xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-950">
-                    {/* Browser Chrome Header */}
-                    <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                      </div>
-                      <span className="text-[11px] text-slate-400 truncate max-w-[200px] sm:max-w-none">
+                    {/* Browser URL Bar */}
+                    <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-center text-xs font-mono">
+                      <span className="text-[11px] text-slate-400 truncate max-w-[240px] sm:max-w-none">
                         home-page-new-two.vercel.app
-                      </span>
-                      <span className="text-[10px] text-slate-500 hidden sm:inline">
-                        Verified Live
                       </span>
                     </div>
 
@@ -242,7 +219,9 @@ export default function Projects() {
                       <img
                         src={homePageProject.image}
                         alt="RV Canvas Homepage Preview"
-                        className="w-full h-auto object-cover max-h-[380px] transition-transform duration-500 group-hover:scale-[1.01]"
+                        width={1280}
+                         height={800}
+                         className="w-full h-auto object-cover max-h-[380px] transition-transform duration-500 group-hover:scale-[1.01]"
                         loading="lazy"
                       />
                     </div>
@@ -250,10 +229,7 @@ export default function Projects() {
 
                   <div className="pt-3 flex items-center justify-between text-[11px] text-slate-400 font-mono">
                     <span>Scope: Digital Marketing & Agency Growth</span>
-                    <span className="text-emerald-400 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      Live Deployment
-                    </span>
+                    <span className="text-emerald-400">Live</span>
                   </div>
                 </div>
 
@@ -271,18 +247,10 @@ export default function Projects() {
                 {/* Visual Preview Column (Actual Contact Manager Screenshot) */}
                 <div className="lg:col-span-7 bg-slate-900 p-4 sm:p-6 lg:p-7 flex flex-col justify-between">
                   <div className="rounded-xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-950">
-                    {/* Browser Chrome Header */}
-                    <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                      </div>
-                      <span className="text-[11px] text-slate-400 truncate max-w-[200px] sm:max-w-none">
+                    {/* Browser URL Bar */}
+                    <div className="px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-center text-xs font-mono">
+                      <span className="text-[11px] text-slate-400 truncate max-w-[240px] sm:max-w-none">
                         contact-manager-seven-blue.vercel.app
-                      </span>
-                      <span className="text-[10px] text-slate-500 hidden sm:inline">
-                        Verified Live
                       </span>
                     </div>
 
@@ -290,7 +258,9 @@ export default function Projects() {
                       <img
                         src={contactManagerProject.image}
                         alt="Contact Manager Application Preview"
-                        className="w-full h-auto object-cover max-h-[380px] transition-transform duration-500 group-hover:scale-[1.01]"
+                        width={1280}
+                         height={800}
+                         className="w-full h-auto object-cover max-h-[380px] transition-transform duration-500 group-hover:scale-[1.01]"
                         loading="lazy"
                       />
                     </div>
@@ -298,10 +268,7 @@ export default function Projects() {
 
                   <div className="pt-3 flex items-center justify-between text-[11px] text-slate-400 font-mono">
                     <span>Feature: Instant Search & Categorization</span>
-                    <span className="text-emerald-400 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      Live Deployment
-                    </span>
+                    <span className="text-emerald-400">Live</span>
                   </div>
                 </div>
 
@@ -426,142 +393,49 @@ export default function Projects() {
 
                 </div>
 
-                {/* Hardware Presentation Visual (Authentic Circuit Pinout & Schematic Layout) */}
-                <div className="lg:col-span-7 bg-[#0b1320] p-4 sm:p-6 lg:p-7 flex flex-col justify-between order-1 lg:order-2 border-b lg:border-b-0 lg:border-l border-zinc-800">
-                  
-                  {/* Schematic Title Bar */}
-                  <div className="flex items-center justify-between pb-3 border-b border-zinc-800/80 text-xs font-mono">
-                    <div className="flex items-center gap-2 text-emerald-400 font-semibold">
-                      <FiCpu className="w-4 h-4" />
-                      <span>ESP8266 Interfacing Schematic</span>
-                    </div>
-                    <span className="text-[10px] text-zinc-500 font-mono">
-                      Arduino IDE C++
-                    </span>
-                  </div>
-
-                  {/* Hardware Circuit Diagram */}
-                  <div className="my-4 p-4 rounded-xl bg-[#070d18] border border-zinc-800 font-mono text-[11px] relative overflow-hidden">
-                    
-                    {/* Subtle PCB Grid Lines */}
-                    <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
-
-                    <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center">
-                      
-                      {/* Left: Input Modules (Sensors) */}
-                      <div className="sm:col-span-3 space-y-2.5">
-                        <div className="p-2.5 rounded-lg bg-zinc-900/90 border border-zinc-800 text-zinc-300">
-                          <div className="flex items-center gap-1 text-[10px] text-amber-400 font-semibold uppercase">
-                            <FiActivity className="w-3 h-3" />
-                            <span>ADC Sensor</span>
-                          </div>
-                          <p className="text-[10px] text-zinc-400 mt-0.5">Analog 10-bit Read</p>
-                          <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] bg-amber-500/10 text-amber-300 border border-amber-500/20">
-                            → Pin A0 (ADC)
-                          </span>
-                        </div>
-
-                        <div className="p-2.5 rounded-lg bg-zinc-900/90 border border-zinc-800 text-zinc-300">
-                          <div className="flex items-center gap-1 text-[10px] text-blue-400 font-semibold uppercase">
-                            <FiTerminal className="w-3 h-3" />
-                            <span>UART Serial</span>
-                          </div>
-                          <p className="text-[10px] text-zinc-400 mt-0.5">115200 Baud Rate</p>
-                          <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] bg-blue-500/10 text-blue-300 border border-blue-500/20">
-                            ↔ TX / RX Pins
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Center: Microcontroller IC Package */}
-                      <div className="sm:col-span-6 p-4 rounded-xl bg-zinc-950 border-2 border-emerald-600/50 shadow-lg text-center relative">
-                        <div className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 bg-emerald-950 border border-emerald-500/50 rounded text-[9px] text-emerald-300 font-bold uppercase tracking-wider">
-                          ESP8266 / ESP-12E
-                        </div>
-
-                        <div className="pt-2 pb-1 space-y-1">
-                          <p className="text-xs font-bold text-white tracking-wide">
-                            Tensilica L106 32-Bit
-                          </p>
-                          <p className="text-[10px] text-zinc-400">
-                            80 MHz • 4MB Flash • 80KB SRAM
-                          </p>
-                        </div>
-
-                        {/* Pinout Mapping Summary */}
-                        <div className="mt-3 pt-2.5 border-t border-zinc-800/80 grid grid-cols-2 gap-1.5 text-left text-[10px]">
-                          <div className="space-y-1">
-                            <div className="flex justify-between text-zinc-400">
-                              <span>3V3 / GND</span>
-                              <span className="text-emerald-400">PWR</span>
-                            </div>
-                            <div className="flex justify-between text-zinc-400">
-                              <span>A0 (0-1.0V)</span>
-                              <span className="text-amber-400">ADC</span>
-                            </div>
-                          </div>
-                          <div className="space-y-1">
-                            <div className="flex justify-between text-zinc-400">
-                              <span>D1, D2</span>
-                              <span className="text-cyan-400">PWM</span>
-                            </div>
-                            <div className="flex justify-between text-zinc-400">
-                              <span>D4 (GPIO2)</span>
-                              <span className="text-purple-400">LED</span>
-                            </div>
-                          </div>
-                        </div>
-
-                      </div>
-
-                      {/* Right: Output Actuation & Status */}
-                      <div className="sm:col-span-3 space-y-2.5">
-                        <div className="p-2.5 rounded-lg bg-zinc-900/90 border border-zinc-800 text-zinc-300">
-                          <div className="flex items-center gap-1 text-[10px] text-cyan-400 font-semibold uppercase">
-                            <FiSliders className="w-3 h-3" />
-                            <span>PWM Output</span>
-                          </div>
-                          <p className="text-[10px] text-zinc-400 mt-0.5">Servo / Motor</p>
-                          <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
-                            ← Pin D1 / D2
-                          </span>
-                        </div>
-
-                        <div className="p-2.5 rounded-lg bg-zinc-900/90 border border-zinc-800 text-zinc-300">
-                          <div className="flex items-center gap-1 text-[10px] text-purple-400 font-semibold uppercase">
-                            <span className="w-2 h-2 rounded-full bg-purple-400 inline-block" />
-                            <span>Status LED</span>
-                          </div>
-                          <p className="text-[10px] text-zinc-400 mt-0.5">GPIO Signal Beat</p>
-                          <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] bg-purple-500/10 text-purple-300 border border-purple-500/20">
-                            ← Pin D4
-                          </span>
-                        </div>
-                      </div>
-
+                {/* Hardware Project — Honest Description */}
+                <div className="lg:col-span-7 bg-[#0b1320] p-6 sm:p-8 lg:p-10 flex flex-col justify-center order-1 lg:order-2 border-b lg:border-b-0 lg:border-l border-zinc-800/60">
+                  <div className="max-w-sm space-y-5">
+                    <div>
+                      <p className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 mb-2">
+                        Hardware &amp; Firmware
+                      </p>
+                      <h4 className="text-base sm:text-lg font-bold text-white leading-snug">
+                        ESP8266 Microcontroller Projects
+                      </h4>
                     </div>
 
-                    {/* Console Telemetry Strip */}
-                    <div className="mt-3 pt-2.5 border-t border-zinc-800/80 flex items-center justify-between text-[10px] text-zinc-400">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        <span className="text-zinc-300 font-mono">
-                          UART Serial Monitor Active (115200 baud)
-                        </span>
-                      </div>
-                      <span className="text-zinc-500 hidden sm:inline">
-                        Hardware C++ Sketches
-                      </span>
+                    <div className="space-y-3 text-xs text-zinc-400 leading-relaxed">
+                      <p>
+                        Built firmware in C/C++ using Arduino IDE for the ESP8266 (ESP-12E) module. 
+                        Worked with GPIO signal routing, analog sensor acquisition via the ADC pin, 
+                        PWM-based servo and motor control, and serial telemetry monitoring at 115200 baud.
+                      </p>
+                      <p>
+                        Circuits were prototyped on breadboards with wired sensor and actuator connections. 
+                        Serial Monitor was used to verify sensor reads and signal output in real time.
+                      </p>
                     </div>
 
+                    <div className="pt-4 border-t border-zinc-800 grid grid-cols-2 gap-3 text-xs">
+                      <div>
+                        <span className="text-zinc-500 block text-[10px] uppercase tracking-wider mb-0.5">Microcontroller</span>
+                        <span className="text-zinc-300 font-medium">ESP8266 / ESP-12E</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-500 block text-[10px] uppercase tracking-wider mb-0.5">Firmware Tool</span>
+                        <span className="text-zinc-300 font-medium">Arduino IDE (C++)</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-500 block text-[10px] uppercase tracking-wider mb-0.5">Interfaces</span>
+                        <span className="text-zinc-300 font-medium">GPIO, ADC, PWM</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-500 block text-[10px] uppercase tracking-wider mb-0.5">Telemetry</span>
+                        <span className="text-zinc-300 font-medium">UART @ 115200 baud</span>
+                      </div>
+                    </div>
                   </div>
-
-                  {/* Footnote */}
-                  <div className="pt-2 flex items-center justify-between text-[11px] text-zinc-500 font-mono">
-                    <span>Verified C++ sketches in Arduino IDE</span>
-                    <span className="text-zinc-400">Physical Breadboard Wiring</span>
-                  </div>
-
                 </div>
 
               </div>

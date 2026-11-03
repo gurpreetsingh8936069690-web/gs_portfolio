@@ -99,21 +99,6 @@ html.dark ::-webkit-scrollbar-thumb:hover,
   }
 }
 
-/* Architectural subtle grid pattern */
-.editorial-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
-}
-
-html.dark .editorial-grid,
-.dark .editorial-grid {
-  background-image: 
-    linear-gradient(to right, rgba(96, 165, 250, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(96, 165, 250, 0.04) 1px, transparent 1px);
-}
-
 /* Text balance utility */
 .text-balance {
   text-wrap: balance;

@@ -50,23 +50,23 @@ export default function Navbar({ activeSection }) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-18">
+        <div className="flex items-center justify-between h-16">
           
           {/* Left: Brand Identity / GS Wordmark */}
-          <div className="flex-shrink-0">
+          <div className="flex-shrink-0 min-w-0 pr-2">
             <a
               href="#home"
-              className="flex items-center gap-3 group focus:outline-none"
+              className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none"
               aria-label="Gurpreet Singh Home"
             >
-              <div className="w-9 h-9 rounded-lg bg-[#17233B] dark:bg-[#202F48] text-white font-mono font-bold text-xs flex items-center justify-center tracking-tight border border-brand-500/20 transition-opacity group-hover:opacity-90">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#17233B] dark:bg-[#202F48] text-white font-mono font-bold text-xs flex items-center justify-center tracking-tight border border-brand-500/20 shrink-0 transition-opacity group-hover:opacity-90">
                 {PERSONAL_INFO.initials}
               </div>
-              <div className="flex flex-col">
-                <span className="font-bold text-ink tracking-tight text-sm sm:text-base leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+              <div className="flex flex-col min-w-0">
+                <span className="font-bold text-ink tracking-tight text-sm sm:text-base leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
                   {PERSONAL_INFO.name}
                 </span>
-                <span className="text-[11px] text-ink-muted font-medium">
+                <span className="text-[10px] sm:text-[11px] text-ink-muted font-medium truncate">
                   {PERSONAL_INFO.role}
                 </span>
               </div>
@@ -158,10 +158,7 @@ export default function Navbar({ activeSection }) {
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden fixed inset-0 top-16 bg-[#F5F8FF] dark:bg-[#101827] z-40 flex flex-col justify-between p-6 overflow-y-auto animate-fade-in border-t border-[#D8E4F8] dark:border-[#202F48]">
-          <div className="flex flex-col space-y-1.5">
-            <span className="text-xs font-mono uppercase tracking-widest text-ink-subtle px-3 pt-2 pb-1 font-semibold">
-              Menu Navigation
-            </span>
+          <div className="flex flex-col space-y-1.5 pt-2">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
