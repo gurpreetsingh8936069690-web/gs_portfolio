@@ -65,7 +65,7 @@ export default function About() {
                     Gurpreet Singh
                   </h3>
                 </div>
-                <div className="w-7 h-7 rounded-lg bg-ink text-white font-mono font-bold text-xs flex items-center justify-center">
+                <div className="w-7 h-7 rounded-lg bg-ink text-canvas-pure font-mono font-bold text-xs flex items-center justify-center">
                   GS
                 </div>
               </div>

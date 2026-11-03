@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -8,18 +9,18 @@ export default {
     extend: {
       colors: {
         canvas: {
-          DEFAULT: '#FAFAFA',
-          pure: '#FFFFFF',
-          subtle: '#F4F4F5',
-          border: '#E4E4E7',
-          'border-subtle': '#F0F0F2',
+          DEFAULT: 'rgb(var(--color-canvas) / <alpha-value>)',
+          pure: 'rgb(var(--color-canvas-pure) / <alpha-value>)',
+          subtle: 'rgb(var(--color-canvas-subtle) / <alpha-value>)',
+          border: 'rgb(var(--color-canvas-border) / <alpha-value>)',
+          'border-subtle': 'rgb(var(--color-canvas-border-subtle) / <alpha-value>)',
         },
         ink: {
-          DEFAULT: '#09090B',
-          soft: '#27272A',
-          muted: '#52525B',
-          faint: '#71717A',
-          subtle: '#A1A1AA',
+          DEFAULT: 'rgb(var(--color-ink) / <alpha-value>)',
+          soft: 'rgb(var(--color-ink-soft) / <alpha-value>)',
+          muted: 'rgb(var(--color-ink-muted) / <alpha-value>)',
+          faint: 'rgb(var(--color-ink-faint) / <alpha-value>)',
+          subtle: 'rgb(var(--color-ink-subtle) / <alpha-value>)',
         },
         brand: {
           50: '#EFF6FF',

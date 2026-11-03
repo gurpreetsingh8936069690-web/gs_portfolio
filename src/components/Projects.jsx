@@ -16,7 +16,7 @@ export default function Projects() {
   const embeddedProject = PROJECTS.find((p) => p.id === 'embedded-systems-iot');
 
   return (
-    <section id="projects" className="py-8 sm:py-10 lg:py-12 bg-canvas border-b border-canvas-border">
+    <section id="projects" className="scroll-mt-20 py-8 sm:py-10 lg:py-14 bg-canvas border-b border-canvas-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header: Clean & Simple (No Selected Project badge) */}
@@ -131,7 +131,7 @@ export default function Projects() {
                       href={academyProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink text-white font-semibold text-xs hover:bg-brand-600 transition-colors shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink text-canvas-pure font-semibold text-xs hover:bg-brand-600 hover:text-white transition-colors shadow-sm"
                     >
                       <span>Live Demo</span>
                       <FiExternalLink className="w-3.5 h-3.5" />
@@ -381,7 +381,7 @@ export default function Projects() {
                       href={contactManagerProject.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink text-white font-semibold text-xs hover:bg-brand-600 transition-colors shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink text-canvas-pure font-semibold text-xs hover:bg-brand-600 hover:text-white transition-colors shadow-sm"
                     >
                       <span>Live Demo</span>
                       <FiExternalLink className="w-3.5 h-3.5" />
@@ -628,7 +628,7 @@ export default function Projects() {
             href={PERSONAL_INFO.social.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-ink text-white font-medium text-xs sm:text-sm hover:bg-brand-600 hover:-translate-y-0.5 transition-all duration-200 shrink-0 shadow-sm"
+            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-ink text-canvas-pure font-medium text-xs sm:text-sm hover:bg-brand-600 hover:text-white hover:-translate-y-0.5 transition-all duration-200 shrink-0 shadow-sm"
           >
             <FaGithub className="w-4 h-4" />
             <span>Visit GitHub Profile</span>

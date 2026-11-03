@@ -3,16 +3,14 @@ import {
   FiCopy,
   FiCheck,
   FiSend,
-  FiDownload,
   FiAlertCircle,
   FiMapPin,
-  FiClock,
   FiExternalLink,
 } from 'react-icons/fi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { HiOutlineMail } from 'react-icons/hi';
 import { PERSONAL_INFO } from '../config/portfolioData';
-import { sendContactMessage, exportInquiriesAsCSV, getStoredInquiries } from '../utils/contactService';
+import { sendContactMessage } from '../utils/contactService';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -25,7 +23,6 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState({ type: null, message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [inquiryCount, setInquiryCount] = useState(() => getStoredInquiries().length);
 
   const handleCopyEmail = async () => {
     try {
@@ -52,14 +49,13 @@ export default function Contact() {
       const res = await sendContactMessage(formData);
       setStatus({
         type: 'success',
-        message: res.message || 'Your message has been received! Thank you for reaching out.',
+        message: res.message || 'Thank you! Your message has been received.',
       });
       setFormData({ name: '', email: '', subject: '', message: '' });
-      setInquiryCount(getStoredInquiries().length);
     } catch (err) {
       setStatus({
         type: 'error',
-        message: err.message || 'Unable to send message. Please email me directly.',
+        message: err.message || 'Unable to send message right now. Please email me directly.',
       });
     } finally {
       setIsSubmitting(false);
@@ -67,15 +63,14 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-8 sm:py-10 lg:py-12 bg-canvas">
+    <section
+      id="contact"
+      className="scroll-mt-20 py-8 sm:py-10 lg:py-14 bg-canvas"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
+        {/* Section Header: Clean title without top badges */}
         <div className="max-w-3xl mb-6 sm:mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-2">
-            <HiOutlineMail className="w-3.5 h-3.5" />
-            <span>Get in Touch</span>
-          </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
             Let's discuss development or collaboration.
           </h2>
@@ -86,13 +81,13 @@ export default function Contact() {
         </div>
 
         {/* 2-Column Contact Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Direct Communication & Channels */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-5 space-y-4">
             
-            {/* Email Card with 1-Click Copy */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-canvas-pure border border-canvas-border shadow-subtle space-y-3.5">
+            {/* Direct Email Card with 1-Click Copy */}
+            <div className="p-5 sm:p-6 rounded-2xl bg-canvas-pure border border-canvas-border shadow-subtle hover:border-brand-400/50 transition-all duration-200 space-y-3">
               <span className="text-[10px] font-mono uppercase tracking-widest text-ink-subtle font-semibold block">
                 Direct Email
               </span>
@@ -100,25 +95,26 @@ export default function Contact() {
               <div className="space-y-1">
                 <a
                   href={`mailto:${PERSONAL_INFO.social.email}`}
-                  className="text-base sm:text-lg font-bold text-ink hover:text-brand-600 transition-colors break-all"
+                  className="text-base sm:text-lg font-bold text-ink hover:text-brand-600 transition-colors break-all block"
                 >
                   {PERSONAL_INFO.social.email}
                 </a>
                 <p className="text-xs text-ink-muted">
-                  Direct email delivered to my personal inbox.
+                  Personal inbox for project inquiries and discussions.
                 </p>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-2.5">
+              <div className="pt-2 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-canvas-subtle hover:bg-brand-50 text-ink hover:text-brand-700 border border-canvas-border hover:border-brand-200 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-canvas-subtle hover:bg-brand-500/10 text-ink hover:text-brand-600 border border-canvas-border hover:border-brand-500/30 transition-all duration-150 active:scale-95"
+                  aria-label="Copy email address"
                 >
                   {copied ? (
                     <>
                       <FiCheck className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700">Copied to Clipboard!</span>
+                      <span className="text-emerald-600 font-medium">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -130,7 +126,7 @@ export default function Contact() {
 
                 <a
                   href={`mailto:${PERSONAL_INFO.social.email}`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-ink text-white hover:bg-brand-600 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-ink text-canvas-pure hover:bg-brand-600 hover:text-white transition-all duration-150 shadow-sm"
                 >
                   <span>Open Mail App</span>
                   <FiExternalLink className="w-3 h-3" />
@@ -139,17 +135,17 @@ export default function Contact() {
             </div>
 
             {/* Verified Profiles (GitHub & LinkedIn) */}
-            <div className="p-5 sm:p-6 rounded-2xl bg-canvas-pure border border-canvas-border shadow-subtle space-y-3.5">
+            <div className="p-5 sm:p-6 rounded-2xl bg-canvas-pure border border-canvas-border shadow-subtle hover:border-brand-400/50 transition-all duration-200 space-y-3">
               <span className="text-[10px] font-mono uppercase tracking-widest text-ink-subtle font-semibold block">
-                Verified Social Profiles
+                Verified Profiles
               </span>
 
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <a
                   href={PERSONAL_INFO.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-xl bg-canvas-subtle hover:bg-brand-50 border border-canvas-border hover:border-brand-200 transition-colors group"
+                  className="flex items-center justify-between p-3 rounded-xl bg-canvas-subtle hover:bg-brand-500/10 border border-canvas-border hover:border-brand-500/30 transition-all duration-150 group"
                 >
                   <div className="flex items-center gap-3">
                     <FaGithub className="w-4 h-4 text-ink group-hover:text-brand-600 transition-colors" />
@@ -165,13 +161,12 @@ export default function Contact() {
                   <FiExternalLink className="w-3.5 h-3.5 text-ink-subtle group-hover:text-brand-600 transition-colors" />
                 </a>
 
-                {/* Verified LinkedIn profile */}
                 {PERSONAL_INFO.social.linkedin && (
                   <a
                     href={PERSONAL_INFO.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3 rounded-xl bg-canvas-subtle hover:bg-brand-50 border border-canvas-border hover:border-brand-200 transition-colors group"
+                    className="flex items-center justify-between p-3 rounded-xl bg-canvas-subtle hover:bg-brand-500/10 border border-canvas-border hover:border-brand-500/30 transition-all duration-150 group"
                   >
                     <div className="flex items-center gap-3">
                       <FaLinkedin className="w-4 h-4 text-brand-600" />
@@ -189,56 +184,33 @@ export default function Contact() {
                 )}
               </div>
 
-              <div className="pt-2 border-t border-canvas-border space-y-1.5 text-xs text-ink-muted">
-                <div className="flex items-center gap-2">
-                  <FiMapPin className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
-                  <span>Sandip University, Nashik, Maharashtra, India</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <FiClock className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
-                  <span>Typically responds within 24–48 hours</span>
-                </div>
+              <div className="pt-2 border-t border-canvas-border text-xs text-ink-muted flex items-center gap-2">
+                <FiMapPin className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
+                <span>Sandip University, Nashik, Maharashtra, India</span>
               </div>
             </div>
-
-            {/* Local Lead Backup Utility */}
-            {inquiryCount > 0 && (
-              <div className="p-3.5 rounded-xl bg-canvas-subtle border border-canvas-border flex items-center justify-between text-xs">
-                <span className="text-ink-muted">
-                  {inquiryCount} local inquiry saved
-                </span>
-                <button
-                  type="button"
-                  onClick={exportInquiriesAsCSV}
-                  className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-800"
-                >
-                  <FiDownload className="w-3.5 h-3.5" />
-                  <span>Export CSV</span>
-                </button>
-              </div>
-            )}
 
           </div>
 
           {/* Right Column: Working Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-5 sm:p-8 rounded-2xl bg-canvas-pure border border-canvas-border shadow-card">
+            <div className="p-5 sm:p-7 rounded-2xl bg-canvas-pure border border-canvas-border shadow-card">
               <div className="mb-5">
                 <h3 className="text-lg sm:text-xl font-bold text-ink tracking-tight">
                   Send a Direct Message
                 </h3>
                 <p className="text-xs text-ink-muted mt-0.5">
-                  Delivered directly to Gurpreet's inbox with automatic local backup.
+                  Delivered directly to Gurpreet's inbox.
                 </p>
               </div>
 
               {/* Status Alert Banner */}
               {status.type && (
                 <div
-                  className={`p-3.5 rounded-xl mb-5 text-xs flex items-start gap-2.5 ${
+                  className={`p-3.5 rounded-xl mb-4 text-xs flex items-start gap-2.5 transition-all duration-200 ${
                     status.type === 'success'
-                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                      : 'bg-rose-50 text-rose-800 border border-rose-200'
+                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
+                      : 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30'
                   }`}
                 >
                   <FiAlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -296,7 +268,7 @@ export default function Contact() {
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="Project Inquiry / Internship / Hello"
+                    placeholder="Project Inquiry / Internship / Discussion"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-canvas-subtle border border-canvas-border text-ink text-xs sm:text-sm placeholder:text-ink-subtle focus:bg-canvas-pure focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-all"
                   />
                 </div>
@@ -321,11 +293,11 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ink text-white font-semibold text-xs sm:text-sm hover:bg-brand-600 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 shadow-card hover:shadow-lifted"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ink text-canvas-pure font-semibold text-xs sm:text-sm hover:bg-brand-600 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-200 shadow-card hover:shadow-lifted active:scale-[0.99]"
                   >
                     {isSubmitting ? (
                       <>
-                        <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
                         <span>Sending message...</span>
                       </>
                     ) : (

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaCode, FaTerminal, FaWrench, FaDatabase, FaJava, FaGithub, FaCss3Alt } from 'react-icons/fa';
+import { FaTerminal, FaDatabase, FaJava, FaGithub, FaCss3Alt } from 'react-icons/fa';
 import { SiJavascript, SiCplusplus, SiC, SiReact, SiTailwindcss, SiHtml5, SiVite, SiGit, SiPostman, SiFigma } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 import { FiLayers, FiCode } from 'react-icons/fi';
@@ -47,15 +47,14 @@ const SKILL_SECTIONS = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="pt-8 pb-4 sm:pt-10 sm:pb-6 bg-canvas">
+    <section
+      id="skills"
+      className="scroll-mt-20 pt-8 pb-5 sm:pt-10 sm:pb-7 lg:pt-12 lg:pb-8 bg-canvas border-b border-canvas-border"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
+        {/* Section Header: Clean title without top badges */}
         <div className="max-w-3xl mb-6 sm:mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-2">
-            <FaCode className="w-3.5 h-3.5" />
-            <span>Technical Capabilities</span>
-          </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
             Technical Capabilities
           </h2>
@@ -64,7 +63,7 @@ export default function Skills() {
           </p>
         </div>
 
-        {/* Compact, Clean Multi-Column Layout (No oversized repetitive cards, no gradients, no heavy borders) */}
+        {/* Compact, Clean Multi-Column Layout */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {SKILL_SECTIONS.map((sec) => (
             <div key={sec.category} className="space-y-3">
@@ -80,9 +79,9 @@ export default function Skills() {
                       key={skill.name}
                       className="group flex items-start gap-2.5 py-1 px-1.5 rounded-md hover:bg-canvas-subtle/80 transition-colors cursor-default"
                     >
-                      <Icon className="w-3.5 h-3.5 text-brand-700 mt-0.5 shrink-0 transition-transform group-hover:scale-110" />
+                      <Icon className="w-3.5 h-3.5 text-brand-600 mt-0.5 shrink-0 transition-transform group-hover:scale-110" />
                       <div className="leading-tight">
-                        <span className="text-xs font-semibold text-ink group-hover:text-brand-700 transition-colors block">
+                        <span className="text-xs font-semibold text-ink group-hover:text-brand-600 transition-colors block">
                           {skill.name}
                         </span>
                         <span className="text-[11px] text-ink-muted leading-tight block">

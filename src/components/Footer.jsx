@@ -17,7 +17,7 @@ export default function Footer() {
           {/* Logo & Identity */}
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-ink text-white font-mono font-bold text-xs flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-ink text-canvas-pure font-mono font-bold text-xs flex items-center justify-center">
                 {PERSONAL_INFO.initials}
               </div>
               <span className="font-bold text-ink text-base tracking-tight">
@@ -35,9 +35,7 @@ export default function Footer() {
             <a href="#about" className="hover:text-ink transition-colors">About</a>
             <a href="#projects" className="hover:text-ink transition-colors">Projects</a>
             <a href="#skills" className="hover:text-ink transition-colors">Skills</a>
-            <a href="#technologies" className="hover:text-ink transition-colors">Technologies</a>
-            <a href="#internship" className="hover:text-ink transition-colors">Internship</a>
-            <a href="#leadership" className="hover:text-ink transition-colors">Leadership</a>
+            <a href="#experience" className="hover:text-ink transition-colors">Experience</a>
             <a href="#contact" className="hover:text-ink transition-colors">Contact</a>
           </div>
 
@@ -79,7 +77,7 @@ export default function Footer() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="p-2 rounded-lg bg-ink hover:bg-brand-600 text-white transition-colors ml-1"
+              className="p-2 rounded-lg bg-ink hover:bg-brand-600 text-canvas-pure transition-colors ml-1"
               aria-label="Back to top"
               title="Back to top"
             >

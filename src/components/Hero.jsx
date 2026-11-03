@@ -38,7 +38,7 @@ export default function Hero() {
             <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-ink text-white font-semibold text-xs sm:text-sm hover:bg-brand-600 transition-all duration-200 shadow-card hover:shadow-lifted group"
+                className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl bg-ink text-canvas-pure font-semibold text-xs sm:text-sm hover:bg-brand-600 hover:text-white transition-all duration-200 shadow-card hover:shadow-lifted group"
               >
                 <span>View My Work</span>
                 <FiArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />

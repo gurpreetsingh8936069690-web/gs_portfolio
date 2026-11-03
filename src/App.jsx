@@ -17,6 +17,7 @@ const SECTION_IDS = [
   'projects',
   'skills',
   'technologies',
+  'experience',
   'internship',
   'leadership',
   'contact',
@@ -27,7 +28,7 @@ export default function App() {
 
   // Normalize active section for the 6 primary navbar links
   const activeSection =
-    rawActive === 'internship' || rawActive === 'leadership'
+    rawActive === 'internship' || rawActive === 'leadership' || rawActive === 'experience'
       ? 'experience'
       : rawActive === 'technologies'
       ? 'skills'

@@ -7,9 +7,8 @@
  * ============================================================================
  */
 
-// Paste your verified Google Drive or hosted resume link here when available.
-// When empty (""), the Resume button is safely hidden without breaking the layout.
-export const RESUME_URL = "";
+// Place your resume PDF in public/assets/resume.pdf or paste your hosted URL here.
+export const RESUME_URL = "/assets/resume.pdf";
 
 export const PERSONAL_INFO = {
   name: "Gurpreet Singh",

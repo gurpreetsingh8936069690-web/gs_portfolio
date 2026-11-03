@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
+import { FiMenu, FiX, FiArrowUpRight, FiSun, FiMoon } from 'react-icons/fi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { HiOutlineMail } from 'react-icons/hi';
 import { PERSONAL_INFO, RESUME_URL } from '../config/portfolioData';
+import { useTheme } from '../hooks/useTheme';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '#home', id: 'home' },
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
 export default function Navbar({ activeSection }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { theme, toggleTheme, isDark } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,23 +43,23 @@ export default function Navbar({ activeSection }) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled
           ? 'bg-canvas-pure/95 backdrop-blur-md border-b border-canvas-border shadow-subtle'
-          : 'bg-canvas-pure/80 backdrop-blur-sm border-b border-canvas-border/50'
+          : 'bg-canvas-pure/85 backdrop-blur-sm border-b border-canvas-border/60'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-18">
           
-          {/* Left: Brand Identity / GS Wordmark (Consistent refined charcoal tone, no erratic color shift) */}
+          {/* Left: Brand Identity / GS Wordmark */}
           <div className="flex-shrink-0">
             <a
               href="#home"
               className="flex items-center gap-3 group focus:outline-none"
               aria-label="Gurpreet Singh Home"
             >
-              <div className="w-9 h-9 rounded-lg bg-ink text-white font-mono font-bold text-xs flex items-center justify-center tracking-tight border border-ink/10 transition-opacity group-hover:opacity-90">
+              <div className="w-9 h-9 rounded-lg bg-ink text-canvas-pure font-mono font-bold text-xs flex items-center justify-center tracking-tight border border-ink/10 transition-opacity group-hover:opacity-90">
                 {PERSONAL_INFO.initials}
               </div>
               <div className="flex flex-col">
@@ -84,7 +86,7 @@ export default function Navbar({ activeSection }) {
                   href={item.href}
                   className={`relative px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? 'bg-ink text-white shadow-sm'
+                      ? 'bg-ink text-canvas-pure shadow-sm'
                       : 'text-ink-muted hover:text-ink hover:bg-canvas-subtle'
                   }`}
                 >
@@ -94,44 +96,59 @@ export default function Navbar({ activeSection }) {
             })}
           </nav>
 
-          {/* Right: Actions (Let's Talk CTA & Optional Resume) */}
+          {/* Right: Theme Toggle & View Resume Button */}
           <div className="hidden md:flex items-center gap-2.5 flex-shrink-0">
-            {RESUME_URL && RESUME_URL.trim() !== '' && (
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-brand-700 bg-brand-50 border border-brand-200 hover:bg-brand-100 transition-colors"
-              >
-                <span>Resume</span>
-                <FiArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            )}
-
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all"
+            {/* Dark / Light Theme Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="p-2 rounded-full text-ink-muted hover:text-ink bg-canvas-subtle hover:bg-canvas-border/40 border border-canvas-border transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             >
-              Let's Talk
+              {isDark ? (
+                <FiSun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <FiMoon className="w-4 h-4 text-slate-700" />
+              )}
+            </button>
+
+            {/* View Resume Button */}
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm hover:shadow transition-all duration-150"
+              aria-label="View Resume PDF in new tab"
+            >
+              <span>View Resume</span>
+              <FiArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          {/* Mobile Menu Toggle Button */}
+          {/* Mobile Right Controls: Theme Toggle & Menu Hamburger */}
           <div className="flex items-center gap-2 md:hidden">
-            <a
-              href="#contact"
-              className="px-3 py-1 text-xs font-semibold rounded-full bg-brand-50 text-brand-700 border border-brand-200"
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="p-2 rounded-lg text-ink-muted hover:text-ink bg-canvas-subtle border border-canvas-border transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             >
-              Contact
-            </a>
+              {isDark ? (
+                <FiSun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <FiMoon className="w-4 h-4 text-slate-700" />
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-ink-muted hover:text-ink hover:bg-canvas-subtle transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="p-2 rounded-lg text-ink-muted hover:text-ink bg-canvas-subtle border border-canvas-border transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
+              {mobileMenuOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
             </button>
           </div>
 
@@ -154,7 +171,7 @@ export default function Navbar({ activeSection }) {
                   onClick={closeMenu}
                   className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-brand-50 text-brand-700 font-semibold border border-brand-100'
+                      ? 'bg-brand-500/10 text-brand-600 font-semibold border border-brand-500/20'
                       : 'text-ink-soft hover:bg-canvas-subtle'
                   }`}
                 >
@@ -166,21 +183,22 @@ export default function Navbar({ activeSection }) {
               );
             })}
 
-            {RESUME_URL && RESUME_URL.trim() !== '' && (
+            {/* View Resume in Mobile Drawer */}
+            <div className="pt-2">
               <a
                 href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMenu}
-                className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-brand-700 bg-brand-50 border border-brand-200 mt-2"
+                className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all"
               >
-                <span>Resume</span>
+                <span>View Resume</span>
                 <FiArrowUpRight className="w-4 h-4" />
               </a>
-            )}
+            </div>
           </div>
 
-          {/* Mobile Footer Meta */}
+          {/* Mobile Footer Meta & Quick Links */}
           <div className="pt-6 mt-6 border-t border-canvas-border space-y-4">
             <div className="flex items-center gap-4 text-ink-muted">
               <a
