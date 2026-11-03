@@ -13,25 +13,27 @@ export const RESUME_URL = "https://drive.google.com/file/d/1eWxG-ztdEE_Zf5kwVgB_
 export const PERSONAL_INFO = {
   name: "Gurpreet Singh",
   initials: "GS",
-  role: "Web Developer",
-  subRole: "Full-Stack Developer in Development",
+  role: "Full Stack Developer",
+  subRole: "Full Stack Developer",
   academicStatus: "Third-Year CSE Undergraduate",
-  degree: "B.Tech in Computer Science and Engineering",
+  degree: "B.Tech in Computer Science & Engineering",
   university: "Sandip University",
-  graduationPeriod: "2024 – 2028",
+  graduationPeriod: "2024 - 2028",
+  cgpa: "8.0 / 10",
+  stream: "Computer Science",
+  status: "Undergraduate",
   location: "Nashik, Maharashtra, India",
 
   // Natural, honest introductory statement (no AI marketing clichés)
   headline: "Building clean, responsive web applications with deliberate engineering.",
   heroBio:
-    "Third-year Computer Science student at Sandip University and Web Developer Intern at ThinkBuild, building responsive web interfaces with React, Tailwind CSS, and modern JavaScript.",
-  
+    "Full Stack Developer specialising in building responsive, user-focused web applications using React, Tailwind CSS, and modern JavaScript.",
   bioParagraph1:
-    "I am a third-year Computer Science and Engineering student at Sandip University (2024–2028), currently working as a Web Developer Intern at ThinkBuild. My development approach centers on clarity, performance, and real-world usability: writing maintainable code, structuring scalable component architectures, and ensuring every interface feels seamless across devices.",
+    "I’m a third-year Computer Science and Engineering student at Sandip University (2024–2028), currently working as a Web Developer Intern at ThinkBuild. I focus on building responsive, user-friendly web experiences with an emphasis on clean code, reusable components, performance, and practical usability.",
   bioParagraph2:
-    "My programming journey began with C and C++, which instilled a strong foundation in computational logic, memory discipline, and structured problem solving. Applying those fundamentals to modern web development, I treat layout fidelity, component reusability, and responsive behavior as essential engineering criteria.",
+    "My programming foundation comes from C and C++, which helped me develop strong problem-solving and logical thinking skills. I apply these fundamentals to modern web development, paying close attention to responsive layouts, component structure, and consistent user experiences across devices.",
   bioParagraph3:
-    "Beyond browser environments, I explore hardware computing with Arduino IDE and ESP8266 microcontrollers, experimenting with sensor telemetry, GPIO routing, and PWM signaling.",
+    "Alongside web development, I explore embedded systems using Arduino IDE and ESP8266 microcontrollers. My work involves experimenting with sensors, GPIO, PWM, and hardware communication, giving me an opportunity to understand computing beyond the browser.",
 
   currentRole: {
     title: "Web Developer Intern",

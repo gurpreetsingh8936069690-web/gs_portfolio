@@ -59,15 +59,9 @@ export default function Navbar({ activeSection }) {
               className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none"
               aria-label="Gurpreet Singh Home"
             >
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#17233B] dark:bg-[#202F48] text-white font-mono font-bold text-xs flex items-center justify-center tracking-tight border border-brand-500/20 shrink-0 transition-opacity group-hover:opacity-90">
-                {PERSONAL_INFO.initials}
-              </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-bold text-ink tracking-tight text-sm sm:text-base leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
                   {PERSONAL_INFO.name}
-                </span>
-                <span className="text-[10px] sm:text-[11px] text-ink-muted font-medium truncate">
-                  {PERSONAL_INFO.role}
                 </span>
               </div>
             </a>

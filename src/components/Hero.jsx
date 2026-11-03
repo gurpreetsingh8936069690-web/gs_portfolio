@@ -21,7 +21,7 @@ export default function Hero() {
             {/* Name & Primary Headline */}
             <div className="space-y-1 sm:space-y-1.5">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink tracking-tight leading-[1.08]">
-                Gurpreet Singh
+                Hi, I'm Gurpreet Singh
               </h1>
               <p className="text-lg sm:text-xl lg:text-2xl font-semibold text-brand-600 dark:text-brand-400 tracking-tight">
                 {PERSONAL_INFO.subRole}
