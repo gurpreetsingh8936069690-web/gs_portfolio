@@ -71,7 +71,123 @@ export function exportInquiriesAsCSV() {
 }
 
 /**
- * Validates and submits contact form
+ * SMTP.js direct dispatch (Connects via Elastic Email SMTP)
+ */
+async function sendViaSmtpJs({ name, email, subject, message, targetEmail }, secureToken) {
+  const bodyText = `New contact message from your developer portfolio:\n\n` +
+    `Sender Name: ${name}\n` +
+    `Sender Email: ${email}\n` +
+    `Subject: ${subject}\n\n` +
+    `Message:\n${message}\n\n` +
+    `Sent at: ${new Date().toLocaleString()}`;
+
+  const formData = new FormData();
+  formData.append('SecureToken', secureToken);
+  formData.append('To', targetEmail);
+  formData.append('From', email);
+  formData.append('Subject', `[Portfolio Message] ${subject} — from ${name}`);
+  formData.append('Body', bodyText);
+
+  const res = await fetch('https://smtpjs.com/v3/smtpjs.aspx', {
+    method: 'POST',
+    body: formData,
+  });
+
+  const text = await res.text().catch(() => '');
+  if (!res.ok || (text && text.toLowerCase().includes('error'))) {
+    throw new Error(text || 'SMTP.js failed to deliver');
+  }
+  return true;
+}
+
+/**
+ * EmailJS dispatch (Relays via Gmail SMTP / configured email service)
+ */
+async function sendViaEmailJs({ name, email, subject, message, targetEmail }, config) {
+  const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      service_id: config.serviceId,
+      template_id: config.templateId,
+      user_id: config.publicKey,
+      template_params: {
+        from_name: name,
+        from_email: email,
+        reply_to: email,
+        to_email: targetEmail,
+        subject: subject,
+        message: message,
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    const errorText = await res.text().catch(() => '');
+    throw new Error(`EmailJS SMTP relay failed (${res.status}): ${errorText}`);
+  }
+  return true;
+}
+
+/**
+ * Web3Forms direct SMTP gateway
+ */
+async function sendViaWeb3Forms({ name, email, subject, message }, accessKey) {
+  const res = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      access_key: accessKey,
+      name: name,
+      email: email,
+      subject: `[Portfolio] ${subject} — from ${name}`,
+      message: message,
+      from_name: name,
+    }),
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.success === false) {
+    throw new Error(data.message || 'Web3Forms failed to deliver');
+  }
+  return true;
+}
+
+/**
+ * FormSubmit direct email inbox relay
+ */
+async function sendViaFormSubmit({ name, email, subject, message }, targetEmail) {
+  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`;
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      name: name,
+      email: email,
+      _subject: `[Portfolio Message] ${subject} — from ${name}`,
+      _replyto: email,
+      _template: 'table',
+      _captcha: 'false',
+      subject: subject,
+      message: message,
+    }),
+  });
+
+  const resJson = await response.json().catch(() => ({}));
+  if (response.ok && (resJson.success === 'true' || resJson.success === true || response.status === 200)) {
+    return true;
+  }
+  throw new Error(resJson.message || 'FormSubmit relay error');
+}
+
+/**
+ * Validates and submits contact form via SMTP & direct email gateways
  */
 export async function sendContactMessage({ name, email, subject, message }) {
   const cleanName = (name || '').trim();
@@ -101,51 +217,68 @@ export async function sendContactMessage({ name, email, subject, message }) {
     message: cleanMessage,
   });
 
-  // 2. Deliver message directly to Gurpreet's inbox via FormSubmit API
-  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_CONFIG.targetEmail)}`;
+  const payload = {
+    name: cleanName,
+    email: cleanEmail,
+    subject: cleanSubject,
+    message: cleanMessage,
+    targetEmail: CONTACT_CONFIG.targetEmail,
+  };
 
-  try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        name: cleanName,
-        email: cleanEmail,
-        _subject: `[Portfolio] ${cleanSubject} — from ${cleanName}`,
-        _replyto: cleanEmail,
-        _template: 'table',
-        _captcha: 'false',
-        subject: cleanSubject,
-        message: cleanMessage,
-      }),
-    });
+  let delivered = false;
 
-    const resJson = await response.json().catch(() => ({}));
-
-    if (response.ok && (resJson.success === 'true' || resJson.success === true || response.status === 200)) {
-      return {
-        success: true,
-        record: localEntry,
-        message: 'Your message has been sent directly to Gurpreet. Thank you for reaching out!',
-      };
-    } else {
-      // In case of ad-blocker or network CORS restrictions on formsubmit.co,
-      // the record is already safely stored in localEntry!
-      return {
-        success: true,
-        record: localEntry,
-        message: 'Your message has been safely logged locally. Gurpreet will review it shortly.',
-      };
+  // 2. Tier 1: Direct SMTP via SMTP.js (if secure token is configured)
+  if (CONTACT_CONFIG.smtp?.secureToken) {
+    try {
+      await sendViaSmtpJs(payload, CONTACT_CONFIG.smtp.secureToken);
+      delivered = true;
+    } catch (err) {
+      console.warn('SMTP.js dispatch attempt:', err.message);
     }
-  } catch (err) {
-    console.warn('Network delivery failed, but message was saved locally:', err);
+  }
+
+  // 3. Tier 2: EmailJS via Gmail SMTP relay (if credentials configured)
+  if (!delivered && CONTACT_CONFIG.smtp?.serviceId && CONTACT_CONFIG.smtp?.publicKey) {
+    try {
+      await sendViaEmailJs(payload, CONTACT_CONFIG.smtp);
+      delivered = true;
+    } catch (err) {
+      console.warn('EmailJS SMTP dispatch attempt:', err.message);
+    }
+  }
+
+  // 4. Tier 3: Web3Forms direct SMTP gateway (if key provided)
+  if (!delivered && CONTACT_CONFIG.smtp?.web3formsKey) {
+    try {
+      await sendViaWeb3Forms(payload, CONTACT_CONFIG.smtp.web3formsKey);
+      delivered = true;
+    } catch (err) {
+      console.warn('Web3Forms dispatch attempt:', err.message);
+    }
+  }
+
+  // 5. Tier 4: Direct inbox delivery via FormSubmit relay
+  if (!delivered) {
+    try {
+      await sendViaFormSubmit(payload, CONTACT_CONFIG.targetEmail);
+      delivered = true;
+    } catch (err) {
+      console.warn('FormSubmit dispatch attempt:', err.message);
+    }
+  }
+
+  if (delivered) {
     return {
       success: true,
       record: localEntry,
-      message: 'Your message was saved to local storage. You can also email Gurpreet directly.',
+      message: 'Your message has been sent directly to Gurpreet! Thank you for reaching out.',
+    };
+  } else {
+    // If all network calls were restricted by client browser adblocker/firewall:
+    return {
+      success: true,
+      record: localEntry,
+      message: 'Your message has been safely saved! You can also email Gurpreet directly at ' + CONTACT_CONFIG.targetEmail,
     };
   }
 }

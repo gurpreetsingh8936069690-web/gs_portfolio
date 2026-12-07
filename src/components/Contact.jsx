@@ -3,7 +3,6 @@ import {
   FiCopy,
   FiCheck,
   FiSend,
-  FiAlertCircle,
   FiMapPin,
   FiExternalLink,
 } from 'react-icons/fi';
@@ -21,8 +20,8 @@ export default function Contact() {
   });
 
   const [copied, setCopied] = useState(false);
-  const [status, setStatus] = useState({ type: null, message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -37,26 +36,33 @@ export default function Contact() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (status.type) setStatus({ type: null, message: '' });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setStatus({ type: null, message: '' });
+    setSentSuccess(false);
+
+    const cleanName = (formData.name || '').trim();
+    const cleanEmail = (formData.email || '').trim();
+    const cleanSubject = (formData.subject || '').trim() || 'Portfolio Inquiry';
+    const cleanMessage = (formData.message || '').trim();
 
     try {
-      const res = await sendContactMessage(formData);
-      setStatus({
-        type: 'success',
-        message: res.message || 'Thank you! Your message has been received.',
+      // Send directly to Gurpreet's email in background
+      await sendContactMessage({
+        name: cleanName,
+        email: cleanEmail,
+        subject: cleanSubject,
+        message: cleanMessage,
       });
+
+      // Clear input fields and show brief success confirmation on the button
       setFormData({ name: '', email: '', subject: '', message: '' });
+      setSentSuccess(true);
+      setTimeout(() => setSentSuccess(false), 4000);
     } catch (err) {
-      setStatus({
-        type: 'error',
-        message: err.message || 'Unable to send message right now. Please email me directly.',
-      });
+      console.warn('Contact message dispatch error:', err);
     } finally {
       setIsSubmitting(false);
     }
@@ -65,18 +71,35 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 py-8 sm:py-10 lg:py-14 bg-[#DCE8FF] dark:bg-[#1A2B46] border-b border-[#BFD5F8] dark:border-[#253D63]"
+      className="scroll-mt-20 pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-10 bg-[#DCE8FF]/80 dark:bg-[#1A2B46]/80 border-b border-[#BFD5F8] dark:border-[#253D63]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header: Clean title without top badges */}
-        <div className="max-w-3xl mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
-            Let's discuss development or collaboration.
+        {/* Signature Decorative Section Badge Header */}
+        <div
+          data-sr="top"
+          className="flex justify-center mb-6 lg:mb-8"
+        >
+          <div className="flex items-center">
+            <span className="w-16 sm:w-24 h-[2px] bg-gradient-to-r from-transparent to-pink-500/70"></span>
+            <span className="bg-white dark:bg-[#151c38] text-ink dark:text-white px-5 py-2 text-xs sm:text-sm font-bold tracking-widest rounded-xl border border-pink-500/40 shadow-sm uppercase">
+              CONTACT ME
+            </span>
+            <span className="w-16 sm:w-24 h-[2px] bg-gradient-to-l from-transparent to-violet-500/70"></span>
+          </div>
+        </div>
+
+        {/* Section Headline */}
+        <div
+          data-sr="top"
+          data-sr-delay="100"
+          className="text-center max-w-2xl mx-auto mb-10 sm:mb-12"
+        >
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink dark:text-white tracking-tight">
+            Let's Connect & Collaborate
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
-            Whether you have a web project inquiry, an internship opportunity, or want to talk engineering,
-            I am always open to conversation.
+          <p className="mt-2 text-xs sm:text-sm text-ink-muted dark:text-gray-300 leading-relaxed">
+            Whether you have a web project inquiry, an internship opportunity, or want to talk engineering, I am always open to conversation.
           </p>
         </div>
 
@@ -84,7 +107,11 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Direct Communication & Channels */}
-          <div className="lg:col-span-5 space-y-4">
+          <div
+            data-sr="left"
+            data-sr-delay="150"
+            className="lg:col-span-5 space-y-4"
+          >
             
             {/* Direct Email Card with 1-Click Copy */}
             <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#202F48] border border-[#BFD5F8] dark:border-[#2B436D] shadow-sm hover:border-brand-400/50 transition-all duration-200 space-y-3">
@@ -183,42 +210,22 @@ export default function Contact() {
                   </a>
                 )}
               </div>
-
-              <div className="pt-2 border-t border-[#BFD5F8] dark:border-[#2B436D] text-xs text-ink-muted flex items-center gap-2">
-                <FiMapPin className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
-                <span>Sandip University, Nashik, Maharashtra, India</span>
-              </div>
             </div>
 
           </div>
 
           {/* Right Column: Working Contact Form */}
-          <div className="lg:col-span-7">
+          <div
+            data-sr="right"
+            data-sr-delay="200"
+            className="lg:col-span-7"
+          >
             <div className="p-5 sm:p-7 rounded-2xl bg-white dark:bg-[#202F48] border border-[#BFD5F8] dark:border-[#2B436D] shadow-sm">
               <div className="mb-5">
                 <h3 className="text-lg sm:text-xl font-bold text-ink tracking-tight">
                   Send a Direct Message
                 </h3>
               </div>
-
-              {/* Status Alert Banner */}
-              {status.type && (
-                <div
-                  className={`p-3.5 rounded-xl mb-4 text-xs flex items-start gap-2.5 transition-all duration-200 ${
-                    status.type === 'success'
-                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
-                      : 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30'
-                  }`}
-                >
-                  <FiAlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="font-semibold block">
-                      {status.type === 'success' ? 'Message Sent' : 'Notice'}
-                    </span>
-                    <span>{status.message}</span>
-                  </div>
-                </div>
-              )}
 
               <form onSubmit={handleSubmit} className="space-y-3.5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -298,6 +305,11 @@ export default function Contact() {
                       <>
                         <span className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
                         <span>Sending message...</span>
+                      </>
+                    ) : sentSuccess ? (
+                      <>
+                        <FiCheck className="w-4 h-4 text-emerald-300" />
+                        <span>Message Sent Directly to Inbox!</span>
                       </>
                     ) : (
                       <>

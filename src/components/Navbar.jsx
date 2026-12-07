@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { FiMenu, FiX, FiArrowUpRight, FiSun, FiMoon } from 'react-icons/fi';
+import { FiMenu, FiX, FiSun, FiMoon } from 'react-icons/fi';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { HiOutlineMail } from 'react-icons/hi';
-import { PERSONAL_INFO, RESUME_URL } from '../config/portfolioData';
+import { PERSONAL_INFO } from '../config/portfolioData';
 import { useTheme } from '../hooks/useTheme';
 
 const NAV_ITEMS = [
@@ -27,26 +27,14 @@ export default function Navbar({ activeSection }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Prevent background scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileMenuOpen]);
-
   const closeMenu = () => setMobileMenuOpen(false);
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        scrolled
-          ? 'bg-[#F5F8FF]/95 dark:bg-[#101827]/95 backdrop-blur-md border-b border-[#D8E4F8] dark:border-[#202F48] shadow-sm'
-          : 'bg-[#F5F8FF]/85 dark:bg-[#101827]/85 backdrop-blur-sm border-b border-[#D8E4F8]/70 dark:border-[#202F48]/70'
+        scrolled || mobileMenuOpen
+          ? 'bg-[#F5F8FF] dark:bg-[#101827] border-b border-[#D8E4F8] dark:border-[#202F48] shadow-sm'
+          : 'bg-[#F5F8FF]/90 dark:bg-[#101827]/90 backdrop-blur-sm border-b border-[#D8E4F8]/70 dark:border-[#202F48]/70'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -58,6 +46,7 @@ export default function Navbar({ activeSection }) {
               href="#home"
               className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none"
               aria-label="Gurpreet Singh Home"
+              onClick={closeMenu}
             >
               <div className="flex flex-col min-w-0">
                 <span className="font-bold text-ink tracking-tight text-sm sm:text-base leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
@@ -67,7 +56,7 @@ export default function Navbar({ activeSection }) {
             </a>
           </div>
 
-          {/* Center: Centered Navigation Links */}
+          {/* Center: Desktop Centered Navigation Links */}
           <nav
             className="hidden md:flex flex-1 items-center justify-center gap-1 lg:gap-2 px-4"
             aria-label="Main Navigation"
@@ -90,7 +79,7 @@ export default function Navbar({ activeSection }) {
             })}
           </nav>
 
-          {/* Right: Theme Toggle & View Resume Button */}
+          {/* Right: Desktop Theme Toggle */}
           <div className="hidden md:flex items-center gap-2.5 flex-shrink-0">
             {/* Dark / Light Theme Toggle */}
             <button
@@ -106,18 +95,6 @@ export default function Navbar({ activeSection }) {
                 <FiMoon className="w-4 h-4 text-slate-700" />
               )}
             </button>
-
-            {/* View Resume Button */}
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm hover:shadow transition-all duration-150"
-              aria-label="View Resume PDF in new tab"
-            >
-              <span>View Resume</span>
-              <FiArrowUpRight className="w-3.5 h-3.5" />
-            </a>
           </div>
 
           {/* Mobile Right Controls: Theme Toggle & Menu Hamburger */}
@@ -138,7 +115,7 @@ export default function Navbar({ activeSection }) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-ink-muted hover:text-ink bg-[#EAF1FF] dark:bg-[#1A2840] border border-[#D8E4F8] dark:border-[#263F65] transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="p-2 rounded-lg text-ink hover:text-brand-600 dark:hover:text-brand-400 bg-[#EAF1FF] dark:bg-[#1A2840] border border-[#D8E4F8] dark:border-[#263F65] transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -149,10 +126,10 @@ export default function Navbar({ activeSection }) {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Dropdown List */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-16 bg-[#F5F8FF] dark:bg-[#101827] z-40 flex flex-col justify-between p-6 overflow-y-auto animate-fade-in border-t border-[#D8E4F8] dark:border-[#202F48]">
-          <div className="flex flex-col space-y-1.5 pt-2">
+        <div className="md:hidden border-t border-[#D8E4F8] dark:border-[#202F48] bg-[#F5F8FF] dark:bg-[#101827] shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <div className="px-4 pt-3 pb-5 space-y-1.5">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -160,69 +137,57 @@ export default function Navbar({ activeSection }) {
                   key={item.id}
                   href={item.href}
                   onClick={closeMenu}
-                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                  className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                     isActive
-                      ? 'bg-brand-500/10 text-brand-600 dark:text-brand-400 font-semibold border border-brand-500/20'
-                      : 'text-ink-soft hover:bg-[#EAF1FF] dark:hover:bg-[#1A2840]'
+                      ? 'bg-brand-600 text-white shadow-xs'
+                      : 'text-ink hover:text-brand-600 dark:hover:text-brand-400 hover:bg-[#EAF1FF] dark:hover:bg-[#1A2840]'
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
-                    <span className="w-2 h-2 rounded-full bg-brand-600 dark:bg-brand-400"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
                   )}
                 </a>
               );
             })}
 
-            {/* View Resume in Mobile Drawer */}
-            <div className="pt-2">
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={closeMenu}
-                className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all"
-              >
-                <span>View Resume</span>
-                <FiArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
 
-          {/* Mobile Footer Meta & Quick Links */}
-          <div className="pt-6 mt-6 border-t border-[#D8E4F8] dark:border-[#202F48] space-y-4">
-            <div className="flex items-center gap-4 text-ink-muted">
-              <a
-                href={PERSONAL_INFO.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-xs font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
-              >
-                <FaGithub className="w-4 h-4" />
-                <span>GitHub</span>
-              </a>
-              {PERSONAL_INFO.social.linkedin && (
+
+            {/* Quick Links Footer in Dropdown */}
+            <div className="pt-3 mt-3 border-t border-[#D8E4F8] dark:border-[#202F48] flex items-center justify-between text-xs text-ink-muted">
+              <div className="flex items-center gap-3">
                 <a
-                  href={PERSONAL_INFO.social.linkedin}
+                  href={PERSONAL_INFO.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xs font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                  className="hover:text-ink transition-colors p-1"
+                  aria-label="GitHub"
                 >
-                  <FaLinkedin className="w-4 h-4 text-brand-600 dark:text-brand-400" />
-                  <span>LinkedIn</span>
+                  <FaGithub className="w-4 h-4" />
                 </a>
-              )}
-              <a
-                href={`mailto:${PERSONAL_INFO.social.email}`}
-                className="flex items-center gap-2 text-xs font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
-              >
-                <HiOutlineMail className="w-4 h-4" />
-                <span>Email</span>
-              </a>
+                {PERSONAL_INFO.social.linkedin && (
+                  <a
+                    href={PERSONAL_INFO.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors p-1"
+                    aria-label="LinkedIn"
+                  >
+                    <FaLinkedin className="w-4 h-4" />
+                  </a>
+                )}
+                <a
+                  href={`mailto:${PERSONAL_INFO.social.email}`}
+                  className="hover:text-ink transition-colors p-1"
+                  aria-label="Email"
+                >
+                  <HiOutlineMail className="w-4 h-4" />
+                </a>
+              </div>
+              <span className="text-[11px] text-ink-subtle">
+                {PERSONAL_INFO.degree}
+              </span>
             </div>
-            <p className="text-[11px] text-ink-subtle">
-              {PERSONAL_INFO.degree} • {PERSONAL_INFO.university}
-            </p>
           </div>
         </div>
       )}

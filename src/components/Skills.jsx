@@ -1,59 +1,71 @@
 import React from 'react';
-import { FaTerminal, FaDatabase, FaJava, FaGithub, FaCss3Alt } from 'react-icons/fa';
+import { FaDatabase, FaJava, FaGithub } from 'react-icons/fa';
 import {
   SiJavascript,
-  SiCplusplus,
-  SiC,
   SiReact,
   SiTailwindcss,
   SiHtml5,
   SiVite,
   SiGit,
-  SiPostman,
-  SiArduino,
-  SiFigma,
+  SiNodedotjs,
+  SiExpress,
+  SiMongodb,
 } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
-import { FiLayers, FiCode } from 'react-icons/fi';
+import { FiLayers, FiCode, FiCpu } from 'react-icons/fi';
+import { LuCode, LuMonitor, LuServer, LuWrench, LuCpu } from 'react-icons/lu';
+import TiltCard from './TiltCard';
 
 const SKILL_SECTIONS = [
   {
     category: "Programming Languages",
+    icon: LuCode,
+    headerColor: "text-blue-600 dark:text-blue-400",
     items: [
-      { name: "JavaScript (ES6+)", icon: SiJavascript, color: "#F7DF1E", note: "Modern web runtime, DOM & async" },
-      { name: "C++", icon: SiCplusplus, color: "#00599C", note: "OOP, pointers & algorithms" },
-      { name: "C", icon: SiC, color: "#659AD2", note: "Procedural foundations & memory discipline" },
-      { name: "Java", icon: FaJava, color: "#ED8B00", note: "Core OOP fundamentals & JVM syntax" },
+      { name: "JavaScript (ES6+)", icon: SiJavascript, color: "#F7DF1E" },
+      { name: "Java", icon: FaJava, color: "#ED8B00" },
     ],
   },
   {
     category: "Frontend Development",
+    icon: LuMonitor,
+    headerColor: "text-cyan-600 dark:text-cyan-400",
     items: [
-      { name: "React.js", icon: SiReact, color: "#61DAFB", note: "Components, hooks & state architecture" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4", note: "Utility-first responsive layouts" },
-      { name: "HTML5", icon: SiHtml5, color: "#E34F26", note: "Semantic document structure" },
-      { name: "CSS3", icon: FaCss3Alt, color: "#1572B6", note: "Flexbox, CSS Grid & transitions" },
-      { name: "Vite", icon: SiVite, color: "#646CFF", note: "Next-gen frontend build tooling" },
+      { name: "React.js", icon: SiReact, color: "#61DAFB" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
+      { name: "Vite", icon: SiVite, color: "#646CFF" },
     ],
   },
   {
-    category: "Developer Tools & Hardware",
+    category: "Backend & Database",
+    icon: LuServer,
+    headerColor: "text-emerald-600 dark:text-emerald-400",
     items: [
-      { name: "Git", icon: SiGit, color: "#F05032", note: "Branch management & version tracking" },
-      { name: "GitHub", icon: FaGithub, color: "currentColor", isAdaptive: true, note: "Repository management & deployment" },
-      { name: "VS Code", icon: VscVscode, color: "#007ACC", note: "Primary IDE & debugging" },
-      { name: "Postman", icon: SiPostman, color: "#FF6C37", note: "REST API testing & inspection" },
-      { name: "Arduino IDE", icon: SiArduino, color: "#00979D", note: "ESP8266 firmware & serial telemetry" },
-      { name: "Figma", icon: SiFigma, color: "#F24E1E", note: "Design review & layout translation" },
+      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
+      { name: "Express.js", icon: SiExpress, color: "currentColor", isAdaptive: true },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+    ],
+  },
+  {
+    category: "Developer Tools",
+    icon: LuWrench,
+    headerColor: "text-amber-600 dark:text-amber-400",
+    items: [
+      { name: "Git", icon: SiGit, color: "#F05032" },
+      { name: "GitHub", icon: FaGithub, color: "currentColor", isAdaptive: true },
+      { name: "VS Code", icon: VscVscode, color: "#007ACC" },
     ],
   },
   {
     category: "Computer Science Fundamentals",
+    icon: LuCpu,
+    headerColor: "text-purple-600 dark:text-purple-400",
     items: [
-      { name: "OOP", icon: FiLayers, color: "#6366F1", note: "Inheritance, encapsulation & modularity" },
-      { name: "Data Structures", icon: FiCode, color: "#10B981", note: "Arrays, lists, stacks & queues" },
-      { name: "DBMS & SQL", icon: FaDatabase, color: "#336791", note: "Relational database concepts & queries" },
-      { name: "REST APIs", icon: FaTerminal, color: "#EC4899", note: "HTTP endpoints & JSON data handling" },
+      { name: "Data Structures", icon: FiCode, color: "#10B981" },
+      { name: "OOP", icon: FiLayers, color: "#6366F1" },
+      { name: "Database Systems", icon: FaDatabase, color: "#3B82F6" },
+      { name: "Operating Systems", icon: FiCpu, color: "#8B5CF6" },
     ],
   },
 ];
@@ -62,56 +74,88 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="scroll-mt-20 pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12 bg-white dark:bg-[#17243A] border-b border-[#D8E4F8] dark:border-[#202F48]"
+      className="scroll-mt-20 pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12 bg-white/80 dark:bg-[#17243A]/80 border-b border-[#D8E4F8] dark:border-[#202F48]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header: Clean title without top badges */}
-        <div className="max-w-3xl mb-6 sm:mb-8">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
+        {/* Signature Decorative Section Badge Header */}
+        <div
+          data-sr="top"
+          className="flex justify-center mb-6 lg:mb-8"
+        >
+          <div className="flex items-center">
+            <span className="w-16 sm:w-24 h-[2px] bg-gradient-to-r from-transparent to-pink-500/70"></span>
+            <span className="bg-white dark:bg-[#151c38] text-ink dark:text-white px-5 py-2 text-xs sm:text-sm font-bold tracking-widest rounded-xl border border-pink-500/40 shadow-sm uppercase">
+              SKILLS
+            </span>
+            <span className="w-16 sm:w-24 h-[2px] bg-gradient-to-l from-transparent to-violet-500/70"></span>
+          </div>
+        </div>
+
+        {/* Section Headline */}
+        <div
+          data-sr="top"
+          data-sr-delay="100"
+          className="text-center max-w-2xl mx-auto mb-10 sm:mb-12"
+        >
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink dark:text-white tracking-tight">
             Technical Skills & Capabilities
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
-            Core programming languages, frontend stack, development tools, and computer science foundations verified through coursework and projects.
+          <p className="mt-2 text-xs sm:text-sm text-ink-muted dark:text-gray-300 leading-relaxed">
+            Core programming languages, frontend stack, backend technologies, developer tools, and computer science fundamentals.
           </p>
         </div>
 
-        {/* Compact, Clean Multi-Column Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-start">
-          {SKILL_SECTIONS.map((sec) => (
-            <div key={sec.category} className="space-y-3">
-              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-ink border-b border-[#D8E4F8] dark:border-[#263F65] pb-2">
-                {sec.category}
-              </h3>
-
-              <div className="space-y-2">
-                {sec.items.map((skill) => {
-                  const Icon = skill.icon;
-                  return (
-                    <div
-                      key={skill.name}
-                      className="group flex items-start gap-2.5 py-1.5 px-2.5 rounded-lg bg-[#F5F8FF] dark:bg-[#202F48] hover:bg-white dark:hover:bg-[#263959] border border-[#DCE6F5] dark:border-[#2C4164] hover:border-brand-400 dark:hover:border-brand-400 transition-all cursor-default shadow-sm"
-                    >
-                      <Icon
-                        className={`w-4 h-4 shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110 ${
-                          skill.isAdaptive ? 'text-ink' : ''
-                        }`}
-                        style={!skill.isAdaptive ? { color: skill.color } : undefined}
-                      />
-                      <div className="leading-tight">
-                        <span className="text-xs font-semibold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors block">
-                          {skill.name}
-                        </span>
-                        <span className="text-[11px] text-ink-muted leading-tight block">
-                          {skill.note}
-                        </span>
-                      </div>
+        {/* 5 Category Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5 sm:gap-6 items-stretch">
+          {SKILL_SECTIONS.map((sec, idx) => {
+            const CategoryIcon = sec.icon;
+            return (
+              <TiltCard key={sec.category} maxTilt={9} scale={1.02} className="h-full">
+                <div
+                  data-sr="bottom"
+                  data-sr-delay={idx * 60}
+                  className="h-full flex flex-col rounded-2xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#2C3E55] p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-brand-400/60 dark:hover:border-brand-400/60 transition-all duration-200"
+                >
+                  {/* Category Card Header */}
+                  <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#E2E8F0] dark:border-[#2C3E55] min-h-[46px]">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <CategoryIcon className={`w-4 h-4 shrink-0 ${sec.headerColor}`} />
+                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-ink leading-snug">
+                        {sec.category}
+                      </h3>
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-[#17243A] text-ink-muted border border-[#E2E8F0] dark:border-[#2C3E55] shrink-0">
+                      {sec.items.length}
+                    </span>
+                  </div>
+
+                  {/* Skills Inside Category Card (Clean single-line without bottom subtitles) */}
+                  <div className="pt-3.5 space-y-2 flex-1 flex flex-col justify-start">
+                    {sec.items.map((skill) => {
+                      const Icon = skill.icon;
+                      return (
+                        <div
+                          key={skill.name}
+                          className="group flex items-center gap-2.5 py-2 px-2.5 rounded-xl bg-white dark:bg-[#17243A] hover:bg-white dark:hover:bg-[#202F48] border border-[#E5EDF7] dark:border-[#283952] hover:border-brand-400 dark:hover:border-brand-400 transition-all cursor-default shadow-2xs"
+                        >
+                          <Icon
+                            className={`w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110 ${
+                              skill.isAdaptive ? 'text-ink' : ''
+                            }`}
+                            style={!skill.isAdaptive ? { color: skill.color } : undefined}
+                          />
+                          <span className="text-xs font-semibold text-ink group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
+                            {skill.name}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </TiltCard>
+            );
+          })}
         </div>
 
       </div>

@@ -59,7 +59,7 @@ export const PROJECTS = [
     badge: "ThinkBuild Internship Assignment",
     category: "Educational Web Platform",
     shortDescription:
-      "A complete website prototype for an English language and IELTS preparation academy, built with clean academic typography, course overviews, and responsive layouts.",
+      "Educational academy platform prototype engineered with React and Tailwind CSS during ThinkBuild internship, featuring modular course overviews and inquiry touchpoints.",
     image: "/projects/consistent-academy-homepage.png",
     overview:
       "Built during the ThinkBuild internship for The Consistent Academy (an IELTS & language learning institute), focusing on academic credibility, clear curriculum structures, student inquiries, and mobile responsiveness.",
@@ -80,7 +80,7 @@ export const PROJECTS = [
     badge: "Agency Web Platform",
     category: "Modern Web Application",
     shortDescription:
-      "A modern single-page website for RV Canvas featuring structured service showcases (SEO, PPC, Web Dev), an interactive marketing intelligence platform preview, and responsive design.",
+      "High-converting agency landing page built with React, Vite, and Tailwind CSS, showcasing core services and an interactive platform preview with light/dark theme toggles.",
     image: "/projects/home-page-desktop.png",
     overview:
       "A high-converting digital agency landing page built with React and Tailwind CSS. Showcases agency core services, an interactive SaaS platform preview with light/dark theme switching, and responsive layouts.",
@@ -101,7 +101,7 @@ export const PROJECTS = [
     badge: "Productivity Web App",
     category: "Next.js Web Application",
     shortDescription:
-      "A fast, responsive contact organizer built with Next.js and Tailwind CSS featuring dynamic contact creation, instant client-side search, and category-based filtering.",
+      "Fast contact organizer built with Next.js App Router and Tailwind CSS, featuring instant client-side search filtering and dynamic category management.",
     image: "/projects/contact-manager-desktop.png",
     overview:
       "A clean contact management tool designed for quick organization. Users can add new contacts, perform instant search filtering across names, phones, and emails, and organize entries by categories (Favorites, Work, Personal, Family).",
@@ -116,76 +116,48 @@ export const PROJECTS = [
       { label: "Deployment", value: "Vercel Live" },
     ],
   },
-  {
-    id: "embedded-systems-iot",
-    title: "Embedded Systems & Microcontroller Computing",
-    badge: "Hardware & Firmware Engineering",
-    category: "Microcontroller Systems",
-    shortDescription:
-      "Firmware development and circuit interfacing using ESP8266 microcontrollers and Arduino IDE for analog sensor acquisition, PWM actuator control, and serial telemetry.",
-    overview:
-      "Bridging low-level hardware control with algorithmic logic. Built firmware for GPIO signal routing, PWM motor and servo actuation, analog sensor acquisition via ADC, and serial telemetry monitoring.",
-    myContribution:
-      "Authored embedded C/C++ control sketches in Arduino IDE, calibrated analog sensors, wired breadboard circuit prototypes, and monitored serial baud communication.",
-    technologies: [
-      "C / C++",
-      "Arduino IDE",
-      "ESP8266 / ESP-12E",
-      "GPIO & PWM",
-      "Analog ADC Sensors",
-      "UART Telemetry",
-    ],
-    liveUrl: null, // Hardware engineering — physical hardware project
-    githubUrl: "https://github.com/gurpreetsingh8936069690-web",
-    specifications: [
-      { label: "Microcontroller", value: "ESP8266 / ESP-12E" },
-      { label: "Firmware Tool", value: "Arduino IDE (C++)" },
-      { label: "Telemetry", value: "UART Serial @ 115200" },
-    ],
-  },
 ];
 
 export const SKILL_GROUPS = [
   {
-    title: "Core Languages",
-    subtitle: "Foundational syntax and programming constructs",
+    title: "Programming Languages",
     skills: [
-      { name: "JavaScript (ES6+)", note: "Modern web runtime, DOM & async" },
-      { name: "C++", note: "OOP, pointers & algorithmic problem solving" },
-      { name: "C", note: "Procedural foundations & memory discipline" },
-      { name: "Java", note: "Core OOP fundamentals & JVM syntax" },
+      { name: "JavaScript (ES6+)", note: "ES6+, DOM, Asynchronous" },
+      { name: "Java", note: "Core OOP Fundamentals" },
     ],
   },
   {
-    title: "Web Technologies",
-    subtitle: "Frontend application building blocks",
+    title: "Frontend Development",
     skills: [
-      { name: "React.js", note: "Components, hooks & state architecture" },
-      { name: "Tailwind CSS", note: "Utility-first responsive layouts" },
-      { name: "HTML5 & Semantic Web", note: "Accessible document structure" },
-      { name: "Modern CSS3", note: "Flexbox, CSS Grid & transitions" },
-      { name: "Vite", note: "Next-gen frontend build tooling" },
+      { name: "React.js", note: "Components, Hooks & State" },
+      { name: "Tailwind CSS", note: "Responsive Design Systems" },
+      { name: "HTML5", note: "Semantic Web Standards" },
+      { name: "Vite", note: "Frontend Tooling & Bundling" },
     ],
   },
   {
-    title: "Developer Tools & Workflow",
-    subtitle: "Daily engineering and collaboration toolkit",
+    title: "Backend & Database",
     skills: [
-      { name: "Git", note: "Branch management & version tracking" },
-      { name: "GitHub", note: "Repository management & deployment" },
-      { name: "VS Code", note: "Primary IDE & debugging environment" },
-      { name: "Postman", note: "REST API testing & payload inspection" },
-      { name: "Figma", note: "Design review & layout translation" },
+      { name: "Node.js", note: "Server Runtime & Event Loop" },
+      { name: "Express.js", note: "REST APIs & Middleware" },
+      { name: "MongoDB", note: "Document Stores & NoSQL" },
+    ],
+  },
+  {
+    title: "Developer Tools",
+    skills: [
+      { name: "Git", note: "Branch Management & Tracking" },
+      { name: "GitHub", note: "Collaboration & Deployment" },
+      { name: "VS Code", note: "Primary IDE & Extensions" },
     ],
   },
   {
     title: "Computer Science Fundamentals",
-    subtitle: "Academic and structural foundations",
     skills: [
-      { name: "Object-Oriented Programming", note: "Inheritance, encapsulation & polymorphism" },
-      { name: "Data Structures Fundamentals", note: "Arrays, lists, stacks & queues" },
-      { name: "DBMS Fundamentals", note: "Relational database concepts & SQL queries" },
-      { name: "REST API Integration", note: "Asynchronous fetch & JSON data handling" },
+      { name: "Data Structures", note: "Algorithms & Optimization" },
+      { name: "OOP", note: "Design Patterns & Encapsulation" },
+      { name: "DBMS", note: "Relational Database Models" },
+      { name: "Operating Systems", note: "Processes, Memory & Concurrency" },
     ],
   },
 ];
@@ -226,7 +198,7 @@ export const LEADERSHIP_AND_HACKATHONS = [
     ],
   },
   {
-    period: "2024 — 2025",
+    period: "2025",
     role: "Discipline Coordinator",
     organization: "Sandip Utsav",
     type: "University Festival Leadership",
@@ -296,6 +268,21 @@ export const LEADERSHIP_AND_HACKATHONS = [
 
 export const CONTACT_CONFIG = {
   targetEmail: "gurpreetsingh8936069690@gmail.com",
-  service: "formsubmit",
+  service: "smtp",
   localStorageKey: "gurpreet_portfolio_inquiries_v2",
+
+  // SMTP & Direct Email Delivery Configurations
+  // Can be configured via environment variables (.env) or directly here
+  smtp: {
+    // Option 1: SMTP.js (smtpjs.com / Elastic Email SMTP SecureToken)
+    secureToken: import.meta.env?.VITE_SMTP_SECURE_TOKEN || "",
+
+    // Option 2: EmailJS (Connects directly to your Gmail SMTP server)
+    serviceId: import.meta.env?.VITE_EMAILJS_SERVICE_ID || "",
+    templateId: import.meta.env?.VITE_EMAILJS_TEMPLATE_ID || "",
+    publicKey: import.meta.env?.VITE_EMAILJS_PUBLIC_KEY || "",
+
+    // Option 3: Web3Forms (Instant SMTP delivery key)
+    web3formsKey: import.meta.env?.VITE_WEB3FORMS_KEY || "",
+  },
 };
