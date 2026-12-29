@@ -1,4 +1,4 @@
-import { CONTACT_CONFIG } from '../config/portfolioData';
+import { CONTACT_CONFIG } from '../config/portfolioData.js';
 
 /**
  * Reads locally stored inquiries from browser storage
@@ -130,6 +130,32 @@ async function sendViaEmailJs({ name, email, subject, message, targetEmail }, co
 }
 
 /**
+ * Google Apps Script Web App dispatch (Sends natively from your Gmail account)
+ */
+async function sendViaAppsScript({ name, email, subject, message, targetEmail }, scriptUrl) {
+  const res = await fetch(scriptUrl, {
+    method: 'POST',
+    headers: {
+      // text/plain avoids CORS OPTIONS preflight while delivering JSON body
+      'Content-Type': 'text/plain;charset=utf-8',
+    },
+    body: JSON.stringify({
+      name,
+      email,
+      subject,
+      message,
+      targetEmail,
+    }),
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.result === 'error' || data.success === false) {
+    throw new Error(data.error || data.message || 'Google Apps Script dispatch failed');
+  }
+  return true;
+}
+
+/**
  * Web3Forms direct SMTP gateway
  */
 async function sendViaWeb3Forms({ name, email, subject, message }, accessKey) {
@@ -143,6 +169,7 @@ async function sendViaWeb3Forms({ name, email, subject, message }, accessKey) {
       access_key: accessKey,
       name: name,
       email: email,
+      replyto: email,
       subject: `[Portfolio] ${subject} — from ${name}`,
       message: message,
       from_name: name,
@@ -157,37 +184,47 @@ async function sendViaWeb3Forms({ name, email, subject, message }, accessKey) {
 }
 
 /**
- * FormSubmit direct email inbox relay
+ * FormSubmit direct Gmail inbox relay
+ * Uses multipart FormData with Accept: application/json to avoid strict CORS JSON preflight blocks.
  */
 async function sendViaFormSubmit({ name, email, subject, message }, targetEmail) {
-  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`;
+  const endpoint = `https://formsubmit.co/ajax/${targetEmail.trim()}`;
+  const formData = new FormData();
+  formData.append('name', name);
+  formData.append('email', email);
+  formData.append('subject', subject);
+  formData.append('message', message);
+  formData.append('_replyto', email);
+  formData.append('_subject', `[Portfolio Message] ${subject} — from ${name}`);
+  formData.append('_template', 'table');
+  formData.append('_captcha', 'false');
+  if (typeof window !== 'undefined' && window.location?.href) {
+    formData.append('_url', window.location.href);
+  }
+
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json',
       Accept: 'application/json',
     },
-    body: JSON.stringify({
-      name: name,
-      email: email,
-      _subject: `[Portfolio Message] ${subject} — from ${name}`,
-      _replyto: email,
-      _template: 'table',
-      _captcha: 'false',
-      subject: subject,
-      message: message,
-    }),
+    body: formData,
   });
 
   const resJson = await response.json().catch(() => ({}));
-  if (response.ok && (resJson.success === 'true' || resJson.success === true || response.status === 200)) {
-    return true;
+  const isSuccess =
+    response.ok && (resJson.success === 'true' || resJson.success === true);
+
+  if (isSuccess) {
+    return { ok: true };
   }
-  throw new Error(resJson.message || 'FormSubmit relay error');
+
+  const reason = String(resJson.message || `HTTP ${response.status}`);
+  const activationRequired = /activat/i.test(reason);
+  return { ok: false, activationRequired, reason };
 }
 
 /**
- * Validates and submits contact form via SMTP & direct email gateways
+ * Validates and submits contact form directly to configured Gmail relays
  */
 export async function sendContactMessage({ name, email, subject, message }) {
   const cleanName = (name || '').trim();
@@ -209,7 +246,7 @@ export async function sendContactMessage({ name, email, subject, message }) {
     throw new Error('Please enter a message.');
   }
 
-  // 1. Persist locally first so user data is never lost
+  // 1. Persist locally first so visitor inquiry is backed up
   const localEntry = saveInquiryLocally({
     name: cleanName,
     email: cleanEmail,
@@ -226,59 +263,102 @@ export async function sendContactMessage({ name, email, subject, message }) {
   };
 
   let delivered = false;
+  let activationRequired = false;
+  let lastError = '';
+  let channel = null;
 
-  // 2. Tier 1: Direct SMTP via SMTP.js (if secure token is configured)
-  if (CONTACT_CONFIG.smtp?.secureToken) {
+  // Tier 1: Google Apps Script (if configured — native Gmail dispatch)
+  if (!delivered && CONTACT_CONFIG.smtp?.appsScriptUrl) {
     try {
-      await sendViaSmtpJs(payload, CONTACT_CONFIG.smtp.secureToken);
+      await sendViaAppsScript(payload, CONTACT_CONFIG.smtp.appsScriptUrl);
       delivered = true;
+      channel = 'apps-script';
     } catch (err) {
-      console.warn('SMTP.js dispatch attempt:', err.message);
+      lastError = err.message;
+      console.warn('Google Apps Script dispatch attempt:', err.message);
     }
   }
 
-  // 3. Tier 2: EmailJS via Gmail SMTP relay (if credentials configured)
+  // Tier 2: EmailJS via Gmail SMTP relay (if credentials configured)
   if (!delivered && CONTACT_CONFIG.smtp?.serviceId && CONTACT_CONFIG.smtp?.publicKey) {
     try {
       await sendViaEmailJs(payload, CONTACT_CONFIG.smtp);
       delivered = true;
+      channel = 'emailjs';
     } catch (err) {
+      lastError = err.message;
       console.warn('EmailJS SMTP dispatch attempt:', err.message);
     }
   }
 
-  // 4. Tier 3: Web3Forms direct SMTP gateway (if key provided)
+  // Tier 3: Web3Forms direct SMTP gateway (if key provided)
   if (!delivered && CONTACT_CONFIG.smtp?.web3formsKey) {
     try {
       await sendViaWeb3Forms(payload, CONTACT_CONFIG.smtp.web3formsKey);
       delivered = true;
+      channel = 'web3forms';
     } catch (err) {
+      lastError = err.message;
       console.warn('Web3Forms dispatch attempt:', err.message);
     }
   }
 
-  // 5. Tier 4: Direct inbox delivery via FormSubmit relay
+  // Tier 4: Direct SMTP via SMTP.js (if secure token is configured)
+  if (!delivered && CONTACT_CONFIG.smtp?.secureToken) {
+    try {
+      await sendViaSmtpJs(payload, CONTACT_CONFIG.smtp.secureToken);
+      delivered = true;
+      channel = 'smtpjs';
+    } catch (err) {
+      lastError = err.message;
+      console.warn('SMTP.js dispatch attempt:', err.message);
+    }
+  }
+
+  // Tier 5: Zero-config direct inbox delivery via FormSubmit
   if (!delivered) {
     try {
-      await sendViaFormSubmit(payload, CONTACT_CONFIG.targetEmail);
-      delivered = true;
+      const result = await sendViaFormSubmit(payload, CONTACT_CONFIG.targetEmail);
+      if (result.ok) {
+        delivered = true;
+        channel = 'formsubmit';
+      } else {
+        activationRequired = Boolean(result.activationRequired);
+        lastError = result.reason || 'FormSubmit relay rejected request.';
+      }
     } catch (err) {
-      console.warn('FormSubmit dispatch attempt:', err.message);
+      lastError = err.message || 'Network error reaching email relay.';
+      console.warn('FormSubmit dispatch attempt:', lastError);
     }
   }
 
   if (delivered) {
     return {
       success: true,
+      delivered: true,
+      channel,
       record: localEntry,
-      message: 'Your message has been sent directly to Gurpreet! Thank you for reaching out.',
-    };
-  } else {
-    // If all network calls were restricted by client browser adblocker/firewall:
-    return {
-      success: true,
-      record: localEntry,
-      message: 'Your message has been safely saved! You can also email Gurpreet directly at ' + CONTACT_CONFIG.targetEmail,
+      message: `Your message has been delivered directly to ${CONTACT_CONFIG.targetEmail}!`,
     };
   }
+
+  if (activationRequired) {
+    return {
+      success: false,
+      delivered: false,
+      activationRequired: true,
+      record: localEntry,
+      message: `One-time activation needed: open ${CONTACT_CONFIG.targetEmail} (Inbox or Spam) and click the "Activate Form" link from FormSubmit, then resend.`,
+    };
+  }
+
+  return {
+    success: false,
+    delivered: false,
+    activationRequired: false,
+    record: localEntry,
+    message:
+      lastError ||
+      `Unable to reach the mail relay automatically. Please disable any ad-blocker or email ${CONTACT_CONFIG.targetEmail} directly.`,
+  };
 }
