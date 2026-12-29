@@ -116,6 +116,48 @@ export const PROJECTS = [
       { label: "Deployment", value: "Vercel Live" },
     ],
   },
+  {
+    id: "shiv-ghade-lab",
+    title: "Shiv (Ghadge) Lab — Clinical Diagnostics Platform",
+    badge: "ThinkBuild Client Project",
+    category: "Healthcare Web Platform",
+    shortDescription:
+      "Responsive blood and urine pathology lab web platform featuring searchable diagnostic tests, preventive health packages, FAQs, and WhatsApp enquiry flows.",
+    image: "/projects/shiv-ghade-lab-desktop.png",
+    overview:
+      "A clean, patient-focused clinical laboratory web platform built for Shiv (Ghadge) Diagnosis Lab in Rahuri Factory. Showcases blood and urine test catalogs with live search and sample-type filtering, dedicated men's and women's health checkup panels, bio-safety standards, FAQs, and Google Maps integration.",
+    myContribution:
+      "Built responsive section layouts using React and Tailwind CSS, implemented interactive test catalog filtering, preventive package cards, FAQ accordions, and direct Call/WhatsApp enquiry workflows.",
+    technologies: ["React", "Tailwind CSS", "JavaScript", "Responsive UI"],
+    liveUrl: "https://shiv-ghade-lab.vercel.app/",
+    githubUrl: null,
+    specifications: [
+      { label: "Client Context", value: "Clinical Pathology Laboratory" },
+      { label: "Key Feature", value: "Interactive Test Catalog & Packages" },
+      { label: "Deployment", value: "Vercel Live" },
+    ],
+  },
+  {
+    id: "univoc-pharma",
+    title: "Univoc Pharma — Healthcare E-Commerce Store",
+    badge: "ThinkBuild Client Project",
+    category: "E-Commerce Web Platform",
+    shortDescription:
+      "Full-featured healthcare, skincare, and wellness e-commerce storefront with category browsing, live product search, wishlist, shopping cart drawer, and order tracking.",
+    image: "/projects/univoc-pharma-desktop.png",
+    overview:
+      "An interactive healthcare, personal care, and wellness storefront developed for Univoc Pharma. Showcases multi-category product discovery across Healthcare, Wellness, Skin Care, Personal Care, and Hair Care alongside bestseller cards, dynamic product galleries, cart/wishlist flows, and a Care Assistant widget.",
+    myContribution:
+      "Engineered responsive storefront views using React, Vite, and Tailwind CSS, implementing category showcases, live product search UI, shopping cart drawer, wishlist counters, and newsletter signup.",
+    technologies: ["React", "Vite", "Tailwind CSS", "E-Commerce UI"],
+    liveUrl: "https://univoc-pharma-omega.vercel.app/",
+    githubUrl: null,
+    specifications: [
+      { label: "Storefront", value: "Healthcare & Wellness E-Commerce" },
+      { label: "Key Feature", value: "Category Gallery, Search & Cart Drawer" },
+      { label: "Deployment", value: "Vercel Live" },
+    ],
+  },
 ];
 
 export const SKILL_GROUPS = [
@@ -284,5 +326,8 @@ export const CONTACT_CONFIG = {
 
     // Option 3: Web3Forms (Instant SMTP delivery key)
     web3formsKey: import.meta.env?.VITE_WEB3FORMS_KEY || "",
+
+    // Option 4: Google Apps Script Web App (Direct native Gmail MailApp dispatch)
+    appsScriptUrl: import.meta.env?.VITE_GOOGLE_APPS_SCRIPT_URL || "",
   },
 };

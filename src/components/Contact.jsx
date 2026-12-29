@@ -22,6 +22,7 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [sentSuccess, setSentSuccess] = useState(false);
+  const [deliveryError, setDeliveryError] = useState('');
 
   const handleCopyEmail = async () => {
     try {
@@ -36,12 +37,14 @@ export default function Contact() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (deliveryError) setDeliveryError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSentSuccess(false);
+    setDeliveryError('');
 
     const cleanName = (formData.name || '').trim();
     const cleanEmail = (formData.email || '').trim();
@@ -49,20 +52,28 @@ export default function Contact() {
     const cleanMessage = (formData.message || '').trim();
 
     try {
-      // Send directly to Gurpreet's email in background
-      await sendContactMessage({
+      const res = await sendContactMessage({
         name: cleanName,
         email: cleanEmail,
         subject: cleanSubject,
         message: cleanMessage,
       });
 
-      // Clear input fields and show brief success confirmation on the button
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setSentSuccess(true);
-      setTimeout(() => setSentSuccess(false), 4000);
+      if (res?.delivered) {
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setSentSuccess(true);
+        setTimeout(() => setSentSuccess(false), 4000);
+      } else {
+        setDeliveryError(
+          res?.message ||
+            `Could not send automatically. Please email ${PERSONAL_INFO.social.email} directly.`
+        );
+      }
     } catch (err) {
-      console.warn('Contact message dispatch error:', err);
+      setDeliveryError(
+        err?.message ||
+          `Unable to send message right now. Please email ${PERSONAL_INFO.social.email} directly.`
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -295,7 +306,7 @@ export default function Contact() {
                   />
                 </div>
 
-                <div className="pt-1">
+                <div className="pt-1 space-y-2">
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -318,6 +329,15 @@ export default function Contact() {
                       </>
                     )}
                   </button>
+
+                  {deliveryError && (
+                    <p
+                      role="alert"
+                      className="text-xs text-rose-600 dark:text-rose-400 text-center leading-relaxed"
+                    >
+                      {deliveryError}
+                    </p>
+                  )}
                 </div>
               </form>
             </div>
